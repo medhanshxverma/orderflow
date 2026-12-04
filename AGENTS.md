@@ -1,0 +1,2 @@
+# Continuing OrderFlow
+Read STATUS.md and ACCEPTANCE.md first. Follow the documented matching contract. Run the oracle and native/WASM parity checks after changes. Keep public/ self-contained. Synthetic fixtures must stay labeled. Never publish raw third-party data, private records or credentials. Keep live execution disabled. Record observed results, commands, negative findings and outstanding checks. Preserve the author's attribution.
