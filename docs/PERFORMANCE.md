@@ -1,5 +1,7 @@
 # Public performance and accessibility
 
+## Version 0.1 baseline
+
 The initial remote Chromium run caught horizontal overflow at 320 CSS pixels. The follow-up constrained grid children and small-screen controls. The first Lighthouse mobile simulation scored 84/100 for performance with cumulative layout shift around 0.18. Static initial markup and an explicit 620:324 diagram footprint let the browser reserve the matching floor before its worker returns. The follow-up scored **99/100 performance, 100/100 accessibility, CLS 0.000**.
 
 These were Lighthouse 13.7.0 measurements against a loopback static server on GitHub-hosted Linux runners, using Lighthouse's simulated mobile network/CPU settings. They are individual laboratory samples, and the runners vary. The [machine-readable performance report](evidence/lighthouse.json) includes browser versions, benchmark index, emulation and throttle settings, LCP, FCP, total blocking time and Speed Index. Retain the original observations when repeating the run.
@@ -24,3 +26,27 @@ The final local-server CI sample on the release candidate scored 100 in both cat
 [Production measurements](evidence/live-lighthouse.json) · [Remote workflow and raw traces](https://github.com/medhanshxverma/orderflow/actions/runs/47439557450) · [Desktop OrderFlow](media/overview.png) · [Mobile OrderFlow](media/mobile.png) · [Portfolio card](media/portfolio-card.png) · [Mobile portfolio card](media/portfolio-mobile.png)
 
 [Second public measurement and raw traces](https://github.com/medhanshxverma/orderflow/actions/runs/47439845830)
+
+
+## Version 0.2 matched comparisons
+
+Two remote Linux jobs built the same portfolio revision once each and served its static files with either the tagged v0.1 OrderFlow app or the v0.2 candidate. Only the embedded OrderFlow origin was rewritten to the local test port. Each job used fresh Lighthouse mobile runs, three per version per site, alternating version order across rounds. The portfolio code and its original lazy iframe were identical in both conditions. Separate Playwright probes scrolled the card into view and measured first execution. [Harness](../tests/paired-pages.mjs) · [Fixture preparation](../scripts/paired-pages.sh)
+
+| Site | v0.1 performance, first / second job | v0.2 performance, first / second job | v0.2 CLS, six samples |
+|---|---|---|---|
+| OrderFlow | 100, 100, 100 / 100, 100, 100 | 100, 100, 100 / 100, 100, 100 | 0.00011 |
+| Portfolio | 99, 99, 99 / 99, 99, 99 | 99, 99, 99 / 99, 99, 99 | 0.00547 |
+
+The measurements establish a change in startup work. They did not establish an improvement in the rounded Lighthouse scores. In the second job the portfolio's total blocking times were 95, 89 and 82 ms with the original iframe and 87, 76 and 83 ms with the deferred miniature. In the first job those times were slightly higher after the change. OrderFlow main-thread script evaluation fell from a median 39 to 21 ms in the second job, style/layout moved from 109 to 107 ms and rendering from 13 to 15 ms. Portfolio script evaluation moved from 350 to 323 ms. None of these repeated loopback samples reproduces the full variability of the production CDN. [First job](https://github.com/medhanshxverma/orderflow/actions/runs/47441956841) · [Second job](https://github.com/medhanshxverma/orderflow/actions/runs/47442849432) · [Every first-job sample](evidence/v02/paired-initial.json) · [Every second-job sample](evidence/v02/paired-final.json)
+
+| Cold-page probe, before the first click | v0.1 | v0.2 |
+|---|---:|---:|
+| OrderFlow document's JS resource transfer sizes | 41,408 B | 21,120 B |
+| Embedded miniature document's JS resource transfer sizes | 10,034 B | 2,003 B |
+| Initial worker / WASM requests on either surface | 1 / 1 | 0 / 0 |
+| Homepage font resource transfer sizes | 87,712 B | 87,712 B |
+| Miniature font resource transfer sizes | 36,340 B | 36,340 B |
+| OrderFlow click to visible fill, first / second job | 59 / 60 ms | 94 / 69 ms |
+| Portfolio click to visible fill, first / second job | 61 / 44 ms | 52 / 70 ms |
+
+Resource Timing transfer sizes include response headers on the local test server. The portfolio rows in the resource table isolate the embedded document. Its host's original scripts also contribute to the whole-page Lighthouse result. The generated initial homepage grows from 4,413 to 32,458 bytes, or 1,774 to 5,532 bytes in a local gzip comparison, and includes the opening queue and accessible inspection controls. Startup font choices preserve the original typography. In v0.2 the 47,995-byte matcher is fetched on demand. Separate post-interaction probes timed compile calls at 0.4–0.6 ms and instantiation/reset at 0–0.2 ms. They can benefit from compilation caches and timer granularity. The first-fill measurement includes the click, actual worker execution and visible update. [First resource and module timings](evidence/v02/probes-initial.json) · [Second resource and module timings](evidence/v02/probes-final.json)

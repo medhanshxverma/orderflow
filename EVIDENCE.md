@@ -1,5 +1,13 @@
 # Evidence register
 
+## Version 0.2
+
+The [clean native, sanitizer, numerical, historical and WASM test run](docs/evidence/v02/clean-checks.txt) includes the original million-command oracle check, 80,000 new wide-domain cases, snapshot replay and the 510-frame parity corpus. [Writer-contention and failed-commit checks](docs/evidence/v02/writer-contention.txt) exercise both orderings of a cancel and replacement using real processes.
+
+[Twenty native trials](perf/continuous.json) · [Historical decoder evidence](history/v02_evidence.json) · [Quantitative verification](quant/v02/verification.txt) · [Private recovery and brokerage](institution/evidence/RELIABILITY_V2.md) · [Remote performance comparisons](docs/PERFORMANCE.md#version-02-matched-comparisons)
+
+## Original release
+
 | Question | Reproduce | Artifacts and interpretation |
 |---|---|---|
 | Do the matchers agree? | `make test` and `make sanitize` | [Hand-calculated cases](tests/contract.cpp), [million-command differential](tests/differential.cpp), [native/WASM parity](tests/parity.mjs), [worker rollback](tests/worker.mjs). |

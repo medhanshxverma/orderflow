@@ -1,0 +1,2 @@
+4200-order snapshot restored, fills and cancel/amend race reproduced, retry and acknowledged prefix survived restart, altered journal rejected.
+Concurrent cancel/amend contenders fenced in both orders. Database write refusal produced no acknowledgment or committed effect.

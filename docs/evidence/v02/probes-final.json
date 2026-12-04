@@ -1,0 +1,258 @@
+[
+  {
+    "edition": "v1",
+    "site": "orderflow",
+    "before": {
+      "workers": [
+        "http://127.0.0.1:8101/orderflow/worker.js"
+      ],
+      "wasm": 1,
+      "resources": [
+        {
+          "path": "/orderflow/assets/serif.woff2",
+          "bytes": 21332,
+          "ms": 14.89999999999418
+        },
+        {
+          "path": "/orderflow/session.js",
+          "bytes": 4591,
+          "ms": 13.60000000000582
+        },
+        {
+          "path": "/orderflow/style.css",
+          "bytes": 11466,
+          "ms": 10
+        },
+        {
+          "path": "/orderflow/assets/italic.woff2",
+          "bytes": 22428,
+          "ms": 12.799999999988358
+        },
+        {
+          "path": "/orderflow/assets/mark.svg",
+          "bytes": 535,
+          "ms": 12.299999999988358
+        },
+        {
+          "path": "/orderflow/app.js",
+          "bytes": 13604,
+          "ms": 11.60000000000582
+        },
+        {
+          "path": "/orderflow/ui.js",
+          "bytes": 1266,
+          "ms": 1.3999999999941792
+        },
+        {
+          "path": "/orderflow/exchange.js",
+          "bytes": 10614,
+          "ms": 1.6999999999825377
+        },
+        {
+          "path": "/orderflow/landing.js",
+          "bytes": 2143,
+          "ms": 2.900000000023283
+        },
+        {
+          "path": "/orderflow/floor-art.js",
+          "bytes": 5289,
+          "ms": 2.1000000000058208
+        },
+        {
+          "path": "/orderflow/assets/body.woff2",
+          "bytes": 14500,
+          "ms": 5.7999999999883585
+        },
+        {
+          "path": "/orderflow/assets/body-semibold.woff2",
+          "bytes": 14444,
+          "ms": 4
+        },
+        {
+          "path": "/orderflow/assets/mono.woff2",
+          "bytes": 15008,
+          "ms": 4
+        },
+        {
+          "path": "/orderflow/worker.js",
+          "bytes": 2399,
+          "ms": -11.60000000000582
+        },
+        {
+          "path": "/orderflow/engine-api.js",
+          "bytes": 1502,
+          "ms": 1.1999999999825377
+        }
+      ],
+      "elapsedMs": 628
+    },
+    "firstFillMs": 60,
+    "workersAfter": 1,
+    "moduleCost": {
+      "bytes": 47932,
+      "compileMs": 0.6000000000058208,
+      "instantiateAndResetMs": 0.09999999997671694
+    }
+  },
+  {
+    "edition": "v1",
+    "site": "portfolio",
+    "before": {
+      "workers": [
+        "http://127.0.0.1:8101/orderflow/worker.js"
+      ],
+      "wasm": 1,
+      "resources": [
+        {
+          "path": "/orderflow/mini.css",
+          "bytes": 1400,
+          "ms": 3.3999999999941792
+        },
+        {
+          "path": "/orderflow/mini.js",
+          "bytes": 1542,
+          "ms": 2.8999999999941792
+        },
+        {
+          "path": "/orderflow/assets/mono.woff2",
+          "bytes": 15008,
+          "ms": 7
+        },
+        {
+          "path": "/orderflow/assets/serif.woff2",
+          "bytes": 21332,
+          "ms": 6.400000000023283
+        },
+        {
+          "path": "/orderflow/session.js",
+          "bytes": 4591,
+          "ms": 3.5
+        },
+        {
+          "path": "/orderflow/worker.js",
+          "bytes": 2399,
+          "ms": -15.199999999982538
+        },
+        {
+          "path": "/orderflow/engine-api.js",
+          "bytes": 1502,
+          "ms": 1.5
+        }
+      ],
+      "elapsedMs": 786
+    },
+    "firstFillMs": 44,
+    "workersAfter": 1,
+    "moduleCost": {
+      "bytes": 47932,
+      "compileMs": 0.5,
+      "instantiateAndResetMs": 0.10000000000582077
+    }
+  },
+  {
+    "edition": "v2",
+    "site": "orderflow",
+    "before": {
+      "workers": [],
+      "wasm": 0,
+      "resources": [
+        {
+          "path": "/orderflow/assets/serif.woff2",
+          "bytes": 21332,
+          "ms": 8.5
+        },
+        {
+          "path": "/orderflow/session.js",
+          "bytes": 4591,
+          "ms": 9.10000000000582
+        },
+        {
+          "path": "/orderflow/assets/italic.woff2",
+          "bytes": 22428,
+          "ms": 10
+        },
+        {
+          "path": "/orderflow/style.css",
+          "bytes": 12998,
+          "ms": 8.39999999999418
+        },
+        {
+          "path": "/orderflow/assets/mark.svg",
+          "bytes": 535,
+          "ms": 11.700000000011642
+        },
+        {
+          "path": "/orderflow/app.js",
+          "bytes": 15263,
+          "ms": 11.89999999999418
+        },
+        {
+          "path": "/orderflow/ui.js",
+          "bytes": 1266,
+          "ms": 1.3999999999941792
+        },
+        {
+          "path": "/orderflow/assets/body.woff2",
+          "bytes": 14500,
+          "ms": 9.39999999999418
+        },
+        {
+          "path": "/orderflow/assets/mono.woff2",
+          "bytes": 15008,
+          "ms": 4.7000000000116415
+        },
+        {
+          "path": "/orderflow/assets/body-semibold.woff2",
+          "bytes": 14444,
+          "ms": 5.100000000005821
+        }
+      ],
+      "elapsedMs": 585
+    },
+    "firstFillMs": 69,
+    "workersAfter": 1,
+    "moduleCost": {
+      "bytes": 47995,
+      "compileMs": 0.6000000000058208,
+      "instantiateAndResetMs": 0.1999999999825377
+    }
+  },
+  {
+    "edition": "v2",
+    "site": "portfolio",
+    "before": {
+      "workers": [],
+      "wasm": 0,
+      "resources": [
+        {
+          "path": "/orderflow/mini.css",
+          "bytes": 1436,
+          "ms": 2.3999999999941792
+        },
+        {
+          "path": "/orderflow/mini.js",
+          "bytes": 2003,
+          "ms": 2.7999999999883585
+        },
+        {
+          "path": "/orderflow/assets/serif.woff2",
+          "bytes": 21332,
+          "ms": 11.200000000011642
+        },
+        {
+          "path": "/orderflow/assets/mono.woff2",
+          "bytes": 15008,
+          "ms": 12.799999999988358
+        }
+      ],
+      "elapsedMs": 769
+    },
+    "firstFillMs": 70,
+    "workersAfter": 1,
+    "moduleCost": {
+      "bytes": 47995,
+      "compileMs": 0.40000000002328306,
+      "instantiateAndResetMs": 0
+    }
+  }
+]

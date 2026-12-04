@@ -1,0 +1,722 @@
+[
+  {
+    "edition": "v1",
+    "site": "orderflow",
+    "trial": 1,
+    "environment": {
+      "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+      "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "benchmarkIndex": 2569.5,
+      "credits": {
+        "axe-core": "4.14.1"
+      }
+    },
+    "fetchTime": "2026-12-04T22:59:32.882Z",
+    "version": "13.7.0",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "performance": 1,
+    "accessibility": 1,
+    "metrics": {
+      "first-contentful-paint": 753.1208999999999,
+      "largest-contentful-paint": 753.1208999999999,
+      "cumulative-layout-shift": 0.0001095057496473835,
+      "total-blocking-time": 0,
+      "speed-index": 753.1208999999999
+    },
+    "mainThread": [
+      [
+        "other",
+        378.3000000000005
+      ],
+      [
+        "styleLayout",
+        109.31600000000002
+      ],
+      [
+        "scriptEvaluation",
+        51.32399999999998
+      ],
+      [
+        "paintCompositeRender",
+        22.811999999999998
+      ],
+      [
+        "parseHTML",
+        9.387999999999998
+      ],
+      [
+        "scriptParseCompile",
+        2.7119999999999997
+      ]
+    ]
+  },
+  {
+    "edition": "v1",
+    "site": "portfolio",
+    "trial": 1,
+    "environment": {
+      "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+      "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "benchmarkIndex": 2668,
+      "credits": {
+        "axe-core": "4.14.1"
+      }
+    },
+    "fetchTime": "2026-12-04T22:59:43.518Z",
+    "version": "13.7.0",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "performance": 0.99,
+    "accessibility": 1,
+    "metrics": {
+      "first-contentful-paint": 1502.1125000000002,
+      "largest-contentful-paint": 1502.1125000000002,
+      "cumulative-layout-shift": 0.005469545092397269,
+      "total-blocking-time": 95,
+      "speed-index": 1502.1125000000002
+    },
+    "mainThread": [
+      [
+        "scriptEvaluation",
+        379.87199999999996
+      ],
+      [
+        "styleLayout",
+        301.676
+      ],
+      [
+        "other",
+        270.18399999999997
+      ],
+      [
+        "scriptParseCompile",
+        53.096000000000004
+      ],
+      [
+        "parseHTML",
+        42.692000000000014
+      ],
+      [
+        "paintCompositeRender",
+        37.843999999999994
+      ],
+      [
+        "garbageCollection",
+        14.207999999999988
+      ]
+    ]
+  },
+  {
+    "edition": "v2",
+    "site": "orderflow",
+    "trial": 1,
+    "environment": {
+      "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+      "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "benchmarkIndex": 2681,
+      "credits": {
+        "axe-core": "4.14.1"
+      }
+    },
+    "fetchTime": "2026-12-04T22:59:54.955Z",
+    "version": "13.7.0",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "performance": 1,
+    "accessibility": 1,
+    "metrics": {
+      "first-contentful-paint": 903.4344000000001,
+      "largest-contentful-paint": 903.4344000000001,
+      "cumulative-layout-shift": 0.0001095057496473835,
+      "total-blocking-time": 0,
+      "speed-index": 903.4344000000001
+    },
+    "mainThread": [
+      [
+        "other",
+        165.26000000000045
+      ],
+      [
+        "styleLayout",
+        106.16399999999999
+      ],
+      [
+        "scriptEvaluation",
+        19.483999999999984
+      ],
+      [
+        "paintCompositeRender",
+        17.063999999999997
+      ],
+      [
+        "parseHTML",
+        16.871999999999996
+      ],
+      [
+        "scriptParseCompile",
+        2.74
+      ]
+    ]
+  },
+  {
+    "edition": "v2",
+    "site": "portfolio",
+    "trial": 1,
+    "environment": {
+      "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+      "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "benchmarkIndex": 2586,
+      "credits": {
+        "axe-core": "4.14.1"
+      }
+    },
+    "fetchTime": "2026-12-04T23:00:05.398Z",
+    "version": "13.7.0",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "performance": 0.99,
+    "accessibility": 1,
+    "metrics": {
+      "first-contentful-paint": 1503.0097999999998,
+      "largest-contentful-paint": 1503.0097999999998,
+      "cumulative-layout-shift": 0.005469545092397269,
+      "total-blocking-time": 87,
+      "speed-index": 1503.0097999999998
+    },
+    "mainThread": [
+      [
+        "scriptEvaluation",
+        327.5920000000005
+      ],
+      [
+        "styleLayout",
+        267.8719999999999
+      ],
+      [
+        "other",
+        233.83200000000056
+      ],
+      [
+        "scriptParseCompile",
+        65.964
+      ],
+      [
+        "paintCompositeRender",
+        49.788000000000025
+      ],
+      [
+        "parseHTML",
+        42.4
+      ],
+      [
+        "garbageCollection",
+        10.499999999999993
+      ]
+    ]
+  },
+  {
+    "edition": "v2",
+    "site": "orderflow",
+    "trial": 2,
+    "environment": {
+      "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+      "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "benchmarkIndex": 2745,
+      "credits": {
+        "axe-core": "4.14.1"
+      }
+    },
+    "fetchTime": "2026-12-04T23:00:16.583Z",
+    "version": "13.7.0",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "performance": 1,
+    "accessibility": 1,
+    "metrics": {
+      "first-contentful-paint": 902.2727,
+      "largest-contentful-paint": 902.2727,
+      "cumulative-layout-shift": 0.0001095057496473835,
+      "total-blocking-time": 0,
+      "speed-index": 902.2727
+    },
+    "mainThread": [
+      [
+        "other",
+        221.3880000000005
+      ],
+      [
+        "styleLayout",
+        106.504
+      ],
+      [
+        "scriptEvaluation",
+        21.07599999999999
+      ],
+      [
+        "paintCompositeRender",
+        15.399999999999997
+      ],
+      [
+        "parseHTML",
+        14.2
+      ],
+      [
+        "scriptParseCompile",
+        2.428
+      ]
+    ]
+  },
+  {
+    "edition": "v2",
+    "site": "portfolio",
+    "trial": 2,
+    "environment": {
+      "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+      "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "benchmarkIndex": 2663.5,
+      "credits": {
+        "axe-core": "4.14.1"
+      }
+    },
+    "fetchTime": "2026-12-04T23:00:27.120Z",
+    "version": "13.7.0",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "performance": 0.99,
+    "accessibility": 1,
+    "metrics": {
+      "first-contentful-paint": 1502.8145535557114,
+      "largest-contentful-paint": 1502.8145535557114,
+      "cumulative-layout-shift": 0.005469545092397269,
+      "total-blocking-time": 76,
+      "speed-index": 1502.8145535557114
+    },
+    "mainThread": [
+      [
+        "scriptEvaluation",
+        322.45200000000085
+      ],
+      [
+        "styleLayout",
+        293.664
+      ],
+      [
+        "other",
+        226.77199999999985
+      ],
+      [
+        "scriptParseCompile",
+        62.976
+      ],
+      [
+        "paintCompositeRender",
+        40.87200000000001
+      ],
+      [
+        "parseHTML",
+        32.288000000000004
+      ],
+      [
+        "garbageCollection",
+        12.123999999999993
+      ]
+    ]
+  },
+  {
+    "edition": "v1",
+    "site": "orderflow",
+    "trial": 2,
+    "environment": {
+      "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+      "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "benchmarkIndex": 2689,
+      "credits": {
+        "axe-core": "4.14.1"
+      }
+    },
+    "fetchTime": "2026-12-04T23:00:38.278Z",
+    "version": "13.7.0",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "performance": 1,
+    "accessibility": 1,
+    "metrics": {
+      "first-contentful-paint": 752.3452,
+      "largest-contentful-paint": 752.3452,
+      "cumulative-layout-shift": 0.0001095057496473835,
+      "total-blocking-time": 0,
+      "speed-index": 752.3452
+    },
+    "mainThread": [
+      [
+        "other",
+        249.4680000000004
+      ],
+      [
+        "styleLayout",
+        137.484
+      ],
+      [
+        "scriptEvaluation",
+        38.755999999999986
+      ],
+      [
+        "paintCompositeRender",
+        13.004
+      ],
+      [
+        "parseHTML",
+        7.172
+      ],
+      [
+        "scriptParseCompile",
+        2.608
+      ]
+    ]
+  },
+  {
+    "edition": "v1",
+    "site": "portfolio",
+    "trial": 2,
+    "environment": {
+      "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+      "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "benchmarkIndex": 2651.5,
+      "credits": {
+        "axe-core": "4.14.1"
+      }
+    },
+    "fetchTime": "2026-12-04T23:00:48.797Z",
+    "version": "13.7.0",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "performance": 0.99,
+    "accessibility": 1,
+    "metrics": {
+      "first-contentful-paint": 1503.2104,
+      "largest-contentful-paint": 1503.2104,
+      "cumulative-layout-shift": 0.005469545092397269,
+      "total-blocking-time": 89,
+      "speed-index": 1503.2104
+    },
+    "mainThread": [
+      [
+        "other",
+        415.6839999999996
+      ],
+      [
+        "scriptEvaluation",
+        349.53200000000083
+      ],
+      [
+        "styleLayout",
+        289.07199999999995
+      ],
+      [
+        "scriptParseCompile",
+        66.284
+      ],
+      [
+        "paintCompositeRender",
+        34.872
+      ],
+      [
+        "parseHTML",
+        31.711999999999993
+      ],
+      [
+        "garbageCollection",
+        11.743999999999991
+      ]
+    ]
+  },
+  {
+    "edition": "v1",
+    "site": "orderflow",
+    "trial": 3,
+    "environment": {
+      "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+      "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "benchmarkIndex": 2659.5,
+      "credits": {
+        "axe-core": "4.14.1"
+      }
+    },
+    "fetchTime": "2026-12-04T23:01:00.060Z",
+    "version": "13.7.0",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "performance": 1,
+    "accessibility": 1,
+    "metrics": {
+      "first-contentful-paint": 751.9037000000001,
+      "largest-contentful-paint": 751.9037000000001,
+      "cumulative-layout-shift": 0.0001095057496473835,
+      "total-blocking-time": 0,
+      "speed-index": 751.9037000000001
+    },
+    "mainThread": [
+      [
+        "other",
+        151.12800000000004
+      ],
+      [
+        "styleLayout",
+        96.412
+      ],
+      [
+        "scriptEvaluation",
+        34.60399999999999
+      ],
+      [
+        "paintCompositeRender",
+        10.463999999999999
+      ],
+      [
+        "parseHTML",
+        6.827999999999999
+      ],
+      [
+        "scriptParseCompile",
+        2.648
+      ]
+    ]
+  },
+  {
+    "edition": "v1",
+    "site": "portfolio",
+    "trial": 3,
+    "environment": {
+      "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+      "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "benchmarkIndex": 2650,
+      "credits": {
+        "axe-core": "4.14.1"
+      }
+    },
+    "fetchTime": "2026-12-04T23:01:10.511Z",
+    "version": "13.7.0",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "performance": 0.99,
+    "accessibility": 1,
+    "metrics": {
+      "first-contentful-paint": 1502.8609,
+      "largest-contentful-paint": 1502.8609,
+      "cumulative-layout-shift": 0.005469545092397269,
+      "total-blocking-time": 82,
+      "speed-index": 1502.8609
+    },
+    "mainThread": [
+      [
+        "other",
+        347.14000000000186
+      ],
+      [
+        "scriptEvaluation",
+        339.0520000000007
+      ],
+      [
+        "styleLayout",
+        300.4079999999999
+      ],
+      [
+        "scriptParseCompile",
+        58.436
+      ],
+      [
+        "paintCompositeRender",
+        32.18799999999999
+      ],
+      [
+        "parseHTML",
+        31.423999999999985
+      ],
+      [
+        "garbageCollection",
+        11.111999999999995
+      ]
+    ]
+  },
+  {
+    "edition": "v2",
+    "site": "orderflow",
+    "trial": 3,
+    "environment": {
+      "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+      "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "benchmarkIndex": 2675,
+      "credits": {
+        "axe-core": "4.14.1"
+      }
+    },
+    "fetchTime": "2026-12-04T23:01:21.774Z",
+    "version": "13.7.0",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "performance": 1,
+    "accessibility": 1,
+    "metrics": {
+      "first-contentful-paint": 902.6560999999999,
+      "largest-contentful-paint": 902.6560999999999,
+      "cumulative-layout-shift": 0.00010575251845530833,
+      "total-blocking-time": 0,
+      "speed-index": 902.6560999999999
+    },
+    "mainThread": [
+      [
+        "other",
+        180.96400000000037
+      ],
+      [
+        "styleLayout",
+        109.636
+      ],
+      [
+        "scriptEvaluation",
+        24.071999999999992
+      ],
+      [
+        "paintCompositeRender",
+        15.468000000000002
+      ],
+      [
+        "parseHTML",
+        11.124
+      ],
+      [
+        "scriptParseCompile",
+        2.4960000000000004
+      ]
+    ]
+  },
+  {
+    "edition": "v2",
+    "site": "portfolio",
+    "trial": 3,
+    "environment": {
+      "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+      "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "benchmarkIndex": 2719.5,
+      "credits": {
+        "axe-core": "4.14.1"
+      }
+    },
+    "fetchTime": "2026-12-04T23:01:32.211Z",
+    "version": "13.7.0",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "performance": 0.99,
+    "accessibility": 1,
+    "metrics": {
+      "first-contentful-paint": 1501.8298,
+      "largest-contentful-paint": 1501.8298,
+      "cumulative-layout-shift": 0.005469545092397269,
+      "total-blocking-time": 83,
+      "speed-index": 1501.8298
+    },
+    "mainThread": [
+      [
+        "other",
+        365.58400000000137
+      ],
+      [
+        "scriptEvaluation",
+        323.32400000000075
+      ],
+      [
+        "styleLayout",
+        276.15999999999997
+      ],
+      [
+        "scriptParseCompile",
+        62.524
+      ],
+      [
+        "parseHTML",
+        40.132
+      ],
+      [
+        "paintCompositeRender",
+        32.87999999999999
+      ],
+      [
+        "garbageCollection",
+        10.94399999999999
+      ]
+    ]
+  }
+]
