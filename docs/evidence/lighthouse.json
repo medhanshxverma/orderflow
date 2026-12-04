@@ -202,5 +202,29 @@
       "cumulative-layout-shift": 0,
       "speed-index": 1657.5071651215476
     }
+  },
+  "final_static_server": {
+    "lighthouseVersion": "13.7.0",
+    "fetchTime": "2026-12-04T22:35:04.187Z",
+    "environment": {
+      "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+      "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "benchmarkIndex": 3091.5,
+      "credits": {
+        "axe-core": "4.14.1"
+      }
+    },
+    "workflow": "https://github.com/medhanshxverma/orderflow/actions/runs/47438960362",
+    "scores": {
+      "performance": 1,
+      "accessibility": 1
+    },
+    "measurements": {
+      "largest-contentful-paint": 785.2183,
+      "first-contentful-paint": 785.2183,
+      "total-blocking-time": 82,
+      "cumulative-layout-shift": 0.0001095057496473835,
+      "speed-index": 785.2183
+    }
   }
 }

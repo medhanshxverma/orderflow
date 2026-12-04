@@ -1,0 +1,246 @@
+{
+  "workflow": "https://github.com/medhanshxverma/orderflow/actions/runs/47439557450",
+  "sites": {
+    "orderflow": {
+      "requestedUrl": "https://medhanshxverma.github.io/orderflow/",
+      "finalDisplayedUrl": "https://medhanshxverma.github.io/orderflow/",
+      "fetchTime": "2026-12-04T22:36:32.011Z",
+      "lighthouseVersion": "13.7.0",
+      "environment": {
+        "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+        "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "benchmarkIndex": 754,
+        "credits": {
+          "axe-core": "4.14.1"
+        }
+      },
+      "emulation": {
+        "formFactor": "mobile",
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": true,
+          "width": 412,
+          "height": 823,
+          "deviceScaleFactor": 1.75,
+          "disabled": false
+        },
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        }
+      },
+      "scores": {
+        "performance": 0.72,
+        "accessibility": 1
+      },
+      "observations": {
+        "first-contentful-paint": {
+          "value": 1023,
+          "unit": "millisecond"
+        },
+        "largest-contentful-paint": {
+          "value": 1023,
+          "unit": "millisecond"
+        },
+        "total-blocking-time": {
+          "value": 2179,
+          "unit": "millisecond"
+        },
+        "cumulative-layout-shift": {
+          "value": 0,
+          "unit": "unitless"
+        },
+        "speed-index": {
+          "value": 2378.2842181992305,
+          "unit": "millisecond"
+        }
+      }
+    },
+    "portfolio": {
+      "requestedUrl": "https://medhanshxverma.github.io/portfolio/",
+      "finalDisplayedUrl": "https://medhanshxverma.github.io/portfolio/",
+      "fetchTime": "2026-12-04T22:36:44.812Z",
+      "lighthouseVersion": "13.7.0",
+      "environment": {
+        "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+        "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "benchmarkIndex": 2280,
+        "credits": {
+          "axe-core": "4.14.1"
+        }
+      },
+      "emulation": {
+        "formFactor": "mobile",
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": true,
+          "width": 412,
+          "height": 823,
+          "deviceScaleFactor": 1.75,
+          "disabled": false
+        },
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        }
+      },
+      "scores": {
+        "performance": 0.72,
+        "accessibility": 1
+      },
+      "observations": {
+        "first-contentful-paint": {
+          "value": 1054.7865000000002,
+          "unit": "millisecond"
+        },
+        "largest-contentful-paint": {
+          "value": 1054.7865000000002,
+          "unit": "millisecond"
+        },
+        "total-blocking-time": {
+          "value": 1958,
+          "unit": "millisecond"
+        },
+        "cumulative-layout-shift": {
+          "value": 0.005469545092397269,
+          "unit": "unitless"
+        },
+        "speed-index": {
+          "value": 1054.7865000000002,
+          "unit": "millisecond"
+        }
+      }
+    }
+  },
+  "repeat": {
+    "workflow": "https://github.com/medhanshxverma/orderflow/actions/runs/47439845830",
+    "sites": {
+      "orderflow": {
+        "requestedUrl": "https://medhanshxverma.github.io/orderflow/",
+        "finalDisplayedUrl": "https://medhanshxverma.github.io/orderflow/",
+        "fetchTime": "2026-12-04T22:38:28.720Z",
+        "lighthouseVersion": "13.7.0",
+        "environment": {
+          "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+          "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "benchmarkIndex": 2123.5,
+          "credits": {
+            "axe-core": "4.14.1"
+          }
+        },
+        "emulation": {
+          "formFactor": "mobile",
+          "throttlingMethod": "simulate",
+          "screenEmulation": {
+            "mobile": true,
+            "width": 412,
+            "height": 823,
+            "deviceScaleFactor": 1.75,
+            "disabled": false
+          },
+          "throttling": {
+            "rttMs": 150,
+            "throughputKbps": 1638.4,
+            "requestLatencyMs": 562.5,
+            "downloadThroughputKbps": 1474.5600000000002,
+            "uploadThroughputKbps": 675,
+            "cpuSlowdownMultiplier": 4
+          }
+        },
+        "scores": {
+          "performance": 0.92,
+          "accessibility": 1
+        },
+        "observations": {
+          "first-contentful-paint": {
+            "value": 906.892,
+            "unit": "millisecond"
+          },
+          "largest-contentful-paint": {
+            "value": 906.892,
+            "unit": "millisecond"
+          },
+          "total-blocking-time": {
+            "value": 350,
+            "unit": "millisecond"
+          },
+          "cumulative-layout-shift": {
+            "value": 0.00010575251845530833,
+            "unit": "unitless"
+          },
+          "speed-index": {
+            "value": 906.892,
+            "unit": "millisecond"
+          }
+        }
+      },
+      "portfolio": {
+        "requestedUrl": "https://medhanshxverma.github.io/portfolio/",
+        "finalDisplayedUrl": "https://medhanshxverma.github.io/portfolio/",
+        "fetchTime": "2026-12-04T22:38:40.198Z",
+        "lighthouseVersion": "13.7.0",
+        "environment": {
+          "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+          "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "benchmarkIndex": 2418,
+          "credits": {
+            "axe-core": "4.14.1"
+          }
+        },
+        "emulation": {
+          "formFactor": "mobile",
+          "throttlingMethod": "simulate",
+          "screenEmulation": {
+            "mobile": true,
+            "width": 412,
+            "height": 823,
+            "deviceScaleFactor": 1.75,
+            "disabled": false
+          },
+          "throttling": {
+            "rttMs": 150,
+            "throughputKbps": 1638.4,
+            "requestLatencyMs": 562.5,
+            "downloadThroughputKbps": 1474.5600000000002,
+            "uploadThroughputKbps": 675,
+            "cpuSlowdownMultiplier": 4
+          }
+        },
+        "scores": {
+          "performance": 0.92,
+          "accessibility": 1
+        },
+        "observations": {
+          "first-contentful-paint": {
+            "value": 1127.854,
+            "unit": "millisecond"
+          },
+          "largest-contentful-paint": {
+            "value": 1127.854,
+            "unit": "millisecond"
+          },
+          "total-blocking-time": {
+            "value": 349,
+            "unit": "millisecond"
+          },
+          "cumulative-layout-shift": {
+            "value": 0.0038537948538496162,
+            "unit": "unitless"
+          },
+          "speed-index": {
+            "value": 1127.854,
+            "unit": "millisecond"
+          }
+        }
+      }
+    }
+  }
+}

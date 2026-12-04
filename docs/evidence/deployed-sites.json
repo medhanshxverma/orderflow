@@ -13,5 +13,23 @@
       "interactions": "passed"
     }
   ],
-  "errors": []
+  "errors": [],
+  "workflow": "https://github.com/medhanshxverma/orderflow/actions/runs/47439557450",
+  "applicationRevision": "d17b13a7dc6dc55cbc117d8a1b9b16d3ba6a8b14",
+  "portfolioRevision": "aa51329ca1ee1943ba056a64fca6f385837913d5",
+  "checks": {
+    "orderflow": [
+      "desktop guest page and matching floor rendered",
+      "12-share synthetic market buy",
+      "320px overview width assertion",
+      "mobile rendering",
+      "replay deep link, reload and step"
+    ],
+    "portfolio": [
+      "homepage card rendered",
+      "iframe filled 12 synthetic shares against order 41",
+      "mobile card rendered",
+      "Projects page linked the miniature"
+    ]
+  }
 }

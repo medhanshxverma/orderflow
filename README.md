@@ -91,3 +91,9 @@ Medhansh supplied the product direction, learning goals and specification. Codex
 [Seven illustrated research reports](perf/JOURNAL.md) · [Extended performance and liquidity studies](perf/README.md) · [Public performance and accessibility measurements](docs/PERFORMANCE.md)
 
 For typed native callers, [the C++ library entry point](engine/exchange.hpp) distinguishes order and command identities, price, quantity, side, time in force and execution metadata. [Compile and run the example](tests/library.cpp) with `make test`.
+
+## Download the release
+
+[Source ZIP](https://github.com/medhanshxverma/orderflow/releases/download/v0.1.0/orderflow-v0.1.0-source.zip) · [Public site ZIP](https://github.com/medhanshxverma/orderflow/releases/download/v0.1.0/orderflow-v0.1.0-public.zip) · [SHA-256 checksums](https://github.com/medhanshxverma/orderflow/releases/download/v0.1.0/SHA256SUMS.txt)
+
+To try the guest build locally, extract the public ZIP, enter its `orderflow-public` directory and run `python3 -m http.server --bind 127.0.0.1`. Open `http://127.0.0.1:8000/`. The source ZIP includes the native code, runbooks, research evidence and tested portfolio patch.

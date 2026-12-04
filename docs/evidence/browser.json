@@ -71,8 +71,8 @@
       "name": "http://127.0.0.1:8080/",
       "entryType": "navigation",
       "startTime": 0,
-      "duration": 89.59999999997672,
-      "navigationId": 4433,
+      "duration": 110.39999999999418,
+      "navigationId": 1861,
       "initiatorType": "navigation",
       "deliveryType": "",
       "nextHopProtocol": "http/1.0",
@@ -88,30 +88,30 @@
       "workerFinalSourceType": "",
       "redirectStart": 0,
       "redirectEnd": 0,
-      "fetchStart": 0.09999999997671694,
-      "domainLookupStart": 1,
-      "domainLookupEnd": 1,
-      "connectStart": 1,
+      "fetchStart": 0.1999999999825377,
+      "domainLookupStart": 1.2999999999883585,
+      "domainLookupEnd": 1.3999999999941792,
+      "connectStart": 1.3999999999941792,
       "secureConnectionStart": 0,
-      "connectEnd": 1.1999999999534339,
-      "requestStart": 1.2999999999301508,
-      "responseStart": 45.59999999997672,
+      "connectEnd": 1.5,
+      "requestStart": 1.6999999999825377,
+      "responseStart": 57.5,
       "firstInterimResponseStart": 0,
-      "finalResponseHeadersStart": 45.59999999997672,
-      "responseEnd": 46.09999999997672,
-      "transferSize": 4672,
-      "encodedBodySize": 4372,
-      "decodedBodySize": 4372,
+      "finalResponseHeadersStart": 57.5,
+      "responseEnd": 58.19999999998254,
+      "transferSize": 4713,
+      "encodedBodySize": 4413,
+      "decodedBodySize": 4413,
       "responseStatus": 200,
       "serverTiming": [],
       "unloadEventStart": 0,
       "unloadEventEnd": 0,
-      "domInteractive": 54.199999999953434,
-      "domContentLoadedEventStart": 89.40000000002328,
-      "domContentLoadedEventEnd": 89.40000000002328,
-      "domComplete": 89.59999999997672,
-      "loadEventStart": 89.59999999997672,
-      "loadEventEnd": 89.59999999997672,
+      "domInteractive": 80.60000000000582,
+      "domContentLoadedEventStart": 110.19999999998254,
+      "domContentLoadedEventEnd": 110.19999999998254,
+      "domComplete": 110.39999999999418,
+      "loadEventStart": 110.39999999999418,
+      "loadEventEnd": 110.39999999999418,
       "type": "navigate",
       "redirectCount": 0,
       "activationStart": 0,
@@ -119,84 +119,84 @@
       "notRestoredReasons": null,
       "confidence": {
         "randomizedTriggerRate": 0.4994798,
-        "value": "low"
+        "value": "high"
       }
     },
     "resources": [
       {
         "name": "/assets/serif.woff2",
         "bytes": 21332,
-        "duration": 9.099999999976717
+        "duration": 7.5
+      },
+      {
+        "name": "/session.js",
+        "bytes": 4591,
+        "duration": 10.39999999999418
       },
       {
         "name": "/style.css",
-        "bytes": 10906,
-        "duration": 8.29999999993015
+        "bytes": 11466,
+        "duration": 8
       },
       {
         "name": "/assets/italic.woff2",
         "bytes": 22428,
-        "duration": 8.899999999906868
-      },
-      {
-        "name": "/session.js",
-        "bytes": 3653,
-        "duration": 8.399999999906868
+        "duration": 8.60000000000582
       },
       {
         "name": "/assets/mark.svg",
         "bytes": 535,
-        "duration": 9.699999999953434
+        "duration": 10
       },
       {
         "name": "/app.js",
-        "bytes": 13470,
-        "duration": 9.400000000023283
+        "bytes": 13604,
+        "duration": 10.10000000000582
       },
       {
         "name": "/ui.js",
         "bytes": 1266,
-        "duration": 1.8000000000465661
+        "duration": 1.2999999999883585
       },
       {
         "name": "/exchange.js",
-        "bytes": 10573,
-        "duration": 1.5
+        "bytes": 10614,
+        "duration": 1.8000000000174623
       },
       {
         "name": "/assets/body.woff2",
         "bytes": 14500,
-        "duration": 15.899999999906868
+        "duration": 16.10000000000582
       },
       {
         "name": "/assets/body-semibold.woff2",
         "bytes": 14444,
-        "duration": 15.699999999953434
+        "duration": 13.10000000000582
       },
       {
         "name": "/assets/mono.woff2",
         "bytes": 15008,
-        "duration": 15.900000000023283
+        "duration": 13.39999999999418
       },
       {
         "name": "/landing.js",
-        "bytes": 2134,
-        "duration": 3.5
+        "bytes": 2143,
+        "duration": 2.5
       },
       {
         "name": "/floor-art.js",
         "bytes": 5289,
-        "duration": 3.5
+        "duration": 2.8000000000174623
       },
       {
         "name": "/worker.js",
-        "bytes": 2153,
-        "duration": -8.099999999976717
+        "bytes": 2399,
+        "duration": -10.400000000023283
       },
       {
         "name": "/engine-api.js",
         "bytes": 1502,
-        "duration": 1.2000000000698492
+        "duration": 1.1000000000058208
       }
     ]
   },
