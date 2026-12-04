@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {performance} from 'node:perf_hooks';
 import {bsm,bounds,impliedVol,tree,monteCarlo,payoff,payoffLimits,futures,calendarPosition} from '../public/quant/pricing.mjs';
+import {pairedFixes,portfolioRisk} from '../public/quant/multi-risk.mjs';
 import {surfaceData} from '../public/quant/surface.mjs';
-import {account,fill,mark,backtest,risk,fxBars,eventBars} from '../public/quant/portfolio.mjs';
+import {account,fill,mark,backtest,risk,fxBars,eventBars,orderFlow} from '../public/quant/portfolio.mjs';
 const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
 const close=(a,b,tol)=>assert.ok(Math.abs(a-b)<=tol,`${a} vs ${b}; tolerance ${tol}`);
 const tests=[];
@@ -131,6 +132,47 @@ check('Seeded C++/WASM exchange strategy ledger',()=>{
   assert.deepEqual(runExchange(engine),simulation);
   close(simulation.end.equity,10000+simulation.end.realized+simulation.end.unrealized-simulation.end.fees,1e-8);
 });
+const fx=read('../public/quant/fx.json'), gbp=read('../public/quant/gbp.json'), signals=read('../public/quant/signals.json');
+const scored=fxBars(fx,signals).filter(b=>b.date>='2023');
+const scoreRuns=[1,5,20].map(delay=>({delay,run:backtest(scored,{method:'Model score',delay})}));
+check('Forecast strategy uses holdout scores for its actual execution delay',()=>{
+  const positions=new Map(scored.map((row,i)=>[row.date,i]));
+  for(const {delay,run} of scoreRuns){
+    assert.ok(run.trades.length>10);
+    for(const tr of run.trades){
+      const i=positions.get(tr.decision);
+      assert.equal(positions.get(tr.fillDate),i+delay);
+      assert.equal(tr.signal,scored[i].forecast.scores[delay-1]);
+      assert.ok(Date.parse(tr.decision)-Date.parse(tr.available)>=14*86400000);
+      assert.equal(tr.target,tr.signal>0?2000:0);
+    }
+    close(run.end.equity,10000+run.end.realized+run.end.unrealized-run.end.fees,1e-8);
+  }
+});
+const ofi=runExchange(engine,{method:'Order flow imbalance'});
+check('Order flow imbalance uses changing prices and displayed quantities',()=>{
+  const prior={bid:99,bidSize:9,ask:101,askSize:11};
+  assert.equal(orderFlow({...prior,bidSize:20,askSize:8},prior),14);
+  assert.equal(orderFlow({bid:100,bidSize:20,ask:102,askSize:8},prior),31);
+  assert.ok(ofi.trades.length>0);assert.notDeepEqual(ofi.trades,simulation.trades);
+  assert.deepEqual(ofi,runExchange(engine,{method:'Order flow imbalance'}));
+});
+const crossed=pairedFixes(fx,gbp);
+const config={cash:10000,eurUnits:2000,gbpUnits:1200,calls:2,concentrationLimit:.35,lossLimit:.01};
+const multi=portfolioRisk(crossed,config);
+check('Aligned multi-currency shocks preserve dates, units and limit breaches',()=>{
+  const fixture=pairedFixes([['2024-01-01',1],['2024-01-02',2],['2024-01-03',3]],[['2024-01-01',2],['2024-01-03',4]]);
+  assert.deepEqual(fixture.map(r=>r.date),['2024-01-01','2024-01-03']);
+  close(multi.scenario(0,-10,0,0),-config.gbpUnits*multi.last.gbp*.1,1e-8);
+  close(multi.scenario(0,0,0,0),0,1e-8);assert.equal(multi.changes,crossed.length-1);
+  const cash=portfolioRisk(crossed,{...config,eurUnits:0,gbpUnits:0,calls:0});
+  assert.equal(cash.stats.expectedShortfall,0);assert.deepEqual(cash.flags,[false,false]);
+  const tight=portfolioRisk(crossed,{...config,concentrationLimit:0,lossLimit:0});
+  assert.deepEqual(tight.flags,[true,true]);
+});
+evidence.modelStrategy=scoreRuns.map(({delay,run})=>({delay,trades:run.trades.length,net:run.net,gross:run.gross,maxDrawdown:run.maxDD}));
+evidence.flowStrategy={commands:ofi.commands,fills:ofi.trades.length,equity:ofi.end.equity};
+evidence.pairedRisk={n:crossed.length,changes:multi.changes,value:multi.value,var95:multi.value*multi.stats.historicalVaR,expectedShortfall:multi.value*multi.stats.expectedShortfall,fxConcentration:multi.concentration};
 if(process.argv.includes('--record')){
   evidence.exchangeRun={commands:simulation.commands,fills:simulation.trades.length,sharesFilled:simulation.executions,sharesRequested:simulation.requests,end:simulation.end};
   writeFileSync(new URL('../public/quant/verification.json',import.meta.url),JSON.stringify(evidence,null,2)+'\n');

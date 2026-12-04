@@ -4,7 +4,8 @@ import hashlib
 import json
 import unittest
 import numpy as np
-from studies import PUBLIC, classification, daily, prob_model, synthetic
+from studies import PUBLIC, classification, daily, daily_features, prob_model, synthetic
+from signals import make as make_signals
 
 
 class ForecastChecks(unittest.TestCase):
@@ -51,6 +52,35 @@ class ForecastChecks(unittest.TestCase):
             for name,model in latest[track].items():
                 old=self.raw['daily'][-1]['models'][track][name]
                 self.assertAlmostEqual(model['RMSE'],old['RMSE'],places=6)
+    def test_model_strategy_signal_provenance(self):
+        rows=json.loads((PUBLIC/'fx.json').read_text())
+        signal=json.loads((PUBLIC/'signals.json').read_text())
+        dates,ret,x,ends,origins=daily_features(rows)
+        first=next(i for i,(d,_) in enumerate(rows) if d>='2023')
+        sample=np.where(ends==first)[0][0]
+        when,available,forecasts=signal['decisions'][0]
+        self.assertEqual(rows[first][0],when)
+        self.assertEqual(rows[origins[sample]][0],available)
+        for i,m in enumerate(signal['models']):
+            lag=m['delay']
+            self.assertAlmostEqual(float(np.dot(x[sample],m['coefficients']))+m['intercept'],forecasts[i],places=6)
+            self.assertEqual(ret[first+lag+1],10000*(np.log(rows[first+lag+1][1])-np.log(rows[first+lag][1])))
+            self.assertLess(m['lastTrainTarget'],when)
+        # Changes to post-decision observations cannot affect the fitted models
+        # or the already-issued first holdout forecast.
+        changed=[list(row) for row in rows]
+        for i in range(first+1,len(changed)):changed[i][1]*=1.05
+        revised=make_signals(changed)
+        self.assertEqual(signal['decisions'][0],revised['decisions'][0])
+        self.assertEqual(signal['models'][0]['coefficients'],revised['models'][0]['coefficients'])
+    def test_all_error_bins_cover_the_entire_fold(self):
+        for f in self.raw['daily']:
+            for group in f['models'].values():
+                for m in group.values():
+                    h=m['errorHistogram']
+                    self.assertEqual(sum(h['counts']),f['n'])
+                    self.assertEqual(len(h['edges']),len(h['counts'])+1)
+                    self.assertTrue(np.all(np.diff(h['edges'])>0))
     def test_historical_confusion_and_calibration(self):
         fi=json.loads((PUBLIC/'fi-study.json').read_text())
         for m in fi['models'].values():

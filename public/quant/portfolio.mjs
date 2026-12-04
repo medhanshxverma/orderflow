@@ -47,11 +47,12 @@ export function risk(returns) {
   if(!returns.length||returns.some(r=>!Number.isFinite(r)))throw new RangeError('Finite returns required');
   const sorted=returns.slice().sort((a,b)=>a-b), count=Math.max(1,Math.ceil(.05*sorted.length));
   const vol=stdev(returns);
-  return {historicalVaR:-sorted[count-1],expectedShortfall:-mean(sorted.slice(0,count)),
+  return {historicalVaR:0-sorted[count-1],expectedShortfall:0-mean(sorted.slice(0,count)),
     parametricVaR:1.64485362695*vol-mean(returns),annualVol:vol*Math.sqrt(252)};
 }
-export function fxBars(rows) {
-  return rows.map(([date,price])=>({date,price}));
+export function fxBars(rows,signals) {
+  const forecasts=new Map(signals?.decisions.map(([date,available,scores])=>[date,{available,scores}])??[]);
+  return rows.map(([date,price])=>({date,price,forecast:forecasts.get(date)}));
 }
 export function eventBars(rows) {
   // Users supply top-of-book rows at strictly increasing event IDs, ordered by exchange time.
@@ -63,7 +64,7 @@ export function eventBars(rows) {
   });
 }
 function imbalance(b){const sum=b.bidSize+b.askSize;return sum?(b.bidSize-b.askSize)/sum:0;}
-function orderFlow(now,prev) {
+export function orderFlow(now,prev) {
   // Signed change in top-level bid and ask supply, accounting for price moves.
   return (now.bid>=prev.bid?now.bidSize:0)-(now.bid<=prev.bid?prev.bidSize:0)
     -(now.ask<=prev.ask?now.askSize:0)+(now.ask>=prev.ask?prev.askSize:0);
@@ -106,6 +107,12 @@ export function backtest(bars, params={}) {
       const cutoff=Date.parse(b.date)-14*86400000;
       while(lastAvailable+1<=i && Date.parse(bars[lastAvailable+1].date)<=cutoff)lastAvailable++;
     } else lastAvailable=i;
+    if(opt.mode==='daily'&&opt.method==='Model score'){
+      const forecast=b.forecast,signal=forecast?.scores[opt.delay-1];
+      if(!Number.isFinite(signal)||!(Date.parse(b.date)-Date.parse(forecast.available)>=14*86400000))throw Error('Timestamped holdout prediction unavailable');
+      decisions[i]={date:b.date,available:forecast.available,signal,target:signal>0?opt.limit:0};
+      continue;
+    }
     const j=lastAvailable;
     if(j<opt.lookback)continue;
     const win=bars.slice(j-opt.lookback+1,j+1).map(row=>row.price), latest=bars[j];

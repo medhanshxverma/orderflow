@@ -1,0 +1,205 @@
+{
+  "runs": [
+    {
+      "browser": "chromium",
+      "version": "159.0.8154.6",
+      "status": "passed"
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "status": "passed"
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "status": "passed"
+    }
+  ],
+  "accessibility": [
+    {
+      "route": "overview-light",
+      "violations": []
+    },
+    {
+      "route": "overview-dark",
+      "violations": []
+    },
+    {
+      "route": "quant",
+      "violations": []
+    },
+    {
+      "route": "strategy",
+      "violations": []
+    },
+    {
+      "route": "derivatives",
+      "violations": []
+    },
+    {
+      "route": "risk",
+      "violations": []
+    },
+    {
+      "route": "trading",
+      "violations": []
+    },
+    {
+      "route": "network",
+      "violations": []
+    },
+    {
+      "route": "engine",
+      "violations": []
+    },
+    {
+      "route": "journal",
+      "violations": []
+    },
+    {
+      "route": "settings",
+      "violations": []
+    },
+    {
+      "route": "about",
+      "violations": []
+    }
+  ],
+  "timing": {
+    "navigation": {
+      "name": "http://127.0.0.1:8080/",
+      "entryType": "navigation",
+      "startTime": 0,
+      "duration": 89.59999999997672,
+      "navigationId": 4433,
+      "initiatorType": "navigation",
+      "deliveryType": "",
+      "nextHopProtocol": "http/1.0",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/html",
+      "contentEncoding": "",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedRouterSource": "",
+      "workerFinalRouterSource": "",
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 0.09999999997671694,
+      "domainLookupStart": 1,
+      "domainLookupEnd": 1,
+      "connectStart": 1,
+      "secureConnectionStart": 0,
+      "connectEnd": 1.1999999999534339,
+      "requestStart": 1.2999999999301508,
+      "responseStart": 45.59999999997672,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 45.59999999997672,
+      "responseEnd": 46.09999999997672,
+      "transferSize": 4672,
+      "encodedBodySize": 4372,
+      "decodedBodySize": 4372,
+      "responseStatus": 200,
+      "serverTiming": [],
+      "unloadEventStart": 0,
+      "unloadEventEnd": 0,
+      "domInteractive": 54.199999999953434,
+      "domContentLoadedEventStart": 89.40000000002328,
+      "domContentLoadedEventEnd": 89.40000000002328,
+      "domComplete": 89.59999999997672,
+      "loadEventStart": 89.59999999997672,
+      "loadEventEnd": 89.59999999997672,
+      "type": "navigate",
+      "redirectCount": 0,
+      "activationStart": 0,
+      "criticalCHRestart": 0,
+      "notRestoredReasons": null,
+      "confidence": {
+        "randomizedTriggerRate": 0.4994798,
+        "value": "low"
+      }
+    },
+    "resources": [
+      {
+        "name": "/assets/serif.woff2",
+        "bytes": 21332,
+        "duration": 9.099999999976717
+      },
+      {
+        "name": "/style.css",
+        "bytes": 10906,
+        "duration": 8.29999999993015
+      },
+      {
+        "name": "/assets/italic.woff2",
+        "bytes": 22428,
+        "duration": 8.899999999906868
+      },
+      {
+        "name": "/session.js",
+        "bytes": 3653,
+        "duration": 8.399999999906868
+      },
+      {
+        "name": "/assets/mark.svg",
+        "bytes": 535,
+        "duration": 9.699999999953434
+      },
+      {
+        "name": "/app.js",
+        "bytes": 13470,
+        "duration": 9.400000000023283
+      },
+      {
+        "name": "/ui.js",
+        "bytes": 1266,
+        "duration": 1.8000000000465661
+      },
+      {
+        "name": "/exchange.js",
+        "bytes": 10573,
+        "duration": 1.5
+      },
+      {
+        "name": "/assets/body.woff2",
+        "bytes": 14500,
+        "duration": 15.899999999906868
+      },
+      {
+        "name": "/assets/body-semibold.woff2",
+        "bytes": 14444,
+        "duration": 15.699999999953434
+      },
+      {
+        "name": "/assets/mono.woff2",
+        "bytes": 15008,
+        "duration": 15.900000000023283
+      },
+      {
+        "name": "/landing.js",
+        "bytes": 2134,
+        "duration": 3.5
+      },
+      {
+        "name": "/floor-art.js",
+        "bytes": 5289,
+        "duration": 3.5
+      },
+      {
+        "name": "/worker.js",
+        "bytes": 2153,
+        "duration": -8.099999999976717
+      },
+      {
+        "name": "/engine-api.js",
+        "bytes": 1502,
+        "duration": 1.2000000000698492
+      }
+    ]
+  },
+  "overflows": [],
+  "errors": []
+}

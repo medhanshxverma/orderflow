@@ -58,5 +58,5 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  finally{await browser.close();writeFileSync(out+'/report.json',JSON.stringify({...report,errors},null,2));}
 }
 console.log(JSON.stringify({runs:report.runs,errors,overflows:report.overflows}));
-if(errors.length||report.runs.some(r=>r.status!=='passed'))process.exitCode=1;
+if(report.overflows.length||report.accessibility.some(a=>a.violations.length)||errors.length||report.runs.some(r=>r.status!=='passed'))process.exitCode=1;
 

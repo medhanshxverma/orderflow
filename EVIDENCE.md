@@ -1,3 +1,16 @@
-# Evidence
+# Evidence register
 
-Record configurations and actual results alongside reproducing commands.
+| Question | Reproduce | Artifacts and interpretation |
+|---|---|---|
+| Do the matchers agree? | `make test` and `make sanitize` | [Hand-calculated cases](tests/contract.cpp), [million-command differential](tests/differential.cpp), [native/WASM parity](tests/parity.mjs), [worker rollback](tests/worker.mjs). |
+| What does a different FIFO layout cost? | `make benchmark` | [180 measured trials](public/data/benchmark.json), [timing boundaries and negative findings](docs/BENCHMARKS.md). |
+| Does the runtime change performance? | `make runtime-bench` | [20 native/Node-WASM repetitions](public/data/runtimes.json). Both produced the same fill count. |
+| What can be reconstructed? | Follow the [historical runbook](history/README.md) | [Real bounded-source counts and hashes](history/evidence.json). Historical export/warehouse validation ran locally. |
+| Can a forecast predict direction? | Follow the [quant runbook](quant/README.md) | [FI-2010 results](public/quant/fi-study.json), [chronological daily and synthetic trials](public/quant/studies.json), [research report](quant/RESEARCH.md). |
+| Do prices and accounts reconcile? | `node quant/verify.mjs` | [QuantLib references](quant/quantlib.json), [recorded pricing and cost scenarios](public/quant/verification.json). |
+| What happens during failures? | Follow the [process-cluster instructions](institution/README.md) | [Recovery recording](public/data/institution.json) and [private verification](institution/evidence/README.md). |
+| Can an analyst select the right evidence? | `node tests/analyst.mjs` and private local inference harness | [Connected model report](institution/evidence/INFERENCE.md), [private integration evidence](institution/evidence/README.md). |
+| Does the site work? | GitHub Actions on Linux runs [the browser suite](tests/browser.mjs) | [Cross-browser results](docs/evidence/browser.json), [before/after performance observations](docs/evidence/lighthouse.json), [screenshots](docs/media). |
+| Can another developer reproduce the work? | Use an empty checkout, then the README and subsystem runbooks. | [Release checks](https://github.com/medhanshxverma/orderflow/actions), [acceptance matrix](ACCEPTANCE.md), [known limitations and resume steps](STATUS.md). |
+
+Raw evidence is scoped to the specified hardware, data, horizon, costs and simulated execution contract. Changing those conditions is a new experiment.

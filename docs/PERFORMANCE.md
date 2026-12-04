@@ -1,0 +1,7 @@
+# Public performance and accessibility
+
+The initial remote Chromium run caught horizontal overflow at 320 CSS pixels. The follow-up constrained grid children and small-screen controls. The first Lighthouse mobile simulation scored 84/100 for performance with cumulative layout shift around 0.18. Static initial markup and an explicit 620:324 diagram footprint let the browser reserve the matching floor before its worker returns. The follow-up scored **99/100 performance, 100/100 accessibility, CLS 0.000**.
+
+These were Lighthouse 13.7.0 measurements against a loopback static server on GitHub-hosted Linux runners, using Lighthouse's simulated mobile network/CPU settings. They are individual laboratory samples, and the runners vary. The [machine-readable performance report](evidence/lighthouse.json) includes browser versions, benchmark index, emulation and throttle settings, LCP, FCP, total blocking time and Speed Index. Retain the original observations when repeating the run.
+
+The remote suite exercised Chromium 159, Firefox 159 and WebKit 27.2. It exercised both themes, browser-local persistence, order inspection, a queue-consuming fill, branching, historical replay, keyboard palette, pricing and research controls, and simulated desk confirmation. The overview was tested at 320, 390, 768, 1280, 1440 and 1920 pixels. Automated axe checks sampled named routes and themes. WCAG conformance and screen-reader usability require further human review. [Browser evidence](evidence/browser.json) · [Actual screenshots](media) · [Test source](../tests/browser.mjs)

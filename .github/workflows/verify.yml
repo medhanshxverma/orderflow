@@ -22,6 +22,17 @@ jobs:
       - run: HISTORY_SANITIZE=1 python3 history/test_history.py
       - run: node institution/tests/desk.mjs
       - run: python3 scripts/audit.py
+  private-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+      - run: python institution/local.py setup --state-dir "$RUNNER_TEMP/private-orderflow" --pg-bin "$(pg_config --bindir)"
+      - run: python institution/local.py test --state-dir "$RUNNER_TEMP/private-orderflow"
+      - run: python institution/local.py stop --state-dir "$RUNNER_TEMP/private-orderflow"
+        if: always()
   browser:
     runs-on: ubuntu-latest
     steps:
@@ -41,7 +52,7 @@ jobs:
           name: visual-verification
           path: build/qa/
   deploy:
-    needs: [engine, browser]
+    needs: [engine, browser, private-tests]
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -52,10 +63,13 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/configure-pages@v6.0.0
+      - uses: actions/upload-pages-artifact@v5.0.0
         with:
+          name: pages-${{ github.run_attempt }}
           path: public
       - id: pages
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5.0.1
+        with:
+          artifact_name: pages-${{ github.run_attempt }}
 

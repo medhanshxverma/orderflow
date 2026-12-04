@@ -57,7 +57,7 @@ export async function lab(){
     $('scenario').onchange=select;select();
 }
 export async function engine(){
-    main.innerHTML=head('Engine room','Measuring the queue.','Compare native C++ queue implementations on identical command streams.')+'<section class="panel stack"><div class="formgrid"><label>Workload<select id="workload">'+['deep','aggressive','cancel','amend','sparse','mixed'].map(w=>'<option>'+w+'</option>').join('')+'</select></label><label>Commands per trial<select id="size"><option>10000</option><option>100000</option><option selected>1000000</option></select></label></div><div id="benchresult" aria-live="polite">Loading recorded trials…</div></section><div class="indexlinks"><a href="data/benchmark.json">Raw trial records</a><a href="'+repo+'/blob/main/docs/BENCHMARKS.md">Methodology</a><a href="#network">Market Network</a></div>';
+    main.innerHTML=head('Engine room','Measuring the queue.','Compare native C++ queue implementations on identical command streams.')+'<section class="panel stack"><div class="formgrid"><label>Workload<select id="workload">'+['deep','aggressive','cancel','amend','sparse','mixed'].map(w=>'<option>'+w+'</option>').join('')+'</select></label><label>Commands per trial<select id="size"><option>10000</option><option>100000</option><option selected>1000000</option></select></label></div><div id="benchresult" aria-live="polite">Loading recorded trials…</div></section><div class="indexlinks"><a href="data/benchmark.json">Raw trial records</a><a href="'+repo+'/tree/main/perf">Scaling and serialization study</a><a href="data/runtimes.json">Native and WASM runs</a><a href="'+repo+'/blob/main/docs/BENCHMARKS.md">Methodology</a><a href="#network">Market Network</a></div>';
     const d=await (await fetch('data/benchmark.json')).json();if(!$('workload'))return;
     function draw(){
         const rows=d.runs.filter(r=>r.workload===$('workload').value && r.count===+$('size').value);
@@ -69,6 +69,7 @@ export async function engine(){
 }
 export function journal(){
     const reports=[
+        ['Anatomy of liquidity','In a 128-frame synthetic tape, changing order size changes the levels consumed and the realized execution cost.','replay','Inspect liquidity'],
         ['Matching rules under pressure','One million randomized commands compare the scan oracle, list queues and intrusive links.','engine','Compare engines'],
         ['Reconstructing historical liquidity','Inspect the Nasdaq parser’s bounded coverage and paired LOBSTER depth checks.','replay','Explore replay'],
         ['Forecasting the next move','Review chronological evaluations, label construction and model comparisons.','quant','Open Quant Studio'],

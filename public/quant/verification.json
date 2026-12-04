@@ -12,7 +12,10 @@
     "Aggressive event fills respect observed opposite depth and execution delay",
     "Calendar near-expiry residual, debit, tail bounds and QuantLib cross-check",
     "Surface masks preserve holes, remove adjacent faces and retain exact nodes",
-    "Seeded C++/WASM exchange strategy ledger"
+    "Seeded C++/WASM exchange strategy ledger",
+    "Forecast strategy uses holdout scores for its actual execution delay",
+    "Order flow imbalance uses changing prices and displayed quantities",
+    "Aligned multi-currency shocks preserve dates, units and limit breaches"
   ],
   "maxPriceError": 0.000007952863290583423,
   "maxCalendarPnlError": 0.0011941785182898457,
@@ -46,7 +49,7 @@
       "paths": 1000,
       "steps": 32,
       "seed": 42,
-      "elapsedMs": 1.9007919999999956
+      "elapsedMs": 2.447375000000001
     },
     {
       "price": 10.72532140326933,
@@ -56,7 +59,7 @@
       "paths": 4000,
       "steps": 32,
       "seed": 42,
-      "elapsedMs": 4.036166000000009
+      "elapsedMs": 5.474374999999995
     },
     {
       "price": 10.420901130036484,
@@ -66,7 +69,7 @@
       "paths": 16000,
       "steps": 32,
       "seed": 42,
-      "elapsedMs": 8.072457999999997
+      "elapsedMs": 11.417124999999999
     }
   ],
   "scenarios": [
@@ -106,6 +109,45 @@
       "maxDrawdown": 0.027710619019701177
     }
   ],
+  "modelStrategy": [
+    {
+      "delay": 1,
+      "trades": 138,
+      "net": -0.0020246235000001,
+      "gross": 0.0013939999999998953,
+      "maxDrawdown": 0.009795740964716138
+    },
+    {
+      "delay": 5,
+      "trades": 308,
+      "net": -0.011141930099999975,
+      "gross": -0.0034640000000001336,
+      "maxDrawdown": 0.017217561616333477
+    },
+    {
+      "delay": 20,
+      "trades": 209,
+      "net": -0.013348519400000036,
+      "gross": -0.008153999999999884,
+      "maxDrawdown": 0.013348519400000036
+    }
+  ],
+  "flowStrategy": {
+    "commands": 513,
+    "fills": 78,
+    "equity": 9956.636764
+  },
+  "pairedRisk": {
+    "n": 500,
+    "changes": 499,
+    "value": 13580.50579311544,
+    "var95": 24.644252503023974,
+    "expectedShortfall": 33.110479484047765,
+    "fxConcentration": [
+      0.15301240062567203,
+      0.11063800000451338
+    ]
+  },
   "exchangeRun": {
     "commands": 511,
     "fills": 74,

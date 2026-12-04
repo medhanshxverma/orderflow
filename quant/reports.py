@@ -9,7 +9,7 @@ def table(headers,rows):
     return '\n'.join(['| '+' | '.join(headers)+' |','|'+'---|'*len(headers)]+['| '+' | '.join(str(x) for x in row)+' |' for row in rows])
 def make():
     studies=load('studies.json'); fi=load('fi-study.json'); v=load('verification.json')
-    micro=studies['micro'][-1]; fx=studies['daily'][-1]
+    micro=studies['micro'][-1]; fx=studies['daily'][-1]; signals=load('signals.json'); risk=v['pairedRisk']
     a=fi['audit']['test']
     content=f"""# Can the book predict the market?
 
@@ -43,7 +43,7 @@ The frozen Board of Governors H.10 sample contains 2,498 nonmissing noon buying-
 
 A linear return model changes RMSE by less than one basis point relative to the random walk. Gradient boosting worsens it in the final period. The linear volatility model lowers MAE relative to the training mean. Overlapping volatility targets are serially dependent. We did not compute iid confidence intervals or significance tests. The study uses revised historical downloads, indicative rates and an assumed publication lag. It cannot establish real-time availability of every vintage.
 
-The interactive **Quant Studio** plots held-out forecasts, confusion matrices, calibration bins and error quantiles from the recorded evidence. [Full results](../public/quant/studies.json) · [training and evaluation code](studies.py) · [FI-2010 evaluation](fi_study.py)
+The interactive **Quant Studio** displays held-out forecasts, confusion matrices, reliability diagrams, calibration bins and twelve-bin error histograms. Each histogram includes every evaluation residual in the selected fold. Exact bin counts and percentile tables are available alongside the charts. [Full results](../public/quant/studies.json) · [training and evaluation code](studies.py) · [FI-2010 evaluation](fi_study.py)
 
 ## When alpha disappears
 
@@ -54,6 +54,22 @@ Can a delayed daily momentum rule bear transaction costs? Each full rerun starts
 The zero-commission result was already negative before spread and slippage. Raising commission deepened the loss. These are modeled trades at indicative benchmark observations, and the assumed execution model admits no borrowing or short sales. The **Strategy Lab** reruns execution, shows the equity curve and exposes each fill's decision, inputs, costs and resulting account state.
 
 In the separate synthetic C++ experiment, seed 42 generated {v['exchangeRun']['commands']} commands and {v['exchangeRun']['fills']} engine executions. Of {v['exchangeRun']['sharesRequested']:,} requested shares, {v['exchangeRun']['sharesFilled']:,} filled. The account ended at USD {v['exchangeRun']['end']['equity']:,.2f}. External quotes refresh once per scenario step; pending strategy decisions act on the following quotes. Results have no historical interpretation. [Engine experiment](../public/quant/exchange-run.mjs) · [Accounting](../public/quant/portfolio.mjs)
+
+### A forecast must start after execution
+
+OrderFlow also fit twenty fixed OLS models using the same lagged FX features as the daily research study. For decision observation *i* and execution lag *d*, the target is 10,000 × log(P[i+d+1] / P[i+d]). The predicted return begins at the modeled entry fix. Features end at least fourteen calendar days before the decision. All training labels end by the publication cutoff before 2023. Each selected lag uses its own fitted prediction series. No held-out data determine its coefficients or decision threshold. The initial one-fix model used {signals['models'][0]['trainRows']:,} samples, with its last training target at {signals['models'][0]['lastTrainTarget']}. The record contains {len(signals['decisions'])} decision dates and includes forecast-only tail dates whose outcomes fall beyond the frozen file.
+
+{table(['Execution lag (fixes)','Fills','Gross (same fills)','Net','Max drawdown'],[[x['delay'],x['trades'],f"{x['gross']:.3%}",f"{x['net']:.3%}",f"{x['maxDrawdown']:.3%}"] for x in v['modelStrategy']])}
+
+Positive predictions target EUR 2,000 and all other scores target zero. Averaged over these 2023–24 observations, a positive pre-cost return at one fix became a loss after costs. The delay comparison changes the model target and the executions together. It cannot isolate the causal cost of latency. The holdout period has already been inspected in related studies. This is a subsequent engineering experiment rather than an untouched confirmatory test. [Model fitting](signals.py) · [Dated scores and coefficients](../public/quant/signals.json)
+
+### Static depth and event flow
+
+After each update, the WASM strategy can use either displayed depth imbalance or the signed change in best bid and ask supply, adjusted for a move in either quote price. The event-based signal is normalized by summed displayed depth across the two observations. Its raw form is available in the historical adapter. Both policies delay the decision until the next synthetic quote refresh. The seed-42 OFI run emitted {v['flowStrategy']['fills']} executions from {v['flowStrategy']['commands']} exchange commands and closed at USD {v['flowStrategy']['equity']:,.2f}. The strategy's own fills can alter later displayed depth.
+
+### Currency concentration and joint shocks
+
+For a hypothetical USD 10,000 cash holding, EUR 2,000, GBP 1,200 and two 100-unit European EUR calls, we aligned {risk['n']} common Board H.10 observation dates in 2023–24 before computing {risk['changes']} joint currency changes. The call assumes a fixed six-month tenor, strike 1.05, flat USD rate 3%, EUR yield 2% and volatility 15%. Applying each observed EUR/GBP pair to the marked endpoint portfolio gave USD {risk['value']:,.2f} gross account value, historical 95% one-observation VaR of USD {risk['var95']:.2f} and historical expected shortfall of USD {risk['expectedShortfall']:.2f}. FX asset concentration measured by marked value divided by total equity was {risk['fxConcentration'][0]:.2%} in EUR-linked assets and {risk['fxConcentration'][1]:.2%} in GBP. Missing-date alignment preserves observed joint moves. The user can vary the currency and VaR limits and inspect breaches. This analysis has no independent sector exposure and does not estimate future crisis correlations. [Portfolio calculations](../public/quant/multi-risk.mjs) · [Board GBP source](https://www.federalreserve.gov/releases/h10/hist/dat00_uk.htm)
 
 ## The mathematics of uncertainty
 

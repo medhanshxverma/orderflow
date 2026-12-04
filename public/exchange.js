@@ -28,6 +28,7 @@ function repaint(){
     if(!$('diagram'))return;
     $('diagram').replaceChildren(drawing(S.state.book,inspect,aggregate && !$('quick'),S.state.events));
     const stat=S.stats();$('caption').textContent='Spread '+cash(stat.spread)+' · '+S.state.book.length+' resting';
+    if($('quick'))$('quick').disabled=false;
     if($('levels')){
         const d=S.depth().flat(),total=d.length;
         $('levels').innerHTML=visible(d.slice(0,100),l=>'<tr><td>'+(l.orders[0].side?'Ask':'Bid')+'</td><td>'+cash(l.price)+'</td><td>'+l.qty+'</td><td>'+l.orders.slice(0,12).map(o=>'<button type="button" data-inspect="'+o.id+'">'+o.id+'</button>').join(' · ')+(l.orders.length>12?' +'+(l.orders.length-12):'')+'</td></tr>')||'<tr><td colspan="4">Empty book</td></tr>';

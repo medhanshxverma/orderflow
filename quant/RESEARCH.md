@@ -56,7 +56,7 @@ The frozen Board of Governors H.10 sample contains 2,498 nonmissing noon buying-
 
 A linear return model changes RMSE by less than one basis point relative to the random walk. Gradient boosting worsens it in the final period. The linear volatility model lowers MAE relative to the training mean. Overlapping volatility targets are serially dependent. We did not compute iid confidence intervals or significance tests. The study uses revised historical downloads, indicative rates and an assumed publication lag. It cannot establish real-time availability of every vintage.
 
-The interactive **Quant Studio** plots held-out forecasts, confusion matrices, calibration bins and error quantiles from the recorded evidence. [Full results](../public/quant/studies.json) · [training and evaluation code](studies.py) · [FI-2010 evaluation](fi_study.py)
+The interactive **Quant Studio** displays held-out forecasts, confusion matrices, reliability diagrams, calibration bins and twelve-bin error histograms. Each histogram includes every evaluation residual in the selected fold. Exact bin counts and percentile tables are available alongside the charts. [Full results](../public/quant/studies.json) · [training and evaluation code](studies.py) · [FI-2010 evaluation](fi_study.py)
 
 ## When alpha disappears
 
@@ -73,6 +73,26 @@ Can a delayed daily momentum rule bear transaction costs? Each full rerun starts
 The zero-commission result was already negative before spread and slippage. Raising commission deepened the loss. These are modeled trades at indicative benchmark observations, and the assumed execution model admits no borrowing or short sales. The **Strategy Lab** reruns execution, shows the equity curve and exposes each fill's decision, inputs, costs and resulting account state.
 
 In the separate synthetic C++ experiment, seed 42 generated 511 commands and 74 engine executions. Of 2,025 requested shares, 1,360 filled. The account ended at USD 9,970.03. External quotes refresh once per scenario step; pending strategy decisions act on the following quotes. Results have no historical interpretation. [Engine experiment](../public/quant/exchange-run.mjs) · [Accounting](../public/quant/portfolio.mjs)
+
+### A forecast must start after execution
+
+OrderFlow also fit twenty fixed OLS models using the same lagged FX features as the daily research study. For decision observation *i* and execution lag *d*, the target is 10,000 × log(P[i+d+1] / P[i+d]). The predicted return begins at the modeled entry fix. Features end at least fourteen calendar days before the decision. All training labels end by the publication cutoff before 2023. Each selected lag uses its own fitted prediction series. No held-out data determine its coefficients or decision threshold. The initial one-fix model used 1,919 samples, with its last training target at 2022-12-20. The record contains 500 decision dates and includes forecast-only tail dates whose outcomes fall beyond the frozen file.
+
+| Execution lag (fixes) | Fills | Gross (same fills) | Net | Max drawdown |
+|---|---|---|---|---|
+| 1 | 138 | 0.139% | -0.202% | 0.980% |
+| 5 | 308 | -0.346% | -1.114% | 1.722% |
+| 20 | 209 | -0.815% | -1.335% | 1.335% |
+
+Positive predictions target EUR 2,000 and all other scores target zero. Averaged over these 2023–24 observations, a positive pre-cost return at one fix became a loss after costs. The delay comparison changes the model target and the executions together. It cannot isolate the causal cost of latency. The holdout period has already been inspected in related studies. This is a subsequent engineering experiment rather than an untouched confirmatory test. [Model fitting](signals.py) · [Dated scores and coefficients](../public/quant/signals.json)
+
+### Static depth and event flow
+
+After each update, the WASM strategy can use either displayed depth imbalance or the signed change in best bid and ask supply, adjusted for a move in either quote price. The event-based signal is normalized by summed displayed depth across the two observations. Its raw form is available in the historical adapter. Both policies delay the decision until the next synthetic quote refresh. The seed-42 OFI run emitted 78 executions from 513 exchange commands and closed at USD 9,956.64. The strategy's own fills can alter later displayed depth.
+
+### Currency concentration and joint shocks
+
+For a hypothetical USD 10,000 cash holding, EUR 2,000, GBP 1,200 and two 100-unit European EUR calls, we aligned 500 common Board H.10 observation dates in 2023–24 before computing 499 joint currency changes. The call assumes a fixed six-month tenor, strike 1.05, flat USD rate 3%, EUR yield 2% and volatility 15%. Applying each observed EUR/GBP pair to the marked endpoint portfolio gave USD 13,580.51 gross account value, historical 95% one-observation VaR of USD 24.64 and historical expected shortfall of USD 33.11. FX asset concentration measured by marked value divided by total equity was 15.30% in EUR-linked assets and 11.06% in GBP. Missing-date alignment preserves observed joint moves. The user can vary the currency and VaR limits and inspect breaches. This analysis has no independent sector exposure and does not estimate future crisis correlations. [Portfolio calculations](../public/quant/multi-risk.mjs) · [Board GBP source](https://www.federalreserve.gov/releases/h10/hist/dat00_uk.htm)
 
 ## The mathematics of uncertainty
 

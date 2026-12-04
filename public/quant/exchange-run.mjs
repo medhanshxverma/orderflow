@@ -1,8 +1,9 @@
-import {account,fill,mark} from './portfolio.mjs';
+import {account,fill,mark,orderFlow} from './portfolio.mjs';
 
-export function runExchange(engine, {seed=42, fee=2, limit=40, threshold=.18}={}) {
+export function runExchange(engine, {seed=42, fee=2, limit=40, threshold=.18,method='Book imbalance'}={}) {
   if(!Number.isSafeInteger(seed)||seed<1||seed>1e9 || !Number.isInteger(limit)||limit<1||limit>80 ||
      !Number.isInteger(fee)||fee<0||fee>100||!Number.isFinite(threshold)||threshold<0||threshold>1)throw Error('Invalid exchange experiment');
+  if(!['Book imbalance','Order flow imbalance'].includes(method))throw Error('Unknown exchange strategy');
   engine.reset();
   let state=seed,command=0,id=0,mid=10000,frame={book:[]},previous=null;
   const book=account(10000),curve=[],trades=[];
@@ -36,8 +37,14 @@ export function runExchange(engine, {seed=42, fee=2, limit=40, threshold=.18}={}
     }
     const depth=[0,0];
     for(const resting of frame.book)depth[resting.side]+=resting.shown;
-    const signal=depth[0]+depth[1]?(depth[0]-depth[1])/(depth[0]+depth[1]):0;
-    previous={event,signal,target:signal>threshold?limit:0};
+    const quote={bid:depth[0]?mid-1:-Infinity,ask:depth[1]?mid+1:Infinity,bidSize:depth[0],askSize:depth[1]};
+    let signal=(depth[0]-depth[1])/(depth[0]+depth[1]||1);
+    if(method==='Order flow imbalance'){
+      const prev=previous?.quote;
+      const norm=depth[0]+depth[1]+(prev?.bidSize??0)+(prev?.askSize??0);
+      signal=prev&&norm?orderFlow(quote,prev)/norm:0;
+    }
+    previous={event,signal,quote,target:signal>threshold?limit:0};
     const ledger=mark(book,mid/100);peak=Math.max(peak,ledger.equity);
     drawdown=Math.max(drawdown,1-ledger.equity/peak);
     curve.push(ledger.equity);
