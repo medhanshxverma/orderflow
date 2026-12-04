@@ -22,8 +22,13 @@ sanitize: | build
 	build/san-diff 1000
 wasm:
 	$(WASI_SDK)/bin/clang++ -std=c++20 -Os -fno-exceptions -mexec-model=reactor engine/wasm.cpp -Wl,--export=reset,--export=submit,--export=size,--max-memory=67108864,--strip-all -o public/assets/matcher.wasm
+	$(WASI_SDK)/bin/clang++ -std=c++20 -Os -fno-exceptions -mexec-model=reactor engine/trials.cpp -Wl,--export=trial,--max-memory=67108864,--strip-all -o public/assets/trials.wasm
 benchmark: build/bench
 	python3 scripts/bench.py
 build/bench: tests/benchmark.cpp $(HEADERS) | build
 	$(CXX) $(FLAGS) $< -o $@
 
+
+runtime-bench: | build
+	$(CXX) $(FLAGS) engine/trials.cpp -o build/runtime-trials
+	node scripts/runtime-bench.mjs

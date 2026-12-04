@@ -19,6 +19,9 @@ jobs:
       - run: make test
       - run: make sanitize CXX=clang++
       - run: node quant/verify.mjs
+      - run: HISTORY_SANITIZE=1 python3 history/test_history.py
+      - run: node institution/tests/desk.mjs
+      - run: python3 scripts/audit.py
   browser:
     runs-on: ubuntu-latest
     steps:
@@ -28,6 +31,10 @@ jobs:
           node-version: 24
       - run: npm ci && npx playwright install --with-deps chromium firefox webkit
       - run: python3 -m http.server 8080 --bind 127.0.0.1 -d public > /tmp/orderflow-qa.log 2>&1 & node tests/browser.mjs
+      - name: Measure public page performance
+        run: |
+          python3 -m http.server 8091 --bind 127.0.0.1 -d public > /tmp/orderflow-lh.log 2>&1 &
+          npx --no-install lighthouse http://127.0.0.1:8091/ --quiet --only-categories=performance,accessibility --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --output=json --output-path=build/qa/lighthouse.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

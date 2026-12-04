@@ -25,7 +25,7 @@ export function inspect(id){
 function plate(compact){return '<figure class="plate"><div class="platehead"><strong>The Matching Floor</strong><span class="legend"><span><i></i> Bid</span><span class="sell"><i></i> Ask</span></span></div><div id="diagram"></div><figcaption class="platefoot"><span class="meta" id="caption">Loading C++ engine</span>'+(compact?'<button id="quick">Buy 12 shares</button>':'<button id="toggledepth">Aggregate depth</button>')+'</figcaption></figure>';}
 function repaint(){
     if(!$('diagram'))return;
-    $('diagram').replaceChildren(drawing(S.state.book,inspect,aggregate && !$('quick')));
+    $('diagram').replaceChildren(drawing(S.state.book,inspect,aggregate && !$('quick'),S.state.events));
     const stat=S.stats();$('caption').textContent='Spread '+cash(stat.spread)+' · '+S.state.book.length+' resting';
     if($('levels')){
         const d=S.depth().flat(),total=d.length;

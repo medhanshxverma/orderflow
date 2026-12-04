@@ -20,7 +20,26 @@ export async function lab(){
     function select(){
         const i=+$('scenario').value;
         $('question').textContent=scenarios[i][1];$('method').textContent=scenarios[i][2];$('outcome').replaceChildren();
-        if(i>=8){$('controls').innerHTML=i===8?'<p>Recorded native differential suite · 1,000,000 commands, zero discrepancies.</p><a href="'+repo+'/blob/main/tests/differential.cpp">Inspect generation and comparison</a>':'<a class="button" href="#engine">Compare measured workloads</a>';return;}
+        if(i>=8){
+            $('controls').innerHTML='<label>Command count<select id="blocks"><option value="10">10,000</option><option value="100">100,000</option><option value="1000">1,000,000</option></select></label><div class="toolbar"><button id="startTrial">Run WASM trial</button><button id="stopTrial" disabled>Stop</button><a href="#engine">Recorded native measurements</a></div>';
+            $('startTrial').onclick=()=>{
+                const holder=$('outcome'),start=$('startTrial'),end=$('stopTrial'),worker=new Worker(new URL('./trial-worker.js',import.meta.url),{type:'module'});
+                start.disabled=true;end.disabled=false;holder.textContent='Computing…';
+                function finish(){worker.terminate();start.disabled=false;end.disabled=true;window.removeEventListener('hashchange',finish);$('scenario')?.removeEventListener('change',finish);}
+                window.addEventListener('hashchange',finish);$('scenario').addEventListener('change',finish);
+                end.onclick=()=>{finish();holder.textContent='Trial stopped.';};
+                const lines=[];
+                worker.onmessage=({data:d})=>{
+                    if(d.error){finish();holder.textContent=d.error;return;}
+                    if(d.done){finish();return;}
+                    if(d.progress){holder.textContent=lines.concat('Processed '+d.count.toLocaleString()+' commands…').join(' ');return;}
+                    lines.push((d.mode===0?'Oracle + both queues':d.mode===1?'List nodes':'Intrusive links')+' · '+d.count.toLocaleString()+' commands in '+d.elapsed.toFixed(1)+' ms · '+(d.mode?d.fills.toLocaleString()+' executions.':'zero discrepancies.'));
+                    holder.textContent=lines.join(' ');
+                };
+                worker.onerror=()=>{finish();holder.textContent='Trial worker unavailable.';};
+                worker.postMessage({compare:i===9,blocks:+$('blocks').value});
+            };return;
+        }
         $('controls').innerHTML='<label>'+(i===6?'Bid price (cents)':'Incoming quantity')+'<input id="parameter" type="number" min="1" max="'+(i===6?20000:500)+'" value="'+(i===6?9999:32)+'"></label><div class="toolbar"><button id="run" class="primary">Run experiment</button><button id="clear">Reset</button></div>';
         function run(){
             if(!$('parameter').reportValidity())return;

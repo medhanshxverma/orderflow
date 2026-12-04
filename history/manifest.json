@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "checkedOn": "2026-12-04",
+  "datasets": [
+    {
+      "id": "nasdaq-20190327-prefix",
+      "source": "Nasdaq Exchange Market Information",
+      "sourceURL": "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/03272019.NASDAQ_ITCH50.gz",
+      "acquisition": "HTTP 206 compressed bytes 0–8388607 inclusive",
+      "instruments": "US equity symbols in the beginning of this exchange session",
+      "tradingDates": [
+        "2019-03-27"
+      ],
+      "format": "Gzip prefix, big-endian 2-byte length-prefixed Nasdaq TotalView ITCH 5.0 binary",
+      "priceScale": 10000,
+      "timestamp": "integer nanoseconds since midnight",
+      "timeZone": "America/New_York",
+      "session": "start of file only; premarket, no full-day claim",
+      "sourceBytes": 5510131732,
+      "retrievedBytes": 8388608,
+      "sha256": "049162938f564c5bcfe7e0d10df0b8162e1d18d660b6047c060fb35712afb779",
+      "transformation": "Inflate prefix; discard 19 bytes of its incomplete final frame; parse 21099606 complete bytes.",
+      "normalizedSHA256": "bc7ca0d91751d205331fc51263ed41b3456b0b0aa2e6beb299eee19a9ff345f8",
+      "missing": "Entire remainder of session. Participant positions and short-sale restrictions counted as unsupported ancillary messages.",
+      "classification": "private validation only",
+      "redistribution": "No redistributable feed rights established",
+      "derived": "No price observations or normalized event rows distributed"
+    },
+    {
+      "id": "lobster-goog-20120621-ten",
+      "source": "LOBSTER Sample Files",
+      "sourceURL": "https://php.lobsterdata.com/info/sample/LOBSTER_SampleFile_GOOG_2012-06-21_10.zip",
+      "instruments": [
+        "GOOG"
+      ],
+      "tradingDates": [
+        "2012-06-21"
+      ],
+      "format": "ZIP containing paired message and ten-level CSV, 2013 sample schema",
+      "fileBytes": 2812466,
+      "sha256": "2fa66b61c7c4d4cd3f19180aaa7f5937a26355f81b2ac8e4a84e36550e8dde4a",
+      "priceScale": 10000,
+      "timestamp": "decimal seconds since midnight; nanoseconds preserved",
+      "timeZone": "America/New_York",
+      "session": "09:30–16:00 local as specified in filenames",
+      "missing": "Initial individual queue identities, orders beyond the ten supplied price levels, and initiating order identities are unavailable.",
+      "transformation": "Pair rows and validate each adjacent overlapping visible price against the signed message delta. Local preview exports supplied snapshots.",
+      "classification": "private validation only",
+      "redistribution": "No open data redistribution license identified for this sample.",
+      "derived": "No prices, tape excerpts, trained weights or normalized rows published."
+    },
+    {
+      "id": "fi2010-cf1-auction-zscore",
+      "source": "Ntakaris, Magris, Kanniainen, Gabbouj and Iosifidis (2017), Fairdata dataset",
+      "sourceURL": "https://etsin.fairdata.fi/dataset/73eb48d7-4dbc-4a10-a52a-da745b47a649",
+      "metadataURL": "https://metax.fairdata.fi/v3/datasets/73eb48d7-4dbc-4a10-a52a-da745b47a649",
+      "instruments": [
+        "Kesko",
+        "Outokumpu",
+        "Sampo",
+        "Rautaruukki",
+        "Wärtsilä"
+      ],
+      "tradingDates": "June 1–14, 2010 in full dataset; the first fold uses trading days 1 and 2.",
+      "format": "FI-2010 official fold CF1, Auction/Zscore, matrices with 149 rows",
+      "archiveBytes": 1864361899,
+      "archiveSHA256FromCatalog": "cea93692a270724fa91e8f124da641db727d757e5e0f0bb85067709e9932f664",
+      "prefixBytes": 68354027,
+      "retrievedMembers": {
+        "Test_Dst_Auction_ZScore_CF_1.txt": {
+          "bytes": 107552074,
+          "crc32": "d28a5317",
+          "sha256": "5f7535c3b5021722c602de770296ae1ef5e8ce84f1f8bddfafc13807d0de2131"
+        },
+        "Train_Dst_Auction_ZScore_CF_1.txt": {
+          "bytes": 112863626,
+          "crc32": "dc4f07e4",
+          "sha256": "0e8d275fa7217aa11e58a1b4045d1bd070fe0b4a05ed548520ef7c29ce57649f"
+        }
+      },
+      "priceScale": null,
+      "timestamp": "No explicit timestamp row in the downloaded normalized matrices.",
+      "timeZone": "Helsinki exchange trading sessions",
+      "session": "Auction-inclusive release. Each fold pools five stocks.",
+      "missing": "Market-time identity, invertible prices and raw messages unavailable. Other variants and folds were not acquired.",
+      "transformation": "Read ZIP local headers from an official stream, discard unselected members, validate selected members' CRC32 and SHA-256.",
+      "classification": "private input, attributed aggregate results permitted",
+      "redistribution": "CC BY 4.0 as declared in the official catalog for the normalized research dataset",
+      "derived": "Preserve attribution and indicate changes. No attempt to invert normalized features to recover raw Nasdaq data."
+    },
+    {
+      "id": "orderflow-synthetic-v1",
+      "source": "OrderFlow deterministic teaching fixture",
+      "sourceURL": "history/generate.py",
+      "instruments": [
+        "SIM"
+      ],
+      "tradingDates": null,
+      "fileBytes": 36971,
+      "sha256": "a7cc67b9c143630bdf1f58f691c6f0ff7b2b2a9a4d9cdc817eaf019175bd2383",
+      "format": "OrderFlow replay JSON v1, one aggregate snapshot per event",
+      "priceScale": 10000,
+      "timestamp": "elapsed milliseconds",
+      "timeZone": null,
+      "session": "128 synthetic snapshots separated by 250 ms",
+      "missing": "Every generated displayed price level included. Individual identities intentionally absent.",
+      "transformation": "Deterministic Python seed 2010. Initial seven bid and seven ask levels; additions, cancellations, executions.",
+      "classification": "public",
+      "redistribution": "Original project output under the repository license",
+      "derived": "No third-party observations used."
+    }
+  ]
+}

@@ -8,7 +8,8 @@ const report={runs:[],accessibility:[],timing:{},overflows:[]},errors=[];
 for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  const browser=await engine.launch();
  try{
-  const page=await browser.newPage({viewport:{width:1440,height:1000}});
+  const context=await browser.newContext({viewport:{width:1440,height:1000}});
+  const page=await context.newPage();
   page.setDefaultTimeout(12000);
   page.on('pageerror',error=>errors.push(name+' '+error.message));
   const origin='http://127.0.0.1:8080/';
@@ -26,6 +27,7 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
   }
   await page.click('#quick');await page.waitForFunction(()=>document.querySelector('#caption')?.textContent.includes('Bought'));
   await page.click('a[href="#exchange"].primary');await page.waitForSelector('#levels button');
+  if(name==='chromium')await page.screenshot({path:out+'/exchange.png'});
   await page.click('#ticket button');await page.waitForFunction(()=>document.querySelector('#notice')?.textContent.includes('Order '));
   await page.locator('#levels button').first().click();await page.waitForSelector('#dnastep');await page.selectOption('#dnastep',{index:0});await page.click('#dismiss');
   await page.click('#fork');await page.waitForFunction(()=>document.querySelector('#branchstats')?.textContent.includes('Hypothetical'));
@@ -36,7 +38,12 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
   await page.goto(origin+'#lab');await page.selectOption('#scenario','5');await page.fill('#parameter','50');await page.click('#run');assert.match(await page.locator('#outcome').innerText(),/insufficient liquidity/);
   for(const route of ['quant','strategy','derivatives','risk','trading','network','engine','journal','settings','about']){
    await page.goto(origin+'#'+route);await page.waitForSelector('main h1');assert.doesNotMatch(await page.locator('main h1').innerText(),/unavailable|Unable to open/i);
+   if(route==='trading'){await page.getByRole('button',{name:'Preview ticket'}).click();await page.locator('[data-action="confirm"]').click();await page.waitForFunction(()=>document.querySelector('[data-field="fills"]')?.textContent.includes('Counterparty'));}
+   if(route==='network'){await page.locator('[data-action="next"]').click();}
+   if(route==='engine'){await page.selectOption('#workload','cancel');await page.waitForSelector('#benchresult table');}
    if(name==='chromium'){
+    if(['replay','derivatives','trading','quant'].includes(route))await page.screenshot({path:out+'/'+route+'.png'});
+    const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();report.accessibility.push({route,violations:audit.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}))});
     await page.setViewportSize({width:390,height:850});await page.waitForTimeout(150);
     if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2))report.overflows.push(route+' 390');
     await page.setViewportSize({width:1280,height:900});

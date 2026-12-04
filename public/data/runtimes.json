@@ -1,0 +1,148 @@
+{
+  "commands": 100000,
+  "host": "darwin arm64",
+  "node": "v26.13.1",
+  "method": "Warm one 100,000-command run. Five measured runs per pairing. Generator, map, FIFO and events included. No serialization, worker messaging, network, durability or rendering.",
+  "runs": [
+    {
+      "runtime": "native",
+      "mode": 1,
+      "rep": 0,
+      "ms": 12.611,
+      "fills": 92277
+    },
+    {
+      "runtime": "native",
+      "mode": 1,
+      "rep": 1,
+      "ms": 12.4069,
+      "fills": 92277
+    },
+    {
+      "runtime": "native",
+      "mode": 1,
+      "rep": 2,
+      "ms": 12.6831,
+      "fills": 92277
+    },
+    {
+      "runtime": "native",
+      "mode": 1,
+      "rep": 3,
+      "ms": 12.528,
+      "fills": 92277
+    },
+    {
+      "runtime": "native",
+      "mode": 1,
+      "rep": 4,
+      "ms": 12.3709,
+      "fills": 92277
+    },
+    {
+      "runtime": "native",
+      "mode": 2,
+      "rep": 0,
+      "ms": 11.6434,
+      "fills": 92277
+    },
+    {
+      "runtime": "native",
+      "mode": 2,
+      "rep": 1,
+      "ms": 12.9326,
+      "fills": 92277
+    },
+    {
+      "runtime": "native",
+      "mode": 2,
+      "rep": 2,
+      "ms": 22.2767,
+      "fills": 92277
+    },
+    {
+      "runtime": "native",
+      "mode": 2,
+      "rep": 3,
+      "ms": 13.3149,
+      "fills": 92277
+    },
+    {
+      "runtime": "native",
+      "mode": 2,
+      "rep": 4,
+      "ms": 13.0657,
+      "fills": 92277
+    },
+    {
+      "runtime": "wasm-node",
+      "mode": 1,
+      "rep": 0,
+      "ms": 21.432416999999987,
+      "fills": 92277
+    },
+    {
+      "runtime": "wasm-node",
+      "mode": 1,
+      "rep": 1,
+      "ms": 18.88179200000002,
+      "fills": 92277
+    },
+    {
+      "runtime": "wasm-node",
+      "mode": 1,
+      "rep": 2,
+      "ms": 23.388083999999992,
+      "fills": 92277
+    },
+    {
+      "runtime": "wasm-node",
+      "mode": 1,
+      "rep": 3,
+      "ms": 38.47112499999997,
+      "fills": 92277
+    },
+    {
+      "runtime": "wasm-node",
+      "mode": 1,
+      "rep": 4,
+      "ms": 24.380458999999973,
+      "fills": 92277
+    },
+    {
+      "runtime": "wasm-node",
+      "mode": 2,
+      "rep": 0,
+      "ms": 18.67066699999998,
+      "fills": 92277
+    },
+    {
+      "runtime": "wasm-node",
+      "mode": 2,
+      "rep": 1,
+      "ms": 18.692875000000072,
+      "fills": 92277
+    },
+    {
+      "runtime": "wasm-node",
+      "mode": 2,
+      "rep": 2,
+      "ms": 19.092250000000035,
+      "fills": 92277
+    },
+    {
+      "runtime": "wasm-node",
+      "mode": 2,
+      "rep": 3,
+      "ms": 18.23595899999998,
+      "fills": 92277
+    },
+    {
+      "runtime": "wasm-node",
+      "mode": 2,
+      "rep": 4,
+      "ms": 19.520457999999962,
+      "fills": 92277
+    }
+  ]
+}

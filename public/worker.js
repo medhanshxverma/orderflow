@@ -1,21 +1,42 @@
 import {matcher} from './engine-api.js';
-const engine=fetch(new URL('./assets/matcher.wasm',import.meta.url)).then(r=>{if(!r.ok)throw Error('WASM download failed');return r.arrayBuffer()}).then(matcher);
-let tape=[], events=[], frame={result:'ok',book:[],events:[]};
-function apply(e,c){
-    if(tape.length>=4096)throw Error('Session limit reached. Start a new experiment.');
-    const next=e.submit(c);
-    if(events.length+next.events.length>150000)throw Error('Event archive capacity reached. Reset the experiment.');
-    tape.push(c); events.push(...next.events); frame=next;
-}
-onmessage=async ({data:{request,mode,commands=[]}})=>{
-    try{
-        const e=await engine;
-        if(mode==='restore'){
-            if(commands.length>4096)throw Error('Snapshot exceeds command limit');
-            e.reset();tape=[];events=[];frame={result:'ok',book:[],events:[]};
-        }
-        for(const c of commands)apply(e,c);
-        postMessage({request,frame,events:mode==='restore'?events:frame.events,tapeLength:tape.length});
-    }catch(err){postMessage({request,error:err.message});}
-};
 
+const bytes=fetch(new URL('./assets/matcher.wasm',import.meta.url)).then(response=>{
+    if(!response.ok)throw Error('WASM download failed');
+    return response.arrayBuffer();
+});
+async function fresh(){
+    return {engine:await matcher(await bytes),tape:[],events:[],frame:{result:'ok',book:[],events:[]}};
+}
+let active;
+function apply(session,commands){
+    if(session.tape.length+commands.length>4096)throw Error('Snapshot exceeds the 4,096-command session limit.');
+    for(const command of commands){
+        const frame=session.engine.submit(command);
+        if(session.events.length+frame.events.length>150000)throw Error('Event archive capacity reached. Start a new experiment.');
+        session.tape.push(command);
+        for(const event of frame.events)session.events.push(event);
+        session.frame=frame;
+    }
+}
+async function receive({request,mode,commands=[]}){
+    try{
+        if(!Array.isArray(commands)||!['submit','restore'].includes(mode))throw Error('Unknown matching request');
+        if(mode==='restore'){
+            const candidate=await fresh();
+            apply(candidate,commands);
+            active=candidate;
+        }else{
+            active??=await fresh();
+            const checkpoint=active.tape.length;
+            try{apply(active,commands);}
+            catch(error){
+                const prior=active.tape.slice(0,checkpoint);
+                const recovered=await fresh();apply(recovered,prior);active=recovered;
+                throw error;
+            }
+        }
+        postMessage({request,frame:active.frame,events:mode==='restore'?active.events:active.frame.events,tapeLength:active.tape.length});
+    }catch(error){postMessage({request,error:error.message});}
+}
+let queue=Promise.resolve();
+onmessage=({data})=>{queue=queue.then(()=>receive(data));};

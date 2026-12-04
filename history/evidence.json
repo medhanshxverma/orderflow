@@ -1,0 +1,77 @@
+{
+  "runDate": "2026-12-04",
+  "platform": "Darwin arm64, Apple clang 21.0.0",
+  "nasdaq": {
+    "frames": 726443,
+    "openOrders": 5103,
+    "counts": {
+      "A": 202691,
+      "D": 197516,
+      "E": 217,
+      "F": 25,
+      "H": 8711,
+      "L": 193195,
+      "P": 31,
+      "R": 8712,
+      "S": 2,
+      "U": 31713,
+      "X": 74919,
+      "Y": 8711
+    },
+    "unsupported": {
+      "L": 193195,
+      "Y": 8711
+    }
+  },
+  "lobster": {
+    "rows": 147916,
+    "eligibleLevels": 2962213,
+    "levelMismatches": 0,
+    "rowsWithMismatch": 0,
+    "levelsPerSide": 10,
+    "messageCounts": {
+      "4": 7765,
+      "5": 3913,
+      "1": 71258,
+      "3": 64961,
+      "2": 19
+    }
+  },
+  "fi2010": {
+    "source": "73eb48d7-4dbc-4a10-a52a-da745b47a649",
+    "compressedPrefixBytesConsumed": 68354027,
+    "members": {
+      "Test_Dst_Auction_ZScore_CF_1.txt": {
+        "bytes": 107552074,
+        "crc32": "d28a5317",
+        "sha256": "5f7535c3b5021722c602de770296ae1ef5e8ce84f1f8bddfafc13807d0de2131"
+      },
+      "Train_Dst_Auction_ZScore_CF_1.txt": {
+        "bytes": 112863626,
+        "crc32": "dc4f07e4",
+        "sha256": "0e8d275fa7217aa11e58a1b4045d1bd070fe0b4a05ed548520ef7c29ce57649f"
+      }
+    }
+  },
+  "privateReplayExports": {
+    "GOOG_Lobster_frames": 128,
+    "AAPL_ITCH_frames": 128
+  },
+  "parquetDuckDB": {
+    "duckdbVersion": "2.0.1",
+    "input": "128 local GOOG supplied snapshots",
+    "events": 128,
+    "depthRows": 2560,
+    "provenanceRows": 1,
+    "bidirectionalExceptAllRows": {
+      "events": 0,
+      "depth": 0,
+      "provenance": 0
+    }
+  },
+  "syntheticRegression": {
+    "tests": 8,
+    "invalidCasesInOneParameterizedTest": 14,
+    "ASanUBSan": "passed"
+  }
+}

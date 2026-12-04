@@ -1,7 +1,7 @@
 import {depth,px} from './session.js';
 const svgNS='http://www.w3.org/2000/svg';
 function node(name,attrs={},content){const el=document.createElementNS(svgNS,name);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);if(content!=null)el.textContent=content;return el;}
-export function drawing(book,inspect,aggregate=false){
+export function drawing(book,inspect,aggregate=false,recent=[]){
     const svg=node('svg',{viewBox:'0 0 620 324',role:'group','aria-label':'Matching Floor. Each column is a price level. Select a block to inspect its resting order.'});
     const id='hatch'+Math.random().toString(36).slice(2,9);
     const defs=node('defs'),pat=node('pattern',{id,width:5,height:5,patternUnits:'userSpaceOnUse'});pat.append(node('path',{d:'M-1 1L1 -1M0 5L5 0M4 6L6 4',stroke:'currentColor','stroke-opacity':'.28','stroke-width':'.65'}));defs.append(pat);svg.append(defs);
@@ -30,11 +30,20 @@ export function drawing(book,inspect,aggregate=false){
         const front=[point(x,y),point(x+w,y),point(x+w,y,h),point(x,y,h)];
         const top=[point(x,y,h),point(x+w,y,h),point(x+w,y+d,h),point(x,y+d,h)];
         const right=[point(x+w,y),point(x+w,y+d),point(x+w,y+d,h),point(x+w,y,h)];
+        if(o.id && recent.some(e=>e.kind==='trade' && (e.id===o.id||e.other===o.id)))g.setAttribute('class','filled-block');
         g.append(node('title',{},o.id?'Order '+o.id+' · '+o.shown+' shares':'Aggregate · '+o.shown+' shares'));
         const stroke={stroke:'var(--ink)','stroke-width':.8,'stroke-linejoin':'round'};
         poly(g,front,side?'#bb826b':'#709276',stroke);poly(g,right,side?'#936957':'#4d715b',stroke);poly(g,top,side?'var(--topask)':'var(--topbid)',stroke);poly(g,side?front:right,'url(#'+id+')');
         if(o.id){g.onclick=()=>inspect(o.id);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspect(o.id)}};}
         svg.append(g);
+    }
+    for(const side of [0,1]){
+        const best=halves[side][0];if(!best)continue;
+        const x=side?375:143,y=side?88:72;
+        label(x,y,side?'BEST ASK':'BEST BID',{'font-size':10,'letter-spacing':1.5});
+        label(x,y+16,px(best.price)+' / '+best.qty+' sh',{'font-size':12,fill:'var(--ink)'});
+        const target=point(side?281:181,12, Math.min(108,12+(aggregate?best.qty*.77:best.orders[0].shown*1.8)));
+        svg.append(node('path',{d:'M '+(x+37)+' '+(y+22)+' L '+(x+37)+' '+(y+30)+' L '+target[0]+' '+(target[1]-7),fill:'none',stroke:'var(--muted)','stroke-width':'.75','stroke-dasharray':'2 3'}));
     }
     line([58,275],[262,275]);line([318,275],[521,275]);
     label(157,295,'BID QUEUES',{'text-anchor':'middle',fill:'var(--bid)','letter-spacing':2});
