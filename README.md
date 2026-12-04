@@ -4,11 +4,13 @@
 
 [Enter the public exchange](https://medhanshxverma.github.io/orderflow/#exchange) · [Explore the research](https://medhanshxverma.github.io/orderflow/#journal) · [Engineering case study](docs/CASE_STUDY.md) · [Acceptance matrix](ACCEPTANCE.md)
 
-![The OrderFlow homepage with a live, inspectable synthetic bid and ask queue](docs/media/overview.png)
+[Version 0.2 engineering and research results](ACCEPTANCE.md#version-02-acceptance) · [Continuous native matching](docs/CONTINUOUS.md) · [Four-day FI-2010 study](quant/v02/REPORT.md)
+
+![The OrderFlow homepage with a live, inspectable synthetic bid and ask queue](docs/media/v02/orderflow-desktop.png)
 
 **Try it in 30 seconds.** On the homepage, buy 12 synthetic shares. Enter the exchange and select a queue block to see its order history. Fork the book before a larger market buy, compare its fills and depth, and restore the original. The C++20 matching algorithm executes in a Web Worker using WebAssembly.
 
-## Measured results
+## Original release measurements
 
 | Investigation | Observed result |
 |---|---|
@@ -18,6 +20,8 @@
 | Did the historical forecasting models learn direction? | All four models predicted stationary on 44,848 retained forward transitions in FI-2010 CF1. Accuracy was 74.80%, macro F1 was 0.2853, and directional recall was zero. The majority baseline got the same classifications. [Timing audit and confusion matrices](quant/RESEARCH.md) |
 | How close are the option calculations? | Eight European reference cases agreed with QuantLib 1.44 to within $0.000008 per unit. Twelve calendar-spread scenarios agreed within $0.0012 per 100-unit spread. [Numerical checks](public/quant/verification.json) |
 | What survives a process crash? | A two-symbol, single-host experiment reconciled all 16 sampled acknowledged outcomes, with zero losses or duplicates. A truncated authoritative log stopped recovery. [Recorded events](public/data/institution.json) |
+
+The [v0.2 publication](https://github.com/medhanshxverma/orderflow/releases/tag/v0.2.0) extends those studies. The [v0.1.0 release](https://github.com/medhanshxverma/orderflow/releases/tag/v0.1.0) preserves the original code and evidence.
 
 ## Run locally
 
@@ -94,6 +98,6 @@ For typed native callers, [the C++ library entry point](engine/exchange.hpp) dis
 
 ## Download the release
 
-[Source ZIP](https://github.com/medhanshxverma/orderflow/releases/download/v0.1.0/orderflow-v0.1.0-source.zip) · [Public site ZIP](https://github.com/medhanshxverma/orderflow/releases/download/v0.1.0/orderflow-v0.1.0-public.zip) · [SHA-256 checksums](https://github.com/medhanshxverma/orderflow/releases/download/v0.1.0/SHA256SUMS.txt)
+[Source ZIP](https://github.com/medhanshxverma/orderflow/releases/download/v0.2.0/orderflow-v0.2.0-source.zip) · [Public site ZIP](https://github.com/medhanshxverma/orderflow/releases/download/v0.2.0/orderflow-v0.2.0-public.zip) · [SHA-256 checksums](https://github.com/medhanshxverma/orderflow/releases/download/v0.2.0/SHA256SUMS.txt)
 
 To try the guest build locally, extract the public ZIP, enter its `orderflow-public` directory and run `python3 -m http.server --bind 127.0.0.1`. Open `http://127.0.0.1:8000/`. The source ZIP includes the native code, runbooks, research evidence and tested portfolio patch.

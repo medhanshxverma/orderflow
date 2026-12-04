@@ -1,0 +1,52 @@
+Quantitative research checks, 2026-12-04
+
+Research runtime
+Python 3.10.5 scikit-learn 1.7.2 numpy 1.26.4
+
+Engine runtime
+v26.13.1
+
+python quant/v02/verify_public.py
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+
+python quant/v02/verify_pipeline.py
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.081s
+
+OK
+
+node quant/v02/verify_execution.mjs
+Reproduced all 36 FX periods/configurations and 576 paired WASM passive-queue trials.
+
+node quant/v02/private-equity.mjs PRIVATE_QUOTES PRIVATE_RESULTS
+Checked 24 private equity execution configurations on 5000 supplied top-of-book observations.
+
+python quant/verify_studies.py
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.253s
+
+OK
+
+node quant/verify.mjs
+Passed 16 named pricing, accounting and risk regression groups.
+
+DOM integration against all Quant routes
+quant 3 tables
+strategy 2 tables
+risk 4 tables
+derivatives 4 tables
+Calendar repricing, missing nodes, mesh, heatmap and exact point inspection verified.
+Quant diagnostics, post-execution signal and multi-currency constraints verified.
+V2 future-day selection, passive queue sensitivity and equity intervals verified.
+
+Preservation checks
+The six v0.1 public research/data JSON files and QuantLib fixture were compared byte-for-byte with the original v0.1 source ZIP. The original research article remains an unchanged prefix, followed by a V2 link.
+
+Data inventory
+19 public quant assets match the SHA-256 values in quant/PUBLIC_DATA.md.

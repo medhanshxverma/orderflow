@@ -6,3 +6,7 @@
 ## Verified milestone checkpoint
 
 All three editions have independently testable public or local workflows. See ACCEPTANCE.md for pass/partial/blocked status. The published portfolio integration and remote browser captures are recorded in STATUS.md. Future work requiring an authorized broker account, feed redistribution terms or a new multi-host consistency contract should start from the existing tested components.
+
+## After the v0.2 checkpoint
+
+The current native stream trades strict monotone admissions for bounded identity storage. Future native work can evaluate compact state snapshots and persistently indexed terminal receipts. A full independent Nasdaq session reference, trusted FI instrument boundaries and independently administered hosts would each extend a distinct verification boundary. [Current acceptance and evidence](ACCEPTANCE.md#version-02-acceptance)

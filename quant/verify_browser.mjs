@@ -53,11 +53,11 @@ export async function verifyQuantRoute(page, route) {
     const study=root.locator('.qv2');await study.locator('summary').click();
     await study.getByRole('link',{name:'Read the protocol, results and limitations'}).waitFor();
     if(route==='quant'){
-      await study.getByLabel('Decision rule').selectOption('Expected cost');
-      await study.getByLabel('Test period').selectOption('2010-06-11');
+      await study.getByRole('combobox',{name:/^Decision rule/}).selectOption('Expected cost');
+      await study.getByRole('combobox',{name:/^Test period/}).selectOption('2010-06-11');
       assert.match(await study.locator('.qv2out').innerText(),/57,730/);
     }else if(route==='strategy'){
-      await study.getByLabel('Shares initially ahead').selectOption('36');
+      await study.getByRole('combobox',{name:/^Shares initially ahead/}).selectOption('36');
       assert.match(await study.locator('.qv2queue').innerText(),/1.24%/);
     }else{
       assert.match(await study.locator('.qv2body').innerText(),/historical NYSE equities/);

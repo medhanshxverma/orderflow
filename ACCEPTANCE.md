@@ -2,6 +2,26 @@
 
 **Verified** means an implementation and a named check or measured artifact exist. **Partial** identifies a working subset and its boundary. **Blocked** identifies an external prerequisite. Rows describe the research release as tested on December 4, 2026. A successful build alone does not verify a research claim.
 
+## Version 0.2 acceptance
+
+| Request | Status | Evidence and boundary |
+|---|---|---|
+| 1. Continuous native matching | Implemented and verified | Configurable active slots, two independent receipt/terminal windows, strict identity watermarks, checked 64-bit sequence headroom, archive lookup and safe slot reuse. The SQLite command journal and snapshot restore the acknowledged prefix. Twenty paired and sustained trials include up to 8,192 outstanding orders. [Contract and before/after measurements](docs/CONTINUOUS.md). |
+| 2. Adversarial correctness | Verified within tested inputs | 80,000 wide-domain oracle comparisons supplement the original million. A 5-billion-share aggregate, 4,000-level FOK sweep, 240,000-command churn, delayed retries, allocation failures and snapshot corruption are covered. 510 native/WASM frames, sanitizer suites and successful multi-command worker event regression passed. [Native tests](tests/stream.cpp) · [Allocation faults](tests/allocation.cpp) · [Parity](tests/parity.mjs). |
+| 3. Historical reconstruction | Partial, verified at stated boundaries | Three bounded Nasdaq openings, 2,147,671 frames, zero unsupported or unmatched references within those prefixes. Two decoders agreed at 263 checkpoints on six selected instruments. Seven LOBSTER archives gave 116,603,788 observable cell comparisons, zero discrepancies. Full-session independent ground truth and hidden liquidity remain unverified. [Sources and methods](history/V02.md). |
+| 4. Quantitative research | Verified study, partial identification | Four previously uninspected evaluation days after disjoint fit/calibration/threshold periods. Forest macro F1 0.4264 vs 0.3533 persistence. The earlier 0.2853 result is preserved. Unknown stock boundaries and the conditional target limit inference. The study uses a frozen four-day evaluation design distinct from the paper's nine expanding folds. [Report](quant/v02/REPORT.md) · [Decision protocol](quant/v02/PROTOCOL.md). |
+| 5. Backtests and risk | Verified scenarios | 36 indicative FX configurations, 576 real WASM synthetic queue trials, 24 private GOOG scenarios and empirical intervals on FX and the historical monthly NYSE index. The scenarios supply distinct evidence for liquidity, queue position, costs, delay and uncertainty. Actual historical fills and investment profitability are unverified. [Methods and limitations](quant/v02/REPORT.md). |
+| 6. Distributed infrastructure | Verified on one host | 10,608 durable receipt comparisons, zero differences. Reproduced and fixed a stale acknowledgment, interrupted recovery mid-replay, measured replica lag, exercised partial IPC outages, corruption and 64 cross-shard wallet races. Independent multi-host service, power-loss durability and consensus remain unverified. [Recovery report](institution/evidence/RELIABILITY_V2.md). |
+| 7. Brokerage and accounts | Verified locally, external connection blocked | 28 private tests and two operator-process crashes around synthetic venue commit. Uncertain receipts are quarantined, with no automatic execution retry. Genuine broker access requires separate account authorization. Live remains disabled. [Tests](institution/evidence/v02-private-tests.txt) · [Broker crash evidence](institution/evidence/v02-broker-crashes.json). |
+| 8. Interface refinement | Implemented and tested | WASM-generated opening diagram, preserved isometric floor, prominent advanced workrooms, verified results, large touch order selector, Order DNA event controls, fill animation respecting reduced motion, backward replay step and interactive quantitative evidence. [Browser suite](tests/browser.mjs). |
+| 9. Public performance | Measured, field consistency unverified | On both OrderFlow and its portfolio miniature, worker construction and WASM fetch move to the first interaction. Checks measure first-fill latency, ordinary resource loads, compile and instantiation, layout shift and main-thread work. Results include every matched trial and live sample. [Public performance report](docs/PERFORMANCE.md). |
+| 10. Learning material | Delivered | [Engineering case study](docs/CASE_STUDY.md), [curriculum](STUDY_GUIDE.md), [quantitative assignments](quant/v02/LEARNING.md), [interview questions](docs/INTERVIEWS.md) and [distributed exercises](institution/STUDY.md). AI-assisted implementation and research are attributed. |
+| 11. Release and verification | See versioned release record | [Release status](STATUS.md) · [Verification evidence](EVIDENCE.md) · [Screenshots](docs/media/v02) · [Versioned downloads](https://github.com/medhanshxverma/orderflow/releases/tag/v0.2.0). |
+
+## Prior release evidence
+
+The following rows describe the v0.1.0 checkpoint. Use the v0.2 table above for expanded coverage and the later performance and research measurements.
+
 ## Release I · Exchange Edition
 
 | Specification scope | Status | Evidence and limits |
