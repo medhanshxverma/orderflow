@@ -1,0 +1,4 @@
+Loopback HTTP check passed: registration, CSRF, private record, durable native job, preview, fill, evidence and account deletion
+Private DOM workflow passed: registration, durable job form, status polling, native result inspection
+WASM desk verified: fills, accounting, reserves, FIFO counterparty, cancellation, quote revision and pause
+DOM interactions passed: recorded network seek and step, collateral recovery, ticket preview/confirm, WASM fill and halt

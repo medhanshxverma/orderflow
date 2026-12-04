@@ -1,0 +1,16 @@
+{
+  "v01": {
+    "previous_id": 1,
+    "requested_id": 2,
+    "received_order_id": 1,
+    "received_sequence": 1,
+    "sender_exit_code": 30
+  },
+  "v02": {
+    "previous_id": 1,
+    "requested_id": 2,
+    "received_order_id": 2,
+    "received_sequence": 2,
+    "sender_exit_code": 30
+  }
+}

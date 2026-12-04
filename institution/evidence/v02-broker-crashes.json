@@ -1,0 +1,24 @@
+{
+  "id": "operator-durable-intent-v2",
+  "environment": "Separate local SQLite files and spawned operator; no remote broker calls.",
+  "observations": [
+    {
+      "fault": "before_venue_commit",
+      "exit_code": 41,
+      "post_restart_order_state": "uncertain",
+      "fresh_submission_blocked": true,
+      "state_after_lookup": "uncertain",
+      "durable_venue_orders": 0,
+      "automatic_resubmissions": 0
+    },
+    {
+      "fault": "after_venue_commit",
+      "exit_code": 42,
+      "post_restart_order_state": "uncertain",
+      "fresh_submission_blocked": true,
+      "state_after_lookup": "new",
+      "durable_venue_orders": 1,
+      "automatic_resubmissions": 0
+    }
+  ]
+}

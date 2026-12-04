@@ -103,3 +103,7 @@ These experiments use one machine, one coordinator and local IPC. Failure inject
 ## Verification and study
 
 [Executed checks](evidence/README.md) · [Private threat model](SECURITY.md) · [Study and interviews](STUDY.md) · [Journal and recovery source](cluster/lab.py) · [Broker risk rules](broker/core.py) · [Workspace ownership](lab/views.py)
+
+## V0.2 reliability studies
+
+The [sustained recovery study](evidence/RELIABILITY_V2.md) compares the tagged and current gateway behavior after an unread reply, exercises continuous two-symbol traffic through mid-recovery process exits and measures replica lag. Additional private fixtures cover simultaneous collateral reservations and durable broker intent on either side of venue acceptance. The v0.1 recordings remain available for their original scenarios and hardware context.

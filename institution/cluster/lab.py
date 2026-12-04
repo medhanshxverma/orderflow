@@ -12,6 +12,7 @@ import sqlite3
 import subprocess
 import tempfile
 import time
+from uuid import uuid4
 
 if __package__:
     from . import collateral
@@ -83,18 +84,23 @@ class Native:
         self.process.stdout.close()
 
 
-def replay(db, symbol, engine):
+def replay(db, symbol, engine, progress=None):
     seq = 0
     previous = GENESIS
-    for pos, cmd, answer, checksum in db.execute(
-        "SELECT seq,command,outcome,hash FROM log WHERE symbol=? ORDER BY seq",
+    for pos, client, cmd, answer, checksum in db.execute(
+        "SELECT seq,client,command,outcome,hash FROM log WHERE symbol=? ORDER BY seq",
         (symbol,),
     ):
-        actual = engine.command(json.loads(cmd))
+        fields = json.loads(cmd)
+        if fields[0] != client:
+            raise RuntimeError("Durable client ID differs from command.")
+        actual = engine.command(fields)
         expected = digest([previous, pos, cmd, answer])
         if pos != seq + 1 or encode(actual) != answer or expected != checksum:
             raise RuntimeError("Log verification failed.")
         previous, seq = checksum, pos
+        if progress:
+            progress(pos)
     if db.execute("SELECT seq,hash FROM head WHERE symbol=?", (symbol,)).fetchone() != (
         seq,
         previous,
@@ -119,7 +125,7 @@ def replay(db, symbol, engine):
     return seq, previous, snap_state
 
 
-def shard(pipe, db_path, symbol, generation, exe):
+def shard(pipe, db_path, symbol, generation, exe, recovery_cut=None):
     db = connect(db_path)
     engine = Native(exe)
     risk_enabled = bool(
@@ -130,7 +136,17 @@ def shard(pipe, db_path, symbol, generation, exe):
     try:
         start = time.perf_counter()
         db.execute("BEGIN")
-        seq, prev, snap = replay(db, symbol, engine)
+
+        def recovery_step(pos):
+            if pos == recovery_cut:
+                pipe.send({"interrupted_at": pos})
+                os._exit(31)
+
+        seq, prev, snap = replay(
+            db, symbol, engine, recovery_step if recovery_cut else None
+        )
+        if risk_enabled:
+            collateral.verify(db)
         db.commit()
         pipe.send(
             {
@@ -145,7 +161,12 @@ def shard(pipe, db_path, symbol, generation, exe):
             if request == "stop":
                 break
             fields, failpoint = request[:2]
-            actor = request[2] if len(request) == 3 else None
+            actor = request[2] if len(request) >= 3 else None
+            call_id = request[3] if len(request) == 4 else None
+
+            def respond(body):
+                pipe.send({"call": call_id, "body": body} if call_id else body)
+
             cmd = encode(fields)
             db.execute("BEGIN IMMEDIATE")
             active, head, checksum = db.execute(
@@ -153,7 +174,7 @@ def shard(pipe, db_path, symbol, generation, exe):
             ).fetchone()
             if active != generation:
                 db.rollback()
-                pipe.send({"error": "stale writer"})
+                respond({"error": "stale writer"})
                 continue
             if (head, checksum) != (seq, prev):
                 raise RuntimeError("Writer state diverges.")
@@ -167,7 +188,7 @@ def shard(pipe, db_path, symbol, generation, exe):
                     (symbol, fields[0]),
                 ).fetchone() == (actor,)
                 db.rollback()
-                pipe.send(
+                respond(
                     {"seq": row[0], "reconciled": True, "outcome": json.loads(row[2])}
                     if row[1] == cmd and same_owner
                     else {"error": "client ID conflict"}
@@ -178,7 +199,7 @@ def shard(pipe, db_path, symbol, generation, exe):
                     collateral.screen(db, actor, symbol, fields)
                 except collateral.Declined as exc:
                     db.rollback()
-                    pipe.send({"error": str(exc)})
+                    respond({"error": str(exc)})
                     continue
             outcome = engine.command(fields)
             if risk_enabled:
@@ -203,7 +224,7 @@ def shard(pipe, db_path, symbol, generation, exe):
             db.commit()
             if failpoint == "after_commit":
                 os._exit(28)
-            pipe.send({"seq": seq, "outcome": outcome})
+            respond({"seq": seq, "outcome": outcome})
     except (RuntimeError, ValueError, sqlite3.Error, OSError) as exc:
         try:
             pipe.send({"error": str(exc)})
@@ -225,36 +246,76 @@ def standby(pipe, db_path):
         "CREATE TABLE IF NOT EXISTS replica(symbol TEXT,seq INTEGER,command TEXT,outcome TEXT,hash TEXT,PRIMARY KEY(symbol,seq))"
     )
     try:
+        verified = set()
         while True:
             request = pipe.recv()
             if request == "stop":
                 break
-            symbol, operation = request
-            tip = replica.execute(
-                "SELECT seq,hash FROM replica WHERE symbol=? ORDER BY seq DESC LIMIT 1",
-                (symbol,),
-            ).fetchone()
-            seq, checksum = tip or (0, GENESIS)
-            source.execute("BEGIN")
-            source_seq = source.execute(
-                "SELECT seq FROM head WHERE symbol=?", (symbol,)
-            ).fetchone()[0]
-            if operation == "catchup":
-                replica.execute("BEGIN IMMEDIATE")
-                for pos, cmd, answer, link in source.execute(
-                    "SELECT seq,command,outcome,hash FROM log WHERE symbol=? AND seq>? ORDER BY seq",
-                    (symbol, seq),
+            symbol, operation = request[:2]
+            limit = request[2] if len(request) > 2 else 4096
+            try:
+                if (
+                    operation not in ("status", "catchup")
+                    or type(limit) is not int
+                    or not 1 <= limit <= 4096
                 ):
-                    if pos != seq + 1 or digest([checksum, pos, cmd, answer]) != link:
-                        raise RuntimeError("Replica observed a broken source chain.")
-                    replica.execute(
-                        "INSERT INTO replica VALUES(?,?,?,?,?)",
-                        (symbol, pos, cmd, answer, link),
-                    )
-                    seq, checksum = pos, link
-                replica.commit()
-            source.commit()
-            pipe.send({"seq": seq, "hash": checksum, "lag": source_seq - seq})
+                    raise ValueError("Invalid replica request.")
+                if symbol not in verified:
+                    seq, checksum = 0, GENESIS
+                    for pos, cmd, answer, link in replica.execute(
+                        "SELECT seq,command,outcome,hash FROM replica WHERE symbol=? ORDER BY seq",
+                        (symbol,),
+                    ):
+                        if (
+                            pos != seq + 1
+                            or digest([checksum, pos, cmd, answer]) != link
+                        ):
+                            raise ValueError("Replica prefix integrity check failed.")
+                        seq, checksum = pos, link
+                    verified.add(symbol)
+                tip = replica.execute(
+                    "SELECT seq,hash FROM replica WHERE symbol=? ORDER BY seq DESC LIMIT 1",
+                    (symbol,),
+                ).fetchone()
+                seq, checksum = tip or (0, GENESIS)
+                source.execute("BEGIN")
+                source_seq, source_hash = source.execute(
+                    "SELECT seq,hash FROM head WHERE symbol=?", (symbol,)
+                ).fetchone()
+                if seq > source_seq or (
+                    seq
+                    and source.execute(
+                        "SELECT hash FROM log WHERE symbol=? AND seq=?", (symbol, seq)
+                    ).fetchone()
+                    != (checksum,)
+                ):
+                    raise ValueError("Source history diverges from replica prefix.")
+                if operation == "catchup":
+                    target = min(seq + limit, source_seq)
+                    replica.execute("BEGIN IMMEDIATE")
+                    for pos, cmd, answer, link in source.execute(
+                        "SELECT seq,command,outcome,hash FROM log WHERE symbol=? AND seq>? ORDER BY seq LIMIT ?",
+                        (symbol, seq, limit),
+                    ):
+                        if (
+                            pos != seq + 1
+                            or digest([checksum, pos, cmd, answer]) != link
+                        ):
+                            raise ValueError("Replica observed a broken source chain.")
+                        replica.execute(
+                            "INSERT INTO replica VALUES(?,?,?,?,?)",
+                            (symbol, pos, cmd, answer, link),
+                        )
+                        seq, checksum = pos, link
+                    if seq != target or (seq == source_seq and checksum != source_hash):
+                        raise ValueError("Source head disagrees with replicated rows.")
+                    replica.commit()
+                source.commit()
+                pipe.send({"seq": seq, "hash": checksum, "lag": source_seq - seq})
+            except (ValueError, sqlite3.Error) as exc:
+                replica.rollback()
+                source.rollback()
+                pipe.send({"error": str(exc)})
     finally:
         source.close()
         replica.close()
@@ -296,11 +357,23 @@ def gateway(pipe, routes, actor=None):
                 continue
             channel = routes[symbol]
             try:
-                channel.send((fields, fault, actor))
-                if not channel.poll(5):
-                    pipe.send({"error": "ambiguous response"})
+                if fault == "close_link":
+                    channel.close()
+                    pipe.send({"error": "link closed"})
                     continue
-                reply = channel.recv()
+                call_id = uuid4().hex
+                channel.send((fields, fault, actor, call_id))
+                if fault == "after_send":
+                    os._exit(30)
+                deadline = time.monotonic() + 5
+                reply = {"error": "ambiguous response"}
+                while time.monotonic() < deadline and channel.poll(
+                    max(0, deadline - time.monotonic())
+                ):
+                    envelope = channel.recv()
+                    if envelope.get("call") == call_id:
+                        reply = envelope["body"]
+                        break
             except (EOFError, OSError):
                 pipe.send({"error": "ambiguous response"})
                 continue
@@ -348,12 +421,12 @@ class Network:
         self.children.append(pair)
         return pair
 
-    def promote(self, symbol):
+    def promote(self, symbol, recovery_cut=None):
         gen = self.db.execute(
             "UPDATE head SET generation=generation+1 WHERE symbol=? RETURNING generation",
             (symbol,),
         ).fetchone()[0]
-        pair = self.start(shard, self.path, symbol, gen, self.exe)
+        pair = self.start(shard, self.path, symbol, gen, self.exe, recovery_cut)
         reply = receive(*pair)
         if reply.get("ready"):
             self.routes[symbol] = pair

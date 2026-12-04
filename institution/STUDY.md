@@ -43,3 +43,11 @@ Read [the Analyst](lab/analyst.py). The deterministic endpoint selects one event
 | ML / full stack | What can a language model influence in the private assistant? | lab/analyst.py, model_selection |
 
 [Worked answers](SOLUTIONS.md)
+
+## 6. Separate reply identity from logical command identity
+
+Run the [v0.2 gateway probe](cluster/probe_gateway.py). Draw the timeline from the first sender’s exit to the next gateway reading the socket. Include the durable command ID and the transport correlation ID beside each message. Explain how deduplication can be correct while acknowledgment routing is wrong.
+
+**Independent assignment.** Implement a receiver for frames containing an attempt identifier and a response. Drop replies to expired attempts, retrieve the correct result for a retry of the same logical instruction and bound the total wait. Test a delayed reply from a prior gateway, a stale leader and a repeated client ID with different content. Compare your invariants against the [sustained experiment](evidence/RELIABILITY_V2.md).
+
+**Interview question.** Two instrument processes independently see $100. Both receive a $60 bid. Which state must be observed atomically and how does the answer change if the log becomes per-host? Derive a counterexample in which total cash balances but individual account balances diverge.

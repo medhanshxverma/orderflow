@@ -1,0 +1,294 @@
+{
+  "experiment": "single-host-sustained-recovery-v2",
+  "system": "Darwin",
+  "machine": "arm64",
+  "python": "3.15.2",
+  "sqlite": "3.53.4",
+  "engine_sha256": "8bfb7a21591dac8987b37831b4621af4f84f603e216f5237d172f58b44139bcd",
+  "trials": [
+    {
+      "seed": 615,
+      "cycles_per_symbol": 850,
+      "continuous_resting_orders_per_shard": 64,
+      "compared_receipts": 3536,
+      "receipt_discrepancies": 0,
+      "source_heads": {
+        "ALPHA": 1768,
+        "BETA": 1768
+      },
+      "receipt_set_sha256": "15480672799bdb05c56d452333166fc33e8083b58f256d032a58401188a40428",
+      "steady_loop_seconds_including_one_promotion": 1.221,
+      "timed_calls": 3536,
+      "gateway_latency_ms": {
+        "p50": 0.226,
+        "p95": 0.318,
+        "p99": 0.933,
+        "max": 42.814
+      },
+      "lag_samples": [
+        {
+          "instrument": "ALPHA",
+          "source": 488,
+          "lag_before": 488,
+          "copied": 64,
+          "lag_after": 424
+        },
+        {
+          "instrument": "ALPHA",
+          "source": 914,
+          "lag_before": 850,
+          "copied": 64,
+          "lag_after": 786
+        },
+        {
+          "instrument": "ALPHA",
+          "source": 1338,
+          "lag_before": 1210,
+          "copied": 64,
+          "lag_after": 1146
+        },
+        {
+          "instrument": "ALPHA",
+          "source": 1768,
+          "lag_before": 1576,
+          "copied": 1576,
+          "lag_after": 0
+        },
+        {
+          "instrument": "BETA",
+          "source": 1768,
+          "lag_before": 1768,
+          "copied": 1768,
+          "lag_after": 0
+        }
+      ],
+      "replay_ms": [
+        78.843,
+        160.536,
+        156.46
+      ],
+      "faults": [
+        {
+          "event": "recovery worker exited mid-replay",
+          "replayed_before_exit": 457,
+          "source_prefix": 914,
+          "exit": 31
+        },
+        {
+          "event": "gateway exit with unread reply",
+          "committed": 1765,
+          "next_reply": 1766
+        },
+        {
+          "event": "ALPHA IPC closure with BETA available",
+          "cycles": 2
+        },
+        {
+          "event": "before_commit",
+          "original_receipt_retrieved": false
+        },
+        {
+          "event": "after_commit",
+          "original_receipt_retrieved": true
+        }
+      ],
+      "damage_checks": {
+        "stored_outcome": "Log verification failed.",
+        "client_index": "Durable client ID differs from command.",
+        "missing_suffix": "Durable head diverges from log.",
+        "replica_truncated_source": "Source head disagrees with replicated rows.",
+        "snapshot_book": "discarded; native replay succeeded",
+        "replica_local_prefix": "Replica prefix integrity check failed."
+      }
+    },
+    {
+      "seed": 616,
+      "cycles_per_symbol": 850,
+      "continuous_resting_orders_per_shard": 64,
+      "compared_receipts": 3536,
+      "receipt_discrepancies": 0,
+      "source_heads": {
+        "ALPHA": 1768,
+        "BETA": 1768
+      },
+      "receipt_set_sha256": "e79d22a22bf357a0b3409566b0b86e05a48c928f65bd4d6411cc5a988275065b",
+      "steady_loop_seconds_including_one_promotion": 1.209,
+      "timed_calls": 3536,
+      "gateway_latency_ms": {
+        "p50": 0.224,
+        "p95": 0.338,
+        "p99": 0.88,
+        "max": 60.641
+      },
+      "lag_samples": [
+        {
+          "instrument": "ALPHA",
+          "source": 488,
+          "lag_before": 488,
+          "copied": 64,
+          "lag_after": 424
+        },
+        {
+          "instrument": "ALPHA",
+          "source": 914,
+          "lag_before": 850,
+          "copied": 64,
+          "lag_after": 786
+        },
+        {
+          "instrument": "ALPHA",
+          "source": 1338,
+          "lag_before": 1210,
+          "copied": 64,
+          "lag_after": 1146
+        },
+        {
+          "instrument": "ALPHA",
+          "source": 1768,
+          "lag_before": 1576,
+          "copied": 1576,
+          "lag_after": 0
+        },
+        {
+          "instrument": "BETA",
+          "source": 1768,
+          "lag_before": 1768,
+          "copied": 1768,
+          "lag_after": 0
+        }
+      ],
+      "replay_ms": [
+        80.868,
+        189.499,
+        179.393
+      ],
+      "faults": [
+        {
+          "event": "recovery worker exited mid-replay",
+          "replayed_before_exit": 457,
+          "source_prefix": 914,
+          "exit": 31
+        },
+        {
+          "event": "gateway exit with unread reply",
+          "committed": 1765,
+          "next_reply": 1766
+        },
+        {
+          "event": "ALPHA IPC closure with BETA available",
+          "cycles": 2
+        },
+        {
+          "event": "before_commit",
+          "original_receipt_retrieved": false
+        },
+        {
+          "event": "after_commit",
+          "original_receipt_retrieved": true
+        }
+      ],
+      "damage_checks": {}
+    },
+    {
+      "seed": 617,
+      "cycles_per_symbol": 850,
+      "continuous_resting_orders_per_shard": 64,
+      "compared_receipts": 3536,
+      "receipt_discrepancies": 0,
+      "source_heads": {
+        "ALPHA": 1768,
+        "BETA": 1768
+      },
+      "receipt_set_sha256": "4a9b46ff34f2ec72254ece8dd8508de6d37181c41cfccf6ae82f79f5107e5c78",
+      "steady_loop_seconds_including_one_promotion": 1.203,
+      "timed_calls": 3536,
+      "gateway_latency_ms": {
+        "p50": 0.225,
+        "p95": 0.311,
+        "p99": 0.932,
+        "max": 109.172
+      },
+      "lag_samples": [
+        {
+          "instrument": "ALPHA",
+          "source": 488,
+          "lag_before": 488,
+          "copied": 64,
+          "lag_after": 424
+        },
+        {
+          "instrument": "ALPHA",
+          "source": 914,
+          "lag_before": 850,
+          "copied": 64,
+          "lag_after": 786
+        },
+        {
+          "instrument": "ALPHA",
+          "source": 1338,
+          "lag_before": 1210,
+          "copied": 64,
+          "lag_after": 1146
+        },
+        {
+          "instrument": "ALPHA",
+          "source": 1768,
+          "lag_before": 1576,
+          "copied": 1576,
+          "lag_after": 0
+        },
+        {
+          "instrument": "BETA",
+          "source": 1768,
+          "lag_before": 1768,
+          "copied": 1768,
+          "lag_after": 0
+        }
+      ],
+      "replay_ms": [
+        83.591,
+        156.401,
+        165.874
+      ],
+      "faults": [
+        {
+          "event": "recovery worker exited mid-replay",
+          "replayed_before_exit": 457,
+          "source_prefix": 914,
+          "exit": 31
+        },
+        {
+          "event": "gateway exit with unread reply",
+          "committed": 1765,
+          "next_reply": 1766
+        },
+        {
+          "event": "ALPHA IPC closure with BETA available",
+          "cycles": 2
+        },
+        {
+          "event": "before_commit",
+          "original_receipt_retrieved": false
+        },
+        {
+          "event": "after_commit",
+          "original_receipt_retrieved": true
+        }
+      ],
+      "damage_checks": {}
+    }
+  ],
+  "collateral": {
+    "races": 64,
+    "accepted_per_round": 1,
+    "declined_per_round": 1,
+    "wins": {
+      "ALPHA": 27,
+      "BETA": 37
+    },
+    "initial_cash_units": 1000000,
+    "max_reserved_units": 600000,
+    "allocation_damage_detected": "Collateral tables disagree with journal-derived settlement.",
+    "price_scale": 10000
+  }
+}

@@ -2,7 +2,8 @@
 
 import http.client
 import json
-from datetime import datetime
+import re
+from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation, ROUND_CEILING, ROUND_FLOOR
 from urllib.parse import quote, urlencode
 from uuid import UUID
@@ -13,15 +14,55 @@ class Uncertain(RuntimeError):
     """Network or broker state may be ambiguous. Reconcile by original client ID."""
 
 
-def cents(value, *, round_up=False):
+def bounded_decimal(value):
+    if (
+        isinstance(value, bool)
+        or not isinstance(value, (str, int, float, Decimal))
+        or len(str(value)) > 48
+    ):
+        raise ValueError("Invalid broker numeric value.")
     number = Decimal(str(value))
-    if not number.is_finite() or number < 0:
-        raise Refused("Invalid broker money field.")
+    if (
+        not number.is_finite()
+        or number < 0
+        or (number and not -12 <= number.as_tuple().exponent <= 14)
+        or number.adjusted() > 14
+    ):
+        raise ValueError("Invalid broker numeric range.")
+    return number
+
+
+def cents(value, *, round_up=False):
+    try:
+        number = bounded_decimal(value)
+    except (ValueError, InvalidOperation):
+        raise Refused("Invalid broker money field.") from None
     return int(
         (number * 100).to_integral_value(
             rounding=ROUND_CEILING if round_up else ROUND_FLOOR
         )
     )
+
+
+def timestamp_ns(value):
+    if not isinstance(value, str):
+        raise ValueError("Expected timestamp.")
+    match = re.fullmatch(
+        r"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)(?:\.(\d{1,9}))?(Z|[+-]\d\d:\d\d)", value
+    )
+    if not match:
+        raise ValueError("Expected timezone-aware RFC3339 timestamp.")
+    whole = datetime.fromisoformat(
+        match[1] + ("+00:00" if match[3] == "Z" else match[3])
+    )
+    delta = whole - datetime(1970, 1, 1, tzinfo=timezone.utc)
+    return (delta.days * 86400 + delta.seconds) * 1_000_000_000 + int(
+        (match[2] or "").ljust(9, "0")
+    )
+
+
+def invalid_number(_):
+    raise ValueError("Non-finite broker number.")
 
 
 class Alpaca:
@@ -55,7 +96,11 @@ class Alpaca:
                 return None
             if response.status not in (200, 201, 204) or len(raw) > 256000:
                 raise Uncertain(f"Broker response {response.status}.")
-            return json.loads(raw) if raw else {}
+            return (
+                json.loads(raw, parse_float=Decimal, parse_constant=invalid_number)
+                if raw
+                else {}
+            )
         except (OSError, ValueError, http.client.HTTPException):
             raise Uncertain("Broker response unavailable.") from None
         finally:
@@ -87,7 +132,8 @@ class Alpaca:
             raise Refused("Instrument is unavailable.")
         if self.request("GET", "/v2/orders?status=open&limit=1") != []:
             raise Refused("This lab requires an account with no other working orders.")
-        if self.request("GET", "/v2/clock").get("is_open") is not True:
+        clock = self.request("GET", "/v2/clock")
+        if not isinstance(clock, dict) or clock.get("is_open") is not True:
             raise Refused("Regular session is closed.")
         positions = self.request("GET", "/v2/positions")
         if not isinstance(positions, list) or len(positions) > 1:
@@ -96,9 +142,13 @@ class Alpaca:
         gross = 0
         if positions:
             p = positions[0]
-            if p.get("symbol") != self.symbol or p.get("side") != "long":
+            if (
+                not isinstance(p, dict)
+                or p.get("symbol") != self.symbol
+                or p.get("side") != "long"
+            ):
                 raise Refused("Unsupported portfolio.")
-            number = Decimal(p["qty"])
+            number = bounded_decimal(p["qty"])
             if (
                 not number.is_finite()
                 or number < 0
@@ -112,7 +162,11 @@ class Alpaca:
             "/v2/stocks/" + quote(self.symbol, safe="") + "/quotes/latest?feed=iex",
             data=True,
         )
-        if quote_data.get("symbol") != self.symbol:
+        if (
+            not isinstance(quote_data, dict)
+            or quote_data.get("symbol") != self.symbol
+            or not isinstance(quote_data.get("quote"), dict)
+        ):
             raise Refused("Unexpected quote instrument.")
         tick = quote_data["quote"]
         return Account(
@@ -121,7 +175,7 @@ class Alpaca:
             position,
             cents(tick["bp"]),
             cents(tick["ap"], round_up=True),
-            datetime.fromisoformat(tick["t"].replace("Z", "+00:00")).timestamp(),
+            timestamp_ns(tick["t"]) / 1_000_000_000,
             gross,
         )
 
@@ -158,8 +212,8 @@ def check_ack(response, ticket, client_id):
             response["client_order_id"] == client_id
             and response["symbol"] == ticket.symbol
             and response["side"] == ticket.side
-            and Decimal(response["qty"]) == ticket.quantity
-            and Decimal(response["limit_price"]) * 100 == ticket.limit_cents
+            and bounded_decimal(response["qty"]) == ticket.quantity
+            and bounded_decimal(response["limit_price"]) * 100 == ticket.limit_cents
             and response["type"] == "limit"
             and response["time_in_force"] == "day"
             and isinstance(response["id"], str)
@@ -185,7 +239,7 @@ def check_ack(response, ticket, client_id):
                 "held",
             }
         )
-    except (KeyError, TypeError, InvalidOperation):
+    except (KeyError, TypeError, ValueError, InvalidOperation):
         matches = False
     if not matches:
         raise Uncertain("Broker response fields could not be reconciled.")
@@ -196,7 +250,7 @@ def receipt(response, ticket, client_id):
     status = check_ack(response, ticket, client_id)
     try:
         broker_id = str(UUID(response["id"]))
-        quantity = Decimal(response["filled_qty"])
+        quantity = bounded_decimal(response["filled_qty"])
         if (
             not quantity.is_finite()
             or quantity != quantity.to_integral_value()
@@ -212,7 +266,7 @@ def receipt(response, ticket, client_id):
             raise ValueError()
         average = None
         if quantity:
-            price = Decimal(response["filled_avg_price"])
+            price = bounded_decimal(response["filled_avg_price"])
             if (
                 not price.is_finite()
                 or price <= 0
@@ -220,15 +274,33 @@ def receipt(response, ticket, client_id):
                 or (ticket.side == "sell" and price * 100 < ticket.limit_cents)
             ):
                 raise ValueError()
-            average = str(price)
-        return {
+            average = format(price.normalize(), "f")
+        if quantity and status in {
+            "new",
+            "accepted",
+            "pending_new",
+            "accepted_for_bidding",
+            "rejected",
+        }:
+            raise ValueError()
+        if not quantity and response.get("filled_avg_price") not in (
+            None,
+            "",
+            "0",
+            "0.0",
+        ):
+            raise ValueError()
+        result = {
             "broker_id": broker_id,
             "client_id": client_id,
             "status": status,
             "filled": int(quantity),
             "average_price_usd": average,
         }
-    except (TypeError, KeyError, ValueError, InvalidOperation):
+        if response.get("updated_at") is not None:
+            result["update_ns"] = timestamp_ns(response["updated_at"])
+        return result
+    except (TypeError, KeyError, ValueError, OverflowError, InvalidOperation):
         raise Uncertain(
             "Broker execution receipt is incomplete or inconsistent."
         ) from None

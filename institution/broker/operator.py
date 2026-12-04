@@ -11,9 +11,36 @@ import sqlite3
 import sys
 import time
 from dataclasses import asdict
+from decimal import Decimal
 from uuid import uuid4
 from .alpaca import Alpaca, receipt, Uncertain
 from .core import Ticket, validate, Refused
+
+
+TERMINAL = frozenset({"filled", "canceled", "rejected", "expired", "replaced"})
+
+
+def compatible_receipt(previous, latest):
+    if (
+        previous["broker_id"] != latest["broker_id"]
+        or previous["filled"] > latest["filled"]
+    ):
+        return False
+    old_time, new_time = previous.get("update_ns"), latest.get("update_ns")
+    if old_time is not None and (new_time is None or new_time < old_time):
+        return False
+    avg = lambda r: (
+        Decimal(r["average_price_usd"]) if r["average_price_usd"] is not None else None
+    )
+    same_quantity = previous["filled"] == latest["filled"]
+    if same_quantity and avg(previous) != avg(latest):
+        return False
+    same_fields = same_quantity and previous["status"] == latest["status"]
+    if previous["status"] in TERMINAL or (
+        old_time is not None and new_time == old_time
+    ):
+        return same_fields
+    return True
 
 
 class Journal:
@@ -72,6 +99,10 @@ class Journal:
             "SELECT 1 FROM reviews WHERE state='uncertain' LIMIT 1"
         ).fetchone():
             raise Refused("Reconcile outstanding submission first.")
+        if self.db.execute(
+            "SELECT 1 FROM cancel_reviews c JOIN reviews r ON r.id=c.client WHERE c.used=1 AND r.state NOT IN ('filled','canceled','rejected','expired','replaced') LIMIT 1"
+        ).fetchone():
+            raise Refused("Reconcile outstanding cancellation first.")
         validate(ticket, adapter.account())
         with self.db:
             if not enabled() or time.time() >= expires:
@@ -97,13 +128,10 @@ class Journal:
             ).fetchone()
             if last:
                 previous = json.loads(last[0])
-                terminal = {"filled", "canceled", "rejected", "expired", "replaced"}
-                if (
-                    previous["broker_id"] != latest["broker_id"]
-                    or previous["filled"] > latest["filled"]
-                    or (previous["status"] in terminal and latest != previous)
-                ):
+                if not compatible_receipt(previous, latest):
                     raise Uncertain("Conflicting or stale broker execution receipt.")
+                if previous == latest and self.status(ref)[2] == state:
+                    return state
             self.db.execute(
                 "INSERT OR REPLACE INTO receipts VALUES(?,?)",
                 (ref, json.dumps(latest, sort_keys=True)),
@@ -116,7 +144,21 @@ class Journal:
         ticket, _, state = self.status(ref)
         if state == "review":
             raise Refused("Review has not been submitted.")
-        return self.resolve(ref, ticket, adapter.lookup(ref))
+        try:
+            return self.resolve(ref, ticket, adapter.lookup(ref))
+        except (Uncertain, Refused, OSError):
+            self.quarantine(ref)
+            raise
+
+    def quarantine(self, ref):
+        # Retain the last confirmed receipt while requiring a fresh authoritative lookup.
+        with self.db:
+            changed = self.db.execute(
+                "UPDATE reviews SET state='uncertain' WHERE id=? AND state!='uncertain'",
+                (ref,),
+            )
+            if changed.rowcount:
+                self.audit(ref, "reconciliation required")
 
     def last_receipt(self, ref):
         row = self.db.execute(
@@ -173,7 +215,11 @@ class Journal:
                 raise Refused("Cancellation intent already committed.")
             self.db.execute("UPDATE cancel_reviews SET used=1 WHERE id=?", (review_id,))
             self.audit(ref, "cancellation intent committed")
-        adapter.cancel(current["broker_id"])
+        try:
+            adapter.cancel(current["broker_id"])
+        except (Uncertain, OSError):
+            self.quarantine(ref)
+            raise
         # A 204 only accepts the request. A new lookup reports the actual state.
         return self.reconcile(adapter, ref)
 

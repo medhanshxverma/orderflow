@@ -1,5 +1,7 @@
 """Simulated collateral journal. All mutating operations join the shard's SQLite transaction."""
 
+import json
+
 
 class Declined(ValueError):
     pass
@@ -123,3 +125,70 @@ def settle(db, actor, symbol, fields, outcome):
         current = state(db, owner, symbol)
         if min(current["available_cash"], current["available_shares"]) < 0:
             raise RuntimeError("Collateral invariant violated.")
+
+
+def verify(db):
+    """Derive expected settlement and reservations independently of the materialized tables."""
+    cash = {"cash-desk": 1_000_000, "inventory-desk": 0}
+    symbols = [s for (s,) in db.execute("SELECT symbol FROM head ORDER BY symbol")]
+    positions = {
+        (owner, symbol): int(owner == "inventory-desk" and symbol == "ALPHA") * 10
+        for owner in cash
+        for symbol in symbols
+    }
+    expected = {}
+    rows = db.execute("""
+        SELECT l.symbol,l.command,l.outcome,c.actor FROM log l
+        LEFT JOIN cmd_owners c ON c.symbol=l.symbol AND c.client=l.client
+        ORDER BY l.symbol,l.seq""")
+    final_books = {}
+    for symbol, command, encoded, actor in rows:
+        if actor not in cash:
+            raise ValueError("Collateral journal ownership missing.")
+        fields = json.loads(command)
+        out = json.loads(encoded)
+        if out["result"] != "ok":
+            continue
+        _, op, oid, side, price, _, _, _ = fields
+        if op == 0:
+            expected[symbol, oid] = (actor, side, price)
+        elif op == 2 and expected.get((symbol, oid), (None,))[0] != actor:
+            raise ValueError("Cancellation ownership differs from journal.")
+        for event in out["events"]:
+            if event["kind"] != "trade":
+                continue
+            contra = expected[symbol, int(event["other"])][0]
+            buyer, seller = (actor, contra) if side == 0 else (contra, actor)
+            quantity = event["qty"]
+            value = quantity * event["price"]
+            cash[buyer] -= value
+            cash[seller] += value
+            positions[(buyer, symbol)] += quantity
+            positions[(seller, symbol)] -= quantity
+        final_books[symbol] = out["book"]
+    open_qty = {
+        (s, int(o["id"])): o["remaining"]
+        for s, book in final_books.items()
+        for o in book
+    }
+    expected_rows = {
+        key: (*info, open_qty.get(key, 0)) for key, info in expected.items()
+    }
+    actual_rows = {
+        (symbol, oid): (actor, side, price, remaining)
+        for symbol, oid, actor, side, price, remaining in db.execute(
+            "SELECT * FROM owners"
+        )
+    }
+    actual_positions = {
+        (actor, symbol): amount
+        for actor, symbol, amount in db.execute(
+            "SELECT actor,symbol,shares FROM holdings"
+        )
+    }
+    if (
+        actual_rows != expected_rows
+        or dict(db.execute("SELECT actor,cash FROM wallets")) != cash
+        or actual_positions != positions
+    ):
+        raise ValueError("Collateral tables disagree with journal-derived settlement.")
