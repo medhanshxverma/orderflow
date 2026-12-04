@@ -30,3 +30,37 @@ with tempfile.TemporaryDirectory() as td:
         conn.execute("UPDATE log SET command='1 4 0 0 0 0 0 0' WHERE n=1")
     assert 'replay mismatch' in run(snap,'state\n',check=False).stderr
     print('4200-order snapshot restored, fills and cancel/amend race reproduced, retry and acknowledged prefix survived restart, altered journal rejected.')
+
+# Contend for the same writer lock with two real processes. A successful first
+# receipt is a barrier proving the leader holds the lock before the challenger.
+for first_cancel in (False, True):
+    with tempfile.TemporaryDirectory() as directory:
+        path = Path(directory)/'race.db'
+        argv = [sys.executable,'scripts/stream.py',str(path)]
+        cancel = '2 2 1 0 0 0 0 0' if first_cancel else '3 2 1 0 0 0 0 0'
+        amend = '3 3 1 1 200 5 0 0' if first_cancel else '2 3 1 1 200 5 0 0'
+        first, second = (cancel,amend) if first_cancel else (amend,cancel)
+        owner = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE,text=True)
+        try:
+            owner.stdin.write('1 0 1 1 100 10 0 0\n'+first+'\n');owner.stdin.flush()
+            assert json.loads(owner.stdout.readline())['result']=='ok'
+            assert json.loads(owner.stdout.readline())['result']=='ok'
+            loser = subprocess.run(argv,input=second+'\n',text=True,capture_output=True)
+            assert loser.returncode and not loser.stdout
+        finally:
+            owner.stdin.close();owner.wait(timeout=15);owner.stdout.close()
+        after = subprocess.check_output(argv,input=second+'\nstate\n',text=True)
+        receipt, view = map(json.loads,after.splitlines())
+        assert receipt['result']==('terminal order' if first_cancel else 'ok')
+        assert not view['book']
+        # Force a real SQLite transaction failure after native matching and
+        # confirm that no receipt is emitted before the failed database write.
+        with sqlite3.connect(path) as conn:
+            conn.execute("CREATE TRIGGER stop_write BEFORE INSERT ON log BEGIN SELECT RAISE(ABORT,'injected write refusal'); END")
+        denied = subprocess.run(argv,input='4 0 4 1 100 8 0 0\n',text=True,capture_output=True)
+        assert denied.returncode and not denied.stdout and 'injected write refusal' in denied.stderr
+        with sqlite3.connect(path) as conn:conn.execute('DROP TRIGGER stop_write')
+        result = subprocess.check_output(argv,input='state\n4 0 4 1 100 8 0 0\n',text=True)
+        prior,fresh=map(json.loads,result.splitlines())
+        assert not prior['book'] and fresh['events'][0]['kind']=='accepted'
+print('Concurrent cancel/amend contenders fenced in both orders. Database write refusal produced no acknowledgment or committed effect.')
