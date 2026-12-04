@@ -1,0 +1,50 @@
+[
+  {
+    "delay": 1,
+    "fitN": 1421,
+    "fitLastTarget": "2020-12-21",
+    "calibrationN": 490,
+    "calibrationFirstDecision": "2021-01-04",
+    "calibrationLastTarget": "2022-12-20",
+    "orderStatistic": 442,
+    "halfWidthBp": 84.37453110156446,
+    "test": {
+      "2023": {
+        "n": 247,
+        "covered": 231,
+        "coverage": 0.9352226720647774,
+        "rmseBp": 49.06979807238075
+      },
+      "2024": {
+        "n": 249,
+        "covered": 242,
+        "coverage": 0.9718875502008032,
+        "rmseBp": 35.9370108763799
+      }
+    }
+  },
+  {
+    "delay": 5,
+    "fitN": 1417,
+    "fitLastTarget": "2020-12-21",
+    "calibrationN": 486,
+    "calibrationFirstDecision": "2021-01-04",
+    "calibrationLastTarget": "2022-12-20",
+    "orderStatistic": 439,
+    "halfWidthBp": 85.89483662501323,
+    "test": {
+      "2023": {
+        "n": 243,
+        "covered": 232,
+        "coverage": 0.9547325102880658,
+        "rmseBp": 47.969567871669355
+      },
+      "2024": {
+        "n": 245,
+        "covered": 238,
+        "coverage": 0.9714285714285714,
+        "rmseBp": 36.26588775222997
+      }
+    }
+  }
+]

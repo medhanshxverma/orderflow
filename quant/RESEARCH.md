@@ -127,3 +127,5 @@ The synthetic surface uses 42 explicit nodes and 30 quadrilateral faces. Withhol
 * J. Cox, S. Ross and M. Rubinstein, “Option pricing: A simplified approach,” *Journal of Financial Economics*, 1979. [Original paper](https://doi.org/10.1016/0304-405X(79)90015-1) · [Options Industry Council model overview](https://www.optionseducation.org/advancedconcepts/black-scholes-formula) · [QuantLib](https://www.quantlib.org/)
 
 Follow [the quantitative laboratory runbook](README.md) to reproduce these tables. These are independent engineering studies implemented and executed with Codex. Model scores, P&L and numerical error apply only to the disclosed configurations.
+
+The [v0.2 research extension](v02/REPORT.md) adds a separately fixed four-day FI-2010 evaluation, alternative decision rules, passive queue experiments, FX interval coverage and a historical monthly equity-index study. The original first-fold forecast and cost results above retain their original definitions.

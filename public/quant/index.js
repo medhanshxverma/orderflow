@@ -1,4 +1,5 @@
 import {bsm,impliedVol,tree,monteCarlo,payoff,payoffLimits,futures,calendarPosition} from './pricing.mjs';
+import {addV2} from './v02-view.js';
 import {tenors,moneyness,surfaceData} from './surface.mjs';
 import {pairedFixes,portfolioRisk} from './multi-risk.mjs';
 import {backtest,fxBars} from './portfolio.mjs';
@@ -250,10 +251,13 @@ export async function renderQuant(root,route){
   try{
     if(route==='derivatives')return derivatives(page);
     page.textContent='Loading research observations…';
-    if(route==='quant'){const [studies,fi]=await Promise.all([data('studies.json'),data('fi-study.json')]);return research(page,studies,fi);}
-    const rows=await data('fx.json');
-    if(route==='risk')return riskOffice(page,rows,await data('gbp.json'));
-    if(route==='strategy')return strategy(page,rows,await data('signals.json'));
-    throw Error('Unknown quantitative laboratory');
+    if(route==='quant'){
+      const [studies,fi]=await Promise.all([data('studies.json'),data('fi-study.json')]);research(page,studies,fi);
+    }else if(route==='risk'){
+      const [eur,gbp]=await Promise.all([data('fx.json'),data('gbp.json')]);riskOffice(page,eur,gbp);
+    }else if(route==='strategy'){
+      const [rows,signals]=await Promise.all([data('fx.json'),data('signals.json')]);strategy(page,rows,signals);
+    }else throw Error('Unknown quantitative laboratory');
+    addV2(page,route,{data,table,select,metrics,fmt,pct,chart});
   } catch(e){page.textContent=e.message;}
 }

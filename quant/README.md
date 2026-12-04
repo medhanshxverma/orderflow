@@ -2,6 +2,8 @@
 
 Four browser destinations share the same pricing and accounting modules as the command-line checks. Quant Studio reads recorded predictions. Strategy Lab reruns the selected daily benchmark and a separate C++/WebAssembly exchange strategy. Derivatives Studio reprices hypothetical contracts. Risk Office applies paired EUR/USD and GBP/USD one-observation changes and joint spot/volatility/rate shocks to a user-defined long portfolio.
 
+For v0.2, read [the independently dated FI study, execution sensitivities and empirical intervals](v02/REPORT.md) and [the frozen analysis protocol](v02/PROTOCOL.md). The Quant Studio, Strategy Lab and Risk Office each open an additional on-demand study panel.
+
 Read [the measured studies](RESEARCH.md) for experiment configurations, results, limitations, attribution and primary references.
 
 ## Reproduce the numerical results

@@ -1,0 +1,77 @@
+{
+  "source": "https://williamgoetzmann.com/new-york-stock-exchange/data/nyse_indexes.csv",
+  "sha256": "ba1a42917acae339f54631d6fcf64967d8ecb089510304e45ea96fed9bf09554",
+  "attribution": "Data made available through the International Center for Finance at Yale University; Goetzmann, Ibbotson and Peng, Old NYSE historical database, 2021 revised vintage.",
+  "target": "Next monthly price-only index return, percentage points",
+  "trainingN": 239,
+  "calibrationN": 119,
+  "periods": {
+    "Zero price change": [
+      {
+        "firstDecisionMonth": "1900-01",
+        "lastTargetMonth": "1913-12",
+        "n": 167,
+        "maePctPoints": 2.282283832335329,
+        "rmsePctPoints": 3.019581576934208,
+        "intervalHalfWidthPctPoints": 5.2367,
+        "covered": 155,
+        "coverage": 0.9281437125748503
+      },
+      {
+        "firstDecisionMonth": "1915-01",
+        "lastTargetMonth": "1925-12",
+        "n": 131,
+        "maePctPoints": 3.0534725190839693,
+        "rmsePctPoints": 4.047255543429003,
+        "intervalHalfWidthPctPoints": 5.2367,
+        "covered": 117,
+        "coverage": 0.8931297709923665
+      }
+    ],
+    "Training mean": [
+      {
+        "firstDecisionMonth": "1900-01",
+        "lastTargetMonth": "1913-12",
+        "n": 167,
+        "maePctPoints": 2.264456796031369,
+        "rmsePctPoints": 3.012111539419735,
+        "intervalHalfWidthPctPoints": 5.133589539748954,
+        "covered": 154,
+        "coverage": 0.9221556886227545
+      },
+      {
+        "firstDecisionMonth": "1915-01",
+        "lastTargetMonth": "1925-12",
+        "n": 131,
+        "maePctPoints": 3.056729247181322,
+        "rmsePctPoints": 4.029015597320742,
+        "intervalHalfWidthPctPoints": 5.133589539748954,
+        "covered": 116,
+        "coverage": 0.8854961832061069
+      }
+    ],
+    "Lagged persistence": [
+      {
+        "firstDecisionMonth": "1900-01",
+        "lastTargetMonth": "1913-12",
+        "n": 167,
+        "maePctPoints": 2.919093413173653,
+        "rmsePctPoints": 3.679793351038521,
+        "intervalHalfWidthPctPoints": 9.6389,
+        "covered": 166,
+        "coverage": 0.9940119760479041
+      },
+      {
+        "firstDecisionMonth": "1915-01",
+        "lastTargetMonth": "1925-12",
+        "n": 131,
+        "maePctPoints": 4.255397709923665,
+        "rmsePctPoints": 5.592050415285903,
+        "intervalHalfWidthPctPoints": 9.6389,
+        "covered": 120,
+        "coverage": 0.916030534351145
+      }
+    ]
+  },
+  "scope": "Descriptive index returns, unknown trade prices, no fills/dividends. 1914 excluded. Previously observed macro eras; no contemporary vintage reconstruction."
+}

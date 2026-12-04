@@ -9,6 +9,10 @@ def make():
     fx=json.loads((WEB/"fx.json").read_text())
     fi=json.loads((WEB/"fi-study.json").read_text())
     notes={
+        "fi-v02.json":("FI-2010 anonymized derived aggregates, CC BY 4.0","Dated day roles, input member hashes, label alignment, class-level decisions, aggregate probabilities and calibration summaries. Source attribution and exact transformation in v02/REPORT.md. No quotes or weights."),
+        "execution-v02.json":("Public-domain Board H.10 plus original C++ synthetic experiments","36 aggregate FX configuration outcomes and nine aggregated passive queue scenarios. No private LOBSTER figures."),
+        "fx-intervals-v02.json":("Board H.10 derived forecasts","Two lag-specific fits on pre-2021 info and pre-2023 residual calibration periods. Reports counts, widths and empirical coverage only."),
+        "equity-v02.json":("Historical NYSE index study","Aggregated forecast errors and interval coverage on the revised 2021 index derived by William Goetzmann. Data made available through the International Center for Finance at Yale University. Original quotes and index series are excluded."),
         "fx.json":("Board of Governors H.10","Frozen daily EUR/USD fixes, ND rows removed, 2015-01-02 through 2024-12-31. Numeric values and dates. Attribution and Board public-domain notice below."),
         "gbp.json":("Board of Governors H.10","Frozen USD per GBP noon fixes. Numeric dates and values, 2015–24, missing entries removed. Board public-domain notice and source below."),
         "signals.json":("OrderFlow OLS estimates on Board H.10 EUR/USD","Locally fitted coefficients, per-delay error metrics and timestamped forecasts with feature cutoff dates. Twenty fixed execution lags. No external weights."),
@@ -36,6 +40,8 @@ Recorded from the distributable files following the 2026-12-04 run. All table pa
 * FI-2010 creators are Adamantios Ntakaris, Martin Magris, Juho Kanniainen, Moncef Gabbouj and Alexandros Iosifidis. Rights holder BigDataFinance. The official Fairdata record lists CC BY 4.0. Official auction-inclusive CF1 train hash `{fi['sha256']['Train']}`; test hash `{fi['sha256']['Test']}`. Modifications include extracting feature-change signs, deriving forward classes, dropping opposing quote directions and computing aggregate metrics. The raw matrices remain outside the repository. [Dataset](https://etsin.fairdata.fi/dataset/73eb48d7-4dbc-4a10-a52a-da745b47a649) · [Attribution license](https://creativecommons.org/licenses/by/4.0/) · [Paper](https://doi.org/10.1002/for.2543)
 * LOBSTER GOOG ten-level data were used only in a private local execution check. The public quant module contains adapter code. It includes zero LOBSTER input rows or LOBSTER-derived return tables. [Data samples](https://php.lobsterdata.com/info/DataSamples.php)
 * Synthetic scenarios were generated from committed code, seeds and hypothetical instrument settings. Benchmark timings are recorded local observations. The numerical reference fixture in `quant/quantlib.json` was independently generated with QuantLib 1.44 and is outside the public web directory. No source matrices, research credentials, trade accounts, proprietary weights or brokerage records are needed to use the public section. [QuantLib](https://www.quantlib.org/)
+
+For V2, the [research audit](v02/REPORT.md) and [ten source member hashes](v02/fi-members.json) extend the FI data scope beyond the preserved first-fold source. The independent [Yale ICF historical research series](https://som.yale.edu/centers/international-center-for-finance/data/historical-financial-research-data/new-york-exchange) is used locally; its monthly observations are excluded from the release.
 
 Regenerate this inventory with `python3 quant/manifest.py` after changing quant assets.
 """
