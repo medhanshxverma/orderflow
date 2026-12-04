@@ -4,10 +4,10 @@
 .of-perf .perf-selects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
 .of-perf .perf-selects select{width:100%}
 .of-perf figure{background:var(--paper);border:1px solid var(--line);padding:clamp(.85rem,2vw,1.7rem);min-width:0}
-.of-perf figcaption{font-family:Instrument,Georgia,serif;font-size:clamp(1.65rem,3vw,2.6rem);line-height:1.1}
+.of-perf figcaption{font-family:Sora,system-ui,sans-serif;font-size:clamp(1.65rem,3vw,2.6rem);line-height:1.1}
 .of-perf .perf-caption{margin:.45rem 0 1.25rem}
 .of-perf .perf-chart-row{margin:.7rem 0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.5rem}
-.of-perf .perf-series-name{font-weight:600}.of-perf .perf-stat,.of-perf .perf-axis{font-family:Plex,monospace;font-size:.85rem;font-variant-numeric:tabular-nums}
+.of-perf .perf-series-name{font-weight:600}.of-perf .perf-stat,.of-perf .perf-axis{font-family:'JetBrains Mono',monospace;font-size:.85rem;font-variant-numeric:tabular-nums}
 .of-perf .perf-chart-row svg{display:block;width:100%;height:1.45rem;grid-column:1/-1;overflow:visible}
 .of-perf .perf-chart-row svg line{vector-effect:non-scaling-stroke}
 .of-perf .perf-track{stroke:var(--line);stroke-width:1}.of-perf .perf-bar{stroke:var(--topbid);stroke-width:7}
@@ -15,7 +15,7 @@
 .of-perf .perf-whisker{stroke:var(--ink);stroke-width:1.4}.of-perf .perf-med{stroke:var(--ink);stroke-width:3}
 .of-perf .perf-axis{display:flex;justify-content:space-between;color:var(--muted);border-top:1px solid var(--line);padding-top:.2rem}
 .of-perf table thead th:not(:first-child),.of-perf td{text-align:right}
-.of-perf table tbody th{font:inherit;color:var(--ink)}.of-perf td{font-family:Plex,monospace;white-space:nowrap}
+.of-perf table tbody th{font:inherit;color:var(--ink)}.of-perf td{font-family:'JetBrains Mono',monospace;white-space:nowrap}
 .of-perf .scroll{max-width:100%}
 @media(max-width:850px){.of-perf .perf-selects{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:450px){.of-perf .perf-selects{grid-template-columns:minmax(0,1fr)}.of-perf .perf-stat{font-size:.8rem}.of-perf table{font-size:.82rem}.of-perf th,.of-perf td{padding:.45rem .2rem}}

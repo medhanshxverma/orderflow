@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import {writeFileSync} from 'node:fs';
+export async function orbitChecks(page,origin,out,deep){
+ await page.goto(origin+'#theatre');await page.waitForFunction(()=>document.querySelector('#orbit-clock')?.textContent.includes('step'));
+ await page.locator('[data-action=step]').click();await page.waitForFunction(()=>document.querySelector('#orbit-clock')?.textContent.includes('step 201'));
+ await page.locator('[data-opt=actor]').selectOption('maker-1');await page.locator('#orbit-inspector').getByRole('heading',{name:'maker-1'}).waitFor();
+ if(deep)await page.screenshot({path:out+'/orbit-theatre.png'});
+ await page.goto(origin+'#time');await page.locator('[data-action=capture]').click();await page.getByText(/^Captured /).waitFor();
+ await page.locator('[data-action=step]').click();await page.waitForFunction(()=>document.querySelector('#orbit-clock')?.textContent.includes('202'));
+ await page.locator('[data-action=restore]').click();await page.waitForFunction(()=>document.querySelector('#orbit-clock')?.textContent.includes('201'));
+ await page.goto(origin+'#orbit-floor');await page.locator('#human-ticket button').click();await page.locator('#send-human').click();await page.getByText('Instruction delivered through the simulation scheduler.').waitFor();
+ await page.goto(origin+'#causal');await page.locator('.cause-graph button').first().click();await page.locator('#event-query').fill('trade');await page.locator('#event-results button').first().waitFor();
+ if(deep){
+  for(const route of ['pulse','sculpture','capital','atlas','scenarios','parallel','matrix','arena','workbench','observatory','protocol','packets','latency','notebook']){
+   await page.goto(origin+'#'+route);await page.waitForFunction(()=>document.querySelector('#orbit-content')?.textContent.trim().length>60);await page.waitForTimeout(150);
+   assert.doesNotMatch(await page.locator('main').innerText(),/Unable to open this view|Could not initialize/);
+   if(['atlas','arena','packets','sculpture'].includes(route))await page.screenshot({path:out+'/orbit-'+route+'.png'});
+   for(const width of [320,390,768]){await page.setViewportSize({width,height:850});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route+' horizontal overflow '+width);}
+   await page.setViewportSize({width:1280,height:900});
+  }
+  await page.goto(origin+'#notebook');await page.locator('#nb-create [name=question]').fill('Which orders filled?');await page.locator('#nb-create button').click();await page.getByText('Checkpoint saved.').waitFor();
+  await page.locator('#nb-list summary').first().click();await page.locator('[data-do=Duplicate]').click();assert.equal(await page.locator('#nb-list > details').count(),2);
+  await page.goto(origin+'#theatre');await page.locator('[data-action=exhibit]').click();await page.getByRole('button',{name:'Exit exhibition'}).click();
+  const metrics=await page.evaluate(async()=>{
+   const {orbitScene}=await import('./orbit/scene.mjs'),{recording}=await import('./orbit/session.mjs'),v=(await recording()).view;
+   const ns=[],frame=[],root=document.createElement('div');root.style.cssText='position:fixed;top:0;left:0;width:640px';document.body.append(root);
+   for(let i=0;i<30;i++){const start=performance.now();root.innerHTML=orbitScene(v,{pan:i});root.getBoundingClientRect();ns.push(performance.now()-start);const t=performance.now();await new Promise(requestAnimationFrame);frame.push(performance.now()-t);}root.remove();return {source:'Chromium remote runner, 30 DOM updates and animation callbacks; forced layout; paused recording',drawMs:ns,callbackMs:frame,heapBytes:performance.memory?.usedJSHeapSize??null};
+  });writeFileSync(out+'/orbit-render.json',JSON.stringify(metrics,null,2));
+ }
+}

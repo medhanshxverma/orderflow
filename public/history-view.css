@@ -1,14 +1,14 @@
 .of-replay{max-width:1140px;margin-inline:auto;color:inherit}
 .of-replay header{max-width:54rem;margin-bottom:1.6rem}
-.of-replay h1,.of-replay h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.04}
+.of-replay h1,.of-replay h2{font-family:"Sora Serif",system-ui,sans-serif;font-weight:400;line-height:1.04}
 .of-replay h1{font-size:clamp(2.9rem,7vw,5.6rem);margin:.23em 0}
 .of-replay h2{font-size:2rem;margin:.65em 0}
-.of-replay .replay-label,.replay-source,.replay-cell,.replay-legend,.of-replay table,.of-replay dd{font-family:"IBM Plex Mono",monospace}
+.of-replay .replay-label,.replay-source,.replay-cell,.replay-legend,.of-replay table,.of-replay dd{font-family:"IBM 'JetBrains Mono' Mono",monospace}
 .of-replay .replay-label{font-size:.85rem;letter-spacing:.1em;text-transform:uppercase}
 .replay-source{border-block:1px solid currentColor;padding:.8rem 0;font-size:.9rem}
 .replay-chart{margin:1rem 0 .45rem;overflow:auto}
 .replay-chart svg{display:block;width:100%;min-width:35rem;cursor:crosshair;color:inherit}
-.replay-chart text{fill:currentColor;font-family:"IBM Plex Mono",monospace;font-size:14px}
+.replay-chart text{fill:currentColor;font-family:"IBM 'JetBrains Mono' Mono",monospace;font-size:14px}
 .replay-grid{stroke:currentColor;opacity:.14}
 .replay-bids{fill:#568265}.replay-asks{fill:#b46d5e}
 .replay-mid,.replay-trade,.replay-cursor{stroke:currentColor;fill:none;stroke-width:1.4}

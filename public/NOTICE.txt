@@ -7,3 +7,4 @@ FI-2010: Adamantios Ntakaris, Martin Magris, Juho Kanniainen, Moncef Gabbouj and
 Source and full provenance: https://github.com/medhanshxverma/orderflow/blob/main/quant/PUBLIC_DATA.md
 Public book events and trading desk balances are synthetic. No broker account is connected.
 Historical NYSE index forecast summaries derive from William Goetzmann’s revised 2021 index. Data made available through the International Center for Finance at Yale University. The original monthly series stays outside the distribution.
+Orbit typography: Sora, Manrope and JetBrains Mono. Latin variable WOFF2 programs from Fontsource 5.3.0 under the SIL Open Font License 1.1. Individual copyright and license texts are in licenses/.

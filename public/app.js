@@ -1,15 +1,19 @@
+import {library} from './orbit/home.mjs';
+let orbitModule;const orbit=async()=>orbitModule??=await import('./orbit/workspace.mjs');
 import {$,main,dialog,head,modal,notice,esc,repo,download} from './ui.js';
 import * as S from './session.js';
 let floorModule;
 const floor = async () => floorModule ??= await import('./exchange.js');
 const inspect = async id => (await floor()).inspect(id);
-const routes={overview:'Overview',exchange:'Exchange',replay:'Market Replay',lab:'Market Laboratory',quant:'Quant Studio',strategy:'Strategy Lab',derivatives:'Derivatives Studio',trading:'Trading Desk',risk:'Risk Office',engine:'Engine Room',network:'Market Network',journal:'Research Journal',workspace:'Workspace',settings:'Settings',about:'About'};
+const routes={...library,overview:'Overview',exchange:'Exchange',replay:'Market Replay',lab:'Market Laboratory',quant:'Quant Studio',strategy:'Strategy Lab',derivatives:'Derivatives Studio',trading:'Trading Desk',risk:'Risk Office',engine:'Engine Room',network:'Market Network',journal:'Research Journal',workspace:'Workspace',settings:'Settings',about:'About'};
 const aliases={exchange:'FIFO priority limit market order iceberg cancel book Order DNA Fork the Market',replay:'historical Nasdaq ITCH LOBSTER liquidity landscape',lab:'First Come First Served Better Price partial fill all or nothing FOK spread anatomy',quant:'forecast features logistic regression model FI-2010 volatility chronological',strategy:'backtesting autopsy portfolio accounting',derivatives:'Black Scholes Merton implied volatility binomial Greeks Monte Carlo payoff surface',engine:'benchmark intrusive allocation throughput latency',journal:'Cost of a Match Anatomy of Liquidity Can the Book Predict the Market When Alpha Disappears The Mathematics of Uncertainty One Market Many Machines From C++ to the Browser',network:'shard infrastructure recovery replication',workspace:'save restore export snapshot',settings:'theme after hours trading floor motion'};
 const tour=['exchange','exchange','exchange','quant','derivatives','engine'],instructions=['Submit a market buy from the ticket.','Select a queue block to inspect its Order DNA.','Fork this state and submit a second instruction.','Compare forecasts against a baseline.','Change a pricing input and inspect the Greeks.','Compare five native benchmark trials.'];
 let guide=-1,serial=0,current='overview';
 document.querySelector('.skip').onclick=e=>{e.preventDefault();main.focus();};
-function theme(value){document.documentElement.dataset.theme=value;try{localStorage.setItem('orderflow-theme',value)}catch{}$('theme').title=value==='dark'?'Switch to Trading Floor':'Switch to After Hours';}
-try{theme(localStorage.getItem('orderflow-theme')??'light')}catch{theme('light')}
+let chosenTheme='dark';
+function theme(value){chosenTheme=['dark','light','system'].includes(value)?value:'dark';const resolved=chosenTheme==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):chosenTheme;document.documentElement.dataset.theme=resolved;try{localStorage.setItem('orderflow-orbit-theme',chosenTheme)}catch{}$('theme').title=resolved==='dark'?'Switch to Daylight':'Switch to Midnight';document.querySelector('.mast .brand img').src=resolved==='dark'?'assets/mark.svg':'assets/mark-light.svg';}
+try{theme(localStorage.getItem('orderflow-orbit-theme')??'dark')}catch{theme('dark')}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(chosenTheme==='system')theme('system')});
 $('theme').onclick=()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 $('dismiss').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}};
@@ -66,10 +70,11 @@ function workspace(){
     summary();
 }
 async function render(){
-    const version=++serial;floorModule?.stop();if(dialog.open)dialog.close();$('dialogbody').onclick=null;
-    const r=location.hash.slice(1)||'overview';current=r;document.title=(routes[r]??'Page unavailable')+' · OrderFlow';
+    const version=++serial;floorModule?.stop();orbitModule?.leave();main.onclick=main.onkeydown=main.onchange=main.onsubmit=null;if(dialog.open)dialog.close();$('dialogbody').onclick=null;
+    const r=location.hash.slice(1).split('?')[0]||'overview';current=r;document.title=(routes[r]??'Page unavailable')+' · OrderFlow';
     guidebar();main.removeAttribute('class');
-    if(r==='overview'){
+    if(r==='overview'){const m=await orbit();if(version===serial)await m.home(main);}
+    else if(r==='floor-preview'){
         if($('diagram')?.dataset.opening && !S.initialized){
             const diagram=$('diagram'), quick=$('quick'), picker=$('floorinspect');
             let busy=false;
@@ -96,10 +101,11 @@ async function render(){
         $('tour').onclick=startTour;
     }
     else if(r==='exchange'){const m=await floor();if(version!==serial)return;m.exchange();}
+    else if(Object.hasOwn(library,r)){const m=await orbit();if(version===serial)await m.workspace(main,r);}
     else if(r==='workspace')workspace();
     else if(r==='settings'){
-        main.innerHTML=head('Preferences','Settings.','Appearance preferences apply to this browser.')+'<section class="panel stack"><label>Theme<select id="pref"><option value="light">Trading Floor</option><option value="dark">After Hours</option></select></label><p>Animations respect the system’s reduced-motion setting. The market stream starts paused.</p><p>Press Ctrl+K or Cmd+K to search. Use Tab to move between controls, Enter to activate them, and Escape to close a panel.</p></section>';
-        $('pref').value=document.documentElement.dataset.theme;$('pref').onchange=()=>theme($('pref').value);
+        main.innerHTML=head('Preferences','Settings.','Appearance preferences apply to this browser.')+'<section class="panel stack"><label>Theme<select id="pref"><option value="light">Daylight</option><option value="dark">Midnight</option><option value="system">System preference</option></select></label><p>Animations respect the system’s reduced-motion setting. The market stream starts paused.</p><p>Press Ctrl+K or Cmd+K to search. Use Tab to move between controls, Enter to activate them, and Escape to close a panel.</p></section>';
+        $('pref').value=chosenTheme;$('pref').onchange=()=>theme($('pref').value);
     }else if(r==='about'){
         main.innerHTML=head('Project notes','About OrderFlow.','An independent laboratory for the mechanics of electronic markets, directed by Medhansh Verma.')+'<section class="panel stack"><h3>From instruction to evidence</h3><p>A single C++20 matcher drives the native CLI and worker-hosted WebAssembly exchange. The public laboratory pairs simulated interactions with recorded, reproducible engineering studies.</p><p>Medhansh studies Computer Science and Economics at the University of Virginia. The specification and project direction are his. Codex assisted with implementation, experiments, and documentation.</p><div class="indexlinks"><a href="'+repo+'">Source repository</a><a href="'+repo+'/blob/main/docs/CASE_STUDY.md">Engineering case study</a><a href="'+repo+'/blob/main/ACCEPTANCE.md">Acceptance matrix</a></div></section>';
     }else if(r==='main'){history.replaceState(null,'','#overview');return render();}
@@ -110,6 +116,10 @@ async function render(){
         else if(['quant','derivatives','strategy','risk'].includes(r)){const m=await import('./quant/index.js');if(version!==serial)return;await m.renderQuant(main,r);}
         else if(['network','trading'].includes(r)){const m=await import('./institution-view.js');if(version!==serial)return;await m.renderInstitution(main,r);}
         else main.innerHTML=head('Index','Page unavailable.','Select a destination from the index.')+'<a href="#overview">Back to overview</a>';
+    }
+    if(['strategy','quant','derivatives','risk','trading','network','journal','engine','replay'].includes(r)){
+        const links={strategy:['workbench','arena'],quant:['observatory','workbench'],derivatives:['notebook','reports'],risk:['capital','scenarios'],trading:['orbit-floor','capital'],network:['protocol','packets'],journal:['reports','notebook'],engine:['latency','protocol'],replay:['observatory','sculpture']}[r];
+        const nav=document.createElement('nav');nav.className='orb-subnav';nav.setAttribute('aria-label','Related Orbit workspaces');nav.innerHTML=links.map(k=>'<a href="#'+k+'">'+library[k]+' ↗</a>').join('');main.querySelector('h1')?.parentElement?.after(nav);
     }
     if(r==='exchange'||r==='workspace')await (await floor()).ready();
 }

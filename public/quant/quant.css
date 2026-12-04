@@ -1,12 +1,12 @@
 .qstudio{max-width:1180px;margin:0 auto;color:inherit}
 .qstudio *{box-sizing:border-box}
 .qstudio .qhead{margin:2rem 0 2.8rem;max-width:780px}
-.qstudio h1,.qstudio h2,.qstudio h3{font-family:Instrument,Georgia,serif;font-weight:400;line-height:1.03;letter-spacing:-.025em;color:inherit}
+.qstudio h1,.qstudio h2,.qstudio h3{font-family:Sora,system-ui,sans-serif;font-weight:400;line-height:1.03;letter-spacing:-.025em;color:inherit}
 .qstudio h1{font-size:clamp(3.2rem,8vw,7rem);margin:.2em 0}
 .qstudio h2{font-size:clamp(2rem,4vw,3.25rem);margin:0 0 .5em}
 .qstudio h3{font-size:1.65rem;margin:0 0 .5em}
 .qstudio p{line-height:1.55;max-width:79ch}
-.qstudio .qk,.qstudio figcaption,.qstudio th,.qstudio .qmeta,.qstudio .qvalue{font-family:Plex,ui-monospace,monospace}
+.qstudio .qk,.qstudio figcaption,.qstudio th,.qstudio .qmeta,.qstudio .qvalue{font-family:'JetBrains Mono',ui-monospace,monospace}
 .qstudio .qk{font-size:.8rem;letter-spacing:.07em;text-transform:uppercase}
 .qstudio .qsection{border-top:1px solid currentColor;padding:1.35rem 0 2rem}
 .qstudio .qtoolbar{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:end;margin:0 0 1.2rem}
@@ -20,7 +20,7 @@
 .qstudio .qmetrics{display:flex;flex-wrap:wrap;gap:.85rem 2.2rem;padding:.8rem 0 1.3rem}
 .qstudio .qmetrics div{display:grid;gap:.35rem}
 .qstudio .qmetrics dt{font-size:.85rem}
-.qstudio .qmetrics dd{font-family:Plex,monospace;margin:0;font-size:clamp(1.4rem,2.3vw,2.15rem);font-variant-numeric:tabular-nums}
+.qstudio .qmetrics dd{font-family:'JetBrains Mono',monospace;margin:0;font-size:clamp(1.4rem,2.3vw,2.15rem);font-variant-numeric:tabular-nums}
 .qstudio .qscroll{overflow:auto;max-width:100%;margin-bottom:1rem}
 .qstudio table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.91rem}
 .qstudio td,.qstudio th{padding:.55rem .6rem .55rem 0;text-align:left;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}
@@ -41,5 +41,5 @@
 .qstudio .qnode{border:0;background:transparent;padding:.2rem .3rem;white-space:nowrap;font-weight:500}
 .qstudio circle[data-strike]{cursor:pointer}
 .qstudio .qv2{padding:1rem 0;margin:0 0 1.4rem;border-bottom:1px solid var(--line)}
-.qstudio .qv2 summary{font:1.2rem/1.4 DM,Arial,sans-serif;color:var(--ink);font-weight:600}
+.qstudio .qv2 summary{font:1.2rem/1.4 Manrope,Arial,sans-serif;color:var(--ink);font-weight:600}
 .qv2body{padding:1.2rem 0;display:grid;gap:1rem}

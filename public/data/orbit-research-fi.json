@@ -1,0 +1,84 @@
+{
+  "source": "FI-2010 Auction/ZScore",
+  "creators": [
+    "Adamantios Ntakaris",
+    "Martin Magris",
+    "Juho Kanniainen",
+    "Moncef Gabbouj",
+    "Alexandros Iosifidis"
+  ],
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "sourceUrl": "https://etsin.fairdata.fi/dataset/73eb48d7-4dbc-4a10-a52a-da745b47a649",
+  "changes": "Adjacent top-of-book direction and persistence counts computed by OrderFlow. No raw observations included.",
+  "developmentDays": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "evaluationDays": [
+    7,
+    8,
+    9,
+    10
+  ],
+  "days": {
+    "1": {
+      "transitions": 47341,
+      "bidUnchanged": 41821,
+      "askUnchanged": 40897,
+      "bothUnchanged": 36601,
+      "coDirectional": 1056
+    },
+    "2": {
+      "transitions": 45113,
+      "bidUnchanged": 39011,
+      "askUnchanged": 38253,
+      "bothUnchanged": 33560,
+      "coDirectional": 1163
+    },
+    "3": {
+      "transitions": 33719,
+      "bidUnchanged": 29704,
+      "askUnchanged": 29122,
+      "bothUnchanged": 25988,
+      "coDirectional": 747
+    },
+    "4": {
+      "transitions": 43251,
+      "bidUnchanged": 37516,
+      "askUnchanged": 36850,
+      "bothUnchanged": 32603,
+      "coDirectional": 1260
+    },
+    "7": {
+      "transitions": 45098,
+      "bidUnchanged": 38582,
+      "askUnchanged": 38822,
+      "bothUnchanged": 33621,
+      "coDirectional": 1141
+    },
+    "8": {
+      "transitions": 59972,
+      "bidUnchanged": 53728,
+      "askUnchanged": 54557,
+      "bothUnchanged": 49552,
+      "coDirectional": 1078
+    },
+    "9": {
+      "transitions": 57950,
+      "bidUnchanged": 51827,
+      "askUnchanged": 51698,
+      "bothUnchanged": 46818,
+      "coDirectional": 1042
+    },
+    "10": {
+      "transitions": 37249,
+      "bidUnchanged": 32694,
+      "askUnchanged": 33225,
+      "bothUnchanged": 29662,
+      "coDirectional": 834
+    }
+  }
+}

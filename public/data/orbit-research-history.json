@@ -1,0 +1,335 @@
+{
+  "2019-01-30": {
+    "framedBytes": 20845065,
+    "framedSHA256": "d7879afe7ea9eef219e7e00ef3bac087bdb398b32c84bf65cad6b3ff96c46a9a",
+    "frames": 721022,
+    "independent": {
+      "bySymbol": {
+        "AAPL": {
+          "depthCellsCompared": 3992,
+          "displayEvents": 457,
+          "orderRecordsCompared": 5253
+        },
+        "AMD": {
+          "depthCellsCompared": 2606,
+          "displayEvents": 350,
+          "orderRecordsCompared": 3110
+        },
+        "AMZN": {
+          "depthCellsCompared": 2487,
+          "displayEvents": 469,
+          "orderRecordsCompared": 2495
+        },
+        "GOOG": {
+          "depthCellsCompared": 913,
+          "displayEvents": 67,
+          "orderRecordsCompared": 913
+        },
+        "IBM": {
+          "depthCellsCompared": 618,
+          "displayEvents": 365,
+          "orderRecordsCompared": 618
+        },
+        "INTC": {
+          "orderRecordsCompared": 0
+        },
+        "MSFT": {
+          "depthCellsCompared": 974,
+          "displayEvents": 108,
+          "orderRecordsCompared": 1016
+        },
+        "NVDA": {
+          "depthCellsCompared": 2122,
+          "displayEvents": 82,
+          "orderRecordsCompared": 2579
+        },
+        "SPY": {
+          "depthCellsCompared": 1785,
+          "displayEvents": 3340,
+          "orderRecordsCompared": 2083
+        },
+        "TSLA": {
+          "depthCellsCompared": 189,
+          "displayEvents": 3,
+          "orderRecordsCompared": 189
+        }
+      },
+      "checkpoints": 89,
+      "depthCellMismatches": 0,
+      "firstFrameMinuteET": "03:03",
+      "frames": 721022,
+      "lastFrameMinuteET": "04:19",
+      "orderRecordMismatches": 0,
+      "unmatchedSelectedReferences": 0
+    },
+    "nativeUnmatchedReferences": 0,
+    "openOrders": 6657,
+    "trailingBytes": 9,
+    "typeCounts": {
+      "A": 202981,
+      "D": 196099,
+      "E": 503,
+      "F": 39,
+      "H": 8712,
+      "L": 193665,
+      "P": 62,
+      "R": 8713,
+      "S": 2,
+      "U": 20625,
+      "X": 80909,
+      "Y": 8712
+    },
+    "unsupported": {}
+  },
+  "2019-08-30": {
+    "framedBytes": 20630094,
+    "framedSHA256": "80d9cb8aa2ad75836e92d9ba08361c0ed67cc7d4a87015d023716d14add69249",
+    "frames": 707766,
+    "independent": {
+      "bySymbol": {
+        "AAPL": {
+          "depthCellsCompared": 1870,
+          "displayEvents": 501,
+          "orderRecordsCompared": 1934
+        },
+        "AMD": {
+          "depthCellsCompared": 1421,
+          "displayEvents": 417,
+          "orderRecordsCompared": 1471
+        },
+        "AMZN": {
+          "depthCellsCompared": 850,
+          "displayEvents": 610,
+          "orderRecordsCompared": 873
+        },
+        "GOOG": {
+          "depthCellsCompared": 144,
+          "displayEvents": 6,
+          "orderRecordsCompared": 144
+        },
+        "IBM": {
+          "depthCellsCompared": 84,
+          "displayEvents": 220,
+          "orderRecordsCompared": 84
+        },
+        "INTC": {
+          "depthCellsCompared": 161,
+          "displayEvents": 5,
+          "orderRecordsCompared": 161
+        },
+        "MSFT": {
+          "depthCellsCompared": 1251,
+          "displayEvents": 111,
+          "orderRecordsCompared": 1262
+        },
+        "NVDA": {
+          "depthCellsCompared": 197,
+          "displayEvents": 37,
+          "orderRecordsCompared": 200
+        },
+        "SPY": {
+          "depthCellsCompared": 2053,
+          "displayEvents": 6625,
+          "orderRecordsCompared": 2323
+        },
+        "TSLA": {
+          "depthCellsCompared": 3888,
+          "displayEvents": 441,
+          "orderRecordsCompared": 4271
+        }
+      },
+      "checkpoints": 87,
+      "depthCellMismatches": 0,
+      "firstFrameMinuteET": "03:04",
+      "frames": 707766,
+      "lastFrameMinuteET": "04:24",
+      "orderRecordMismatches": 0,
+      "unmatchedSelectedReferences": 0
+    },
+    "nativeUnmatchedReferences": 0,
+    "openOrders": 4971,
+    "trailingBytes": 20,
+    "typeCounts": {
+      "A": 205821,
+      "D": 200478,
+      "E": 704,
+      "F": 31,
+      "H": 8831,
+      "L": 212624,
+      "P": 53,
+      "R": 8841,
+      "S": 2,
+      "U": 23703,
+      "X": 37847,
+      "Y": 8831
+    },
+    "unsupported": {}
+  },
+  "2019-10-30": {
+    "framedBytes": 21124621,
+    "framedSHA256": "f64442caffc62b62b5414039c99c127b45aa0b0e04e7e0b8e267c34f353221aa",
+    "frames": 729902,
+    "independent": {
+      "bySymbol": {
+        "AAPL": {
+          "depthCellsCompared": 1674,
+          "displayEvents": 293,
+          "orderRecordsCompared": 1766
+        },
+        "AMD": {
+          "depthCellsCompared": 945,
+          "displayEvents": 93,
+          "orderRecordsCompared": 1062
+        },
+        "AMZN": {
+          "depthCellsCompared": 516,
+          "displayEvents": 129,
+          "orderRecordsCompared": 516
+        },
+        "GOOG": {
+          "depthCellsCompared": 497,
+          "displayEvents": 205,
+          "orderRecordsCompared": 619
+        },
+        "IBM": {
+          "depthCellsCompared": 43,
+          "displayEvents": 9,
+          "orderRecordsCompared": 43
+        },
+        "INTC": {
+          "depthCellsCompared": 60,
+          "displayEvents": 1,
+          "orderRecordsCompared": 60
+        },
+        "MSFT": {
+          "depthCellsCompared": 443,
+          "displayEvents": 31,
+          "orderRecordsCompared": 554
+        },
+        "NVDA": {
+          "depthCellsCompared": 78,
+          "displayEvents": 2,
+          "orderRecordsCompared": 78
+        },
+        "SPY": {
+          "depthCellsCompared": 1183,
+          "displayEvents": 1933,
+          "orderRecordsCompared": 1442
+        },
+        "TSLA": {
+          "depthCellsCompared": 1209,
+          "displayEvents": 84,
+          "orderRecordsCompared": 1212
+        }
+      },
+      "checkpoints": 90,
+      "depthCellMismatches": 0,
+      "firstFrameMinuteET": "03:02",
+      "frames": 729902,
+      "lastFrameMinuteET": "04:10",
+      "orderRecordMismatches": 0,
+      "unmatchedSelectedReferences": 0
+    },
+    "nativeUnmatchedReferences": 0,
+    "openOrders": 4545,
+    "trailingBytes": 20,
+    "typeCounts": {
+      "A": 200273,
+      "D": 195662,
+      "E": 185,
+      "F": 25,
+      "H": 8877,
+      "L": 214617,
+      "P": 49,
+      "R": 8886,
+      "S": 2,
+      "U": 23009,
+      "X": 69440,
+      "Y": 8877
+    },
+    "unsupported": {}
+  },
+  "2019-12-30": {
+    "framedBytes": 20507952,
+    "framedSHA256": "5c54b6781b22f229ef1f5ea07e55f3d0f2f52a8fe3ef2780d6249e17a64244a3",
+    "frames": 708847,
+    "independent": {
+      "bySymbol": {
+        "AAPL": {
+          "depthCellsCompared": 1711,
+          "displayEvents": 524,
+          "orderRecordsCompared": 1869
+        },
+        "AMD": {
+          "depthCellsCompared": 1099,
+          "displayEvents": 463,
+          "orderRecordsCompared": 1149
+        },
+        "AMZN": {
+          "depthCellsCompared": 671,
+          "displayEvents": 926,
+          "orderRecordsCompared": 690
+        },
+        "GOOG": {
+          "depthCellsCompared": 689,
+          "displayEvents": 19,
+          "orderRecordsCompared": 805
+        },
+        "IBM": {
+          "depthCellsCompared": 157,
+          "displayEvents": 65,
+          "orderRecordsCompared": 157
+        },
+        "INTC": {
+          "displayEvents": 2,
+          "orderRecordsCompared": 0
+        },
+        "MSFT": {
+          "depthCellsCompared": 1863,
+          "displayEvents": 321,
+          "orderRecordsCompared": 2079
+        },
+        "NVDA": {
+          "depthCellsCompared": 775,
+          "displayEvents": 25,
+          "orderRecordsCompared": 832
+        },
+        "SPY": {
+          "depthCellsCompared": 744,
+          "displayEvents": 2609,
+          "orderRecordsCompared": 861
+        },
+        "TSLA": {
+          "depthCellsCompared": 3008,
+          "displayEvents": 1236,
+          "orderRecordsCompared": 4380
+        }
+      },
+      "checkpoints": 87,
+      "depthCellMismatches": 0,
+      "firstFrameMinuteET": "03:04",
+      "frames": 708847,
+      "lastFrameMinuteET": "04:30",
+      "orderRecordMismatches": 0,
+      "unmatchedSelectedReferences": 0
+    },
+    "nativeUnmatchedReferences": 0,
+    "openOrders": 5354,
+    "trailingBytes": 12,
+    "typeCounts": {
+      "A": 190719,
+      "D": 185159,
+      "E": 498,
+      "F": 43,
+      "H": 8897,
+      "L": 215036,
+      "P": 58,
+      "R": 8906,
+      "S": 2,
+      "U": 21954,
+      "X": 68678,
+      "Y": 8897
+    },
+    "unsupported": {}
+  }
+}

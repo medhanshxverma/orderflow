@@ -1,4 +1,5 @@
 // Executed on remote Linux. QA never requires opening a local browser window.
+import {orbitChecks} from './orbit-browser.mjs';
 import {verifyQuantRoute} from '../quant/verify_browser.mjs';
 import {chromium,firefox,webkit} from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
@@ -14,7 +15,7 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
   page.setDefaultTimeout(12000);
   page.on('pageerror',error=>errors.push(name+' '+error.message));
   const origin='http://127.0.0.1:8080/';
-  await page.goto(origin);await page.waitForSelector('#diagram [data-order]');
+  await page.goto(origin);await page.waitForSelector('.hero-network .orbit-scene');await page.evaluate(()=>document.fonts.ready);assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');assert.ok(await page.evaluate(()=>document.fonts.check('600 30px Sora')));
   await page.screenshot({path:out+'/'+name+'-desktop.png'});
   if(name==='chromium'){
    report.timing=await page.evaluate(()=>({navigation:performance.getEntriesByType('navigation')[0].toJSON(),resources:performance.getEntriesByType('resource').map(r=>({name:new URL(r.name).pathname,bytes:r.transferSize,duration:r.duration}))}));
@@ -24,8 +25,8 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
     await page.setViewportSize({width,height:870});if(width===390)await page.screenshot({path:out+'/mobile.png',fullPage:true});
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);if(overflow)report.overflows.push({route:'overview',width,elements:await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,16).map(e=>e.tagName+'.'+e.className))});
    }
-   for(const theme of ['light','dark']){
-    if(theme==='dark')await page.click('#theme');
+   for(const theme of ['dark','light']){
+    if(theme==='light')await page.click('#theme');
     for(const width of [320,390,768,1280,1440,1920]){
      await page.setViewportSize({width,height:870});
      const actual=await page.evaluate(()=>document.documentElement.scrollWidth);
@@ -36,7 +37,7 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
    }
    await page.click('#theme');
    const touch=await browser.newPage({viewport:{width:320,height:844},hasTouch:true});
-   await touch.goto(origin);
+   await touch.goto(origin+'#floor-preview');
    await touch.locator('.order-picker summary').tap();
    const selected=await touch.locator('#floororder').inputValue();
    await touch.locator('#floorinspect').tap();
@@ -46,7 +47,8 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
    await touch.close();
    await page.setViewportSize({width:1280,height:900});
   }
-  await page.click('#quick');await page.waitForFunction(()=>document.querySelector('#caption')?.textContent.includes('Bought'));
+  await orbitChecks(page,origin,out,name==='chromium');
+  await page.goto(origin+'#floor-preview');await page.click('#quick');await page.waitForFunction(()=>document.querySelector('#caption')?.textContent.includes('Bought'));
   await page.click('a[href="#exchange"].primary');await page.waitForSelector('#levels button');
   if(name==='chromium')await page.screenshot({path:out+'/exchange.png'});
   await page.click('#ticket button');await page.waitForFunction(()=>document.querySelector('#notice')?.textContent.includes('Order '));
