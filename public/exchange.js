@@ -9,7 +9,7 @@ const visible=(items,html)=>items.map(html).join('');
 export function inspect(id){
     const entries=S.history.filter(e=>e.id===id||e.other===id);
     if(!entries.length)return;
-    const c=S.tape.find(c=>(c[1]===0||c[1]===1)&&String(c[2])===id),o=S.state.book.find(o=>o.id===id);
+    const c=S.tape.find(cmd=>String(cmd[0])===entries[0].commandId),o=S.state.book.find(o=>o.id===id);
     if(!c)return;
     const rows=entries.map((e,i)=>'<option value="'+i+'">#'+e.seq+' · '+e.kind+'</option>').join('');
     modal('Order DNA','<p class="meta">OFX · synthetic order '+esc(id)+'</p><div class="stats"><div><small>Instruction</small><b>'+(c[3]?'Sell':'Buy')+' '+(c[1]?'market':'limit')+'</b></div><div><small>Original quantity</small><b>'+c[5]+'</b></div><div><small>Limit</small><b>'+(c[1]?'Market':cash(c[4]))+'</b></div></div><label>Lifecycle event<select id="dnastep">'+rows+'</select></label><p class="notice" id="dnadetail"></p><div id="dnastatus"></div><h3>Execution record</h3><div class="scroll"><ol>'+entries.filter(e=>e.kind==='trade').map(e=>'<li>#'+e.seq+' · '+e.qty+' at '+cash(e.price)+' with order '+(e.id===id?e.other:e.id)+'</li>').join('')+'</ol></div>');
@@ -56,7 +56,7 @@ async function act(fn,msg){
     try{await fn();repaint();notice(typeof msg==='function'?msg():msg??S.state.result);}
     catch(e){notice(e.message);}
 }
-export async function ready(){if(!S.tape.length)await S.restore(S.seeded());repaint();}
+export async function ready(){if(!S.initialized)await S.restore(S.seeded());repaint();}
 export function overview(){
     if(!document.getElementById('quick'))main.innerHTML=landing();
     $('quick').onclick=()=>act(()=>S.submit(1,0,0,12),()=>{const fills=S.state.events.filter(e=>e.kind==='trade');$('caption').textContent=fills.length?'Bought '+fills.reduce((s,e)=>s+e.qty,0)+' · last '+cash(fills.at(-1).price):'Empty ask queue';return $('caption').textContent;});

@@ -184,6 +184,9 @@ def item(request, data, pk):
 
 @endpoint(["GET", "DELETE"])
 def account(request, data):
+    from .jobs import describe
+    from .models import ResearchJob
+
     if request.method == "DELETE":
         if not request.user.check_password(data.get("password", "")):
             return error("Password required.", 403)
@@ -193,6 +196,9 @@ def account(request, data):
     return JsonResponse(
         {
             "username": request.user.username,
+            "jobs": [
+                describe(j) for j in ResearchJob.objects.filter(owner=request.user)
+            ],
             "items": [
                 item_dict(i) for i in WorkspaceItem.objects.filter(owner=request.user)
             ],

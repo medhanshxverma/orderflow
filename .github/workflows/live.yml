@@ -12,6 +12,11 @@ jobs:
           node-version: 24
       - run: npm ci && npx playwright install --with-deps chromium
       - run: node tests/live.mjs
+      - name: Measure both deployed sites
+        run: |
+          for site in orderflow portfolio; do
+            npx --no-install lighthouse "https://medhanshxverma.github.io/$site/" --quiet --only-categories=performance,accessibility --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --output=json --output-path="build/live/lighthouse-$site.json"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:

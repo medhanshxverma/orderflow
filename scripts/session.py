@@ -3,7 +3,8 @@ import argparse, hashlib, json, subprocess
 from pathlib import Path
 
 def read_tape(path):
-    raw = Path(path).read_bytes()
+    with Path(path).open('rb') as source:
+        raw = source.read(1048577)
     if len(raw)>1048576: raise ValueError('Input exceeds 1 MiB')
     if raw.lstrip().startswith(b'{'):
         data=json.loads(raw)

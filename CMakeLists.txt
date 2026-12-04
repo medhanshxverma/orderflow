@@ -11,7 +11,11 @@ add_executable(benchmark tests/benchmark.cpp)
 target_link_libraries(orderflow PRIVATE matcher)
 # Contract checks use assertions in every build configuration.
 target_compile_options(contract PRIVATE -UNDEBUG)
+add_executable(typed-library tests/library.cpp)
+target_link_libraries(typed-library PRIVATE matcher)
+target_compile_options(typed-library PRIVATE -UNDEBUG)
 enable_testing()
+add_test(NAME typed-library COMMAND typed-library)
 add_test(NAME exchange-contract COMMAND contract)
 add_test(NAME million-commands COMMAND differential 1000)
 

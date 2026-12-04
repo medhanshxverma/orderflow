@@ -2,8 +2,8 @@
 
 | Check | Result | Evidence |
 |---|---|---|
-| PostgreSQL workspace, authorization, CSRF, risk, receipts, cancellation and concurrent confirmation | Passed 17 test functions | [Django runner output](private-tests.txt) · [Assertions and input fixtures](../lab/tests.py) |
-| Private startup and authenticated HTTP | Passed using a real loopback listener and PostgreSQL 18.7 | [Verification output](integration.txt) · [HTTP script](../tests/http_smoke.py) |
+| PostgreSQL workspace, authorization, CSRF, risk, receipts, cancellation and concurrent confirmation | Passed 22 test functions | [Django runner output](private-tests.txt) · [Broker and auth fixtures](../lab/tests.py) · [Native job fixtures](../lab/test_jobs.py) |
+| Private startup and authenticated HTTP | Passed using a real loopback listener and PostgreSQL 18.7; job form, worker pickup and a genuine native result inspected in an in-memory DOM | [Verification output](integration.txt) · [HTTP script](../tests/http_smoke.py) |
 | Distributed simulation | Passed 20 checks, 11 recorded frames, 16 compared acknowledged outcomes | [Recording and raw latency samples](../../public/data/institution.json) · [Process runner](../cluster/lab.py) |
 | Cross-shard simulated collateral | Passed 26 checks in six frames; shares and cash conserved | [Collateral recording](../../public/data/collateral.json) · [Transaction and risk rules](../cluster/collateral.py) |
 | Matching-engine Trading Desk | Actual WASM accounting checks passed; DOM interaction checks passed in jsdom | [Verification output](integration.txt) · [WASM test](../tests/desk.mjs) · [DOM test](../tests/ui.mjs) |

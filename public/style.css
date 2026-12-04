@@ -14,3 +14,5 @@
 @media(max-width:380px){.mast{gap:.4rem}.utility{gap:.2rem}.utility button{padding:.45rem}.brand{font-size:1.85rem;gap:5px}.hero h1{font-size:4rem}.hero .actions{gap:.45rem}.platehead,.platefoot{padding:.7rem}.platehead{flex-wrap:wrap}.legend{gap:.55rem}.entries{grid-template-columns:minmax(0,1fr)}.plate svg text{letter-spacing:0}.pagehead h1{font-size:3.05rem;overflow-wrap:anywhere}}
 
 .paper{border-top:1px solid var(--line);margin:0}.paper:last-child{border-bottom:1px solid var(--line)}.paper summary{font:normal clamp(1.7rem,3vw,2.7rem)/1.15 Instrument,Georgia,serif;padding:1rem 0}.paper summary::marker{color:var(--brass);font-size:.5em}.papertext{max-width:78ch;padding:0 0 1.5rem}.papertext p{margin:.8rem 0}.papertext img{width:100%;height:auto;display:block;margin:1rem 0;border:1px solid var(--line)}.papertext code{overflow-wrap:anywhere}
+
+#diagram:empty{background:var(--plot) url(assets/mark.svg) center / 2.5rem 2.5rem no-repeat}

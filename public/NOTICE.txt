@@ -1,0 +1,8 @@
+OrderFlow public research edition
+Original software and illustrations: OrderFlow contributors, 2026. MIT terms accompany this distribution in licenses/OrderFlow-MIT.txt.
+Font programs: Instrument Serif, DM Sans and IBM Plex Mono, SIL Open Font License. See individual OFL files in assets/.
+Compiled C++ runtime: WASI SDK 34, LLVM and wasi-libc. See the accompanying files in licenses/.
+Daily EUR/USD and GBP/USD observations: Board of Governors of the Federal Reserve System, H.10 historical exchange rates. Missing values were excluded as documented. Board notice: https://www.federalreserve.gov/disclaimer.htm
+FI-2010: Adamantios Ntakaris, Martin Magris, Juho Kanniainen, Moncef Gabbouj and Alexandros Iosifidis, BigDataFinance, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Source: https://etsin.fairdata.fi/dataset/73eb48d7-4dbc-4a10-a52a-da745b47a649 . OrderFlow derived forward labels and aggregate metrics from the first auction-inclusive fold; no source matrices are distributed here.
+Source and full provenance: https://github.com/medhanshxverma/orderflow/blob/main/quant/PUBLIC_DATA.md
+Public book events and trading desk balances are synthetic. No broker account is connected.

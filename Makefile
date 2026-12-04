@@ -11,7 +11,10 @@ build/diff: tests/differential.cpp $(HEADERS) | build
 	$(CXX) $(FLAGS) $< -o $@
 build/contract: tests/contract.cpp $(HEADERS) | build
 	$(CXX) $(FLAGS) $< -o $@
-test: native build/contract build/diff
+build/library: tests/library.cpp $(HEADERS) | build
+	$(CXX) $(FLAGS) $< -o $@
+test: native build/contract build/diff build/library
+	build/library
 	build/contract
 	build/diff 1000
 	node tests/parity.mjs

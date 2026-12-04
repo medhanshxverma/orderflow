@@ -15,3 +15,7 @@ The working public application is on [GitHub Pages](https://medhanshxverma.githu
 ## External access and open research
 
 Genuine paper brokerage requires an authorized account and matching credentials, supplied only in the private operator environment. Live operations are disabled and untested against a real account. Unreviewed historical records stay local. Full-session ITCH validation needs a suitable independent source. The FI-2010 result is a first-fold exploratory study; additional independently held-out dates and correct instrument boundaries are needed to evaluate transfer. Multi-host consensus, disk/host failure survival, authenticated cloud deployment and human assistive-technology assessment are outside the verified release. The detailed partial rows distinguish scope boundaries from external prerequisites.
+
+## Portfolio publication
+
+The [portfolio card](https://medhanshxverma.github.io/portfolio/) appears immediately before the Playground on the homepage and on the [Projects page](https://medhanshxverma.github.io/portfolio/projects/). The [narrow portfolio commit](https://github.com/medhanshxverma/portfolio/commit/aa51329ca1ee1943ba056a64fca6f385837913d5) reuses the guest WASM miniature in its own session. The live-site check executed a 12-share buy through that iframe. [Screenshot](docs/media/portfolio-card.png) · [Pre-publication checks](https://github.com/medhanshxverma/orderflow/actions/runs/47438026438) · [Live check](https://github.com/medhanshxverma/orderflow/actions/runs/47438631827)

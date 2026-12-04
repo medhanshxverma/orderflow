@@ -23,7 +23,7 @@ With the private listener active, check a real HTTP round trip from another term
 python3 institution/tests/http_smoke.py
 ```
 
-The smoke test registers a random throwaway identity, saves a record, submits a fake order, checks its fill and deletes its own data. Stop the foreground HTTP process with Control-C, then stop PostgreSQL:
+The smoke test registers a random throwaway identity, runs a native price-sweep job, saves a record, submits a fake order, checks its fill and deletes its own data. Stop the foreground HTTP process with Control-C, then stop PostgreSQL:
 
 ```sh
 python3.14 institution/local.py stop --state-dir "$state_dir"
@@ -36,6 +36,16 @@ A subsequent start reuses the saved data. Back up the state directory after shut
 Read [the OpenAPI contract](openapi.json). Fetch `GET /v1/session` to obtain a CSRF token and keep the cookies. JSON changes require the `X-CSRFToken` header. Sign-in rotates the session and CSRF token. Private collections share owner-scoped CRUD, with a 100-item limit per account, 120-character titles and bounded JSON content. PostgreSQL cascades deletion of workspace items, simulated accounts and reviews when their owner deletes the account.
 
 The deterministic fake broker uses a $9.95/$10.00 synthetic quote and an initial $1,000 of synthetic cash. Confirmation consumes a 45-second review bound to its exact immutable ticket. The account row is locked before validation and state mutation. Each step fills up to three shares when executable. Working buys reserve cash and working sales reserve long shares. This adapter exercises broker integration boundaries independently of the C++ exchange.
+
+## Durable native research jobs
+
+The private interface queues price sweeps, FIFO fills and cancellation-pressure studies. The launcher builds the native C++ matcher, starts a background worker with a restricted PostgreSQL role and stops it with the HTTP process. A C++20 compiler and Make are required. Each scenario accepts 1–24 resting orders and 1–50 whole shares per order. A sweep places asks one cent apart. A FIFO study uses one price level. Both end with a market order that leaves half a lot, rounded down. The cancellation workload removes alternating order IDs.
+
+The caller supplies a UUIDv4 request key. The same user and parameters retrieve the original job. Different parameters under that key return a conflict. Completed or failed jobs may be deleted explicitly. Four active jobs and 32 retained jobs per owner, 64 active jobs across the service, and one worker per local launcher bound the queue. A PostgreSQL transaction lock serializes the quota and idempotency checks.
+
+Workers claim ordered rows using SKIP LOCKED. Each claim creates a 30-second lease and writes a fresh token. A timeout ends the child matcher after five seconds. A worker crash leaves a job eligible for one further attempt after expiry. Conditional completion compares the token, state and deadline, so a delayed worker cannot publish over its successor. The valid scenarios generate at most 36 fixed-width commands. Native subprocesses receive a fixed binary path, a fixed command grammar and a minimal environment. Job results include integer-price trade notionals, event IDs, counterparties and the final native book.
+
+Results and error statuses are owner-scoped through the jobs endpoint and account export. Account deletion cascades to the job rows. The implementation keeps database work and native execution in separate transactions. Failing a native job writes a generic bounded error, with no command-line or filesystem detail. [Queue and native computation](lab/jobs.py) · [Worker](lab/management/commands/runjobs.py) · [Tests](lab/test_jobs.py)
 
 ## Optional brokerage operators
 

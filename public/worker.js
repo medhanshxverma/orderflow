@@ -14,7 +14,7 @@ function apply(session,commands){
         const frame=session.engine.submit(command);
         if(session.events.length+frame.events.length>150000)throw Error('Event archive capacity reached. Start a new experiment.');
         session.tape.push(command);
-        for(const event of frame.events)session.events.push(event);
+        for(const event of frame.events){event.commandId=String(command[0]);session.events.push(event);}
         session.frame=frame;
     }
 }

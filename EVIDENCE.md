@@ -16,3 +16,5 @@
 Raw evidence is scoped to the specified hardware, data, horizon, costs and simulated execution contract. Changing those conditions is a new experiment.
 
 The [seven named research reports](perf/JOURNAL.md) link their original figures to source records. Extended [performance trials](perf/README.md) cover 401.53 million measured native commands, including full JSON vs checkpointed output and a bounded dense index. The [collateral study](public/data/collateral.json) checks conservation and account isolation across two synthetic symbol shards.
+
+[Typed library tests](tests/library.cpp) verify distinct units and independent venue instances. The browser worker attaches the originating command ID to each event so rejected attempts cannot change the instruction displayed in Order DNA.

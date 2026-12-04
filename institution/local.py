@@ -165,6 +165,7 @@ def main():
         ORDERFLOW_SESSION_SECRET=(state / "session-key").read_text(),
         PYTHONNOUSERSITE="1",
     )
+    execute(["make", "native"], cwd=HERE.parent)
     manage = [state / "venv" / "bin" / "python", HERE / "manage.py"]
     if args.action == "test":
         execute([*manage, "test", "lab", "--verbosity", "2"], env=env, cwd=HERE)
@@ -173,11 +174,22 @@ def main():
         execute([manage[0], HERE / "lab/db_access.py"], env=env, cwd=HERE)
         if args.action == "start":
             env["PGUSER"] = "orderflow_app"
-            execute(
-                [*manage, "runserver", f"127.0.0.1:{args.port}", "--noreload"],
-                env=env,
-                cwd=HERE,
+            worker = subprocess.Popen(
+                [*manage, "runjobs"], env=env, cwd=HERE, start_new_session=True
             )
+            try:
+                execute(
+                    [*manage, "runserver", f"127.0.0.1:{args.port}", "--noreload"],
+                    env=env,
+                    cwd=HERE,
+                )
+            finally:
+                worker.terminate()
+                try:
+                    worker.wait(timeout=3)
+                except subprocess.TimeoutExpired:
+                    worker.kill()
+                    worker.wait()
         else:
             execute([*manage, "check"], env=env, cwd=HERE)
 

@@ -89,3 +89,5 @@ Medhansh supplied the product direction, learning goals and specification. Codex
 
 
 [Seven illustrated research reports](perf/JOURNAL.md) · [Extended performance and liquidity studies](perf/README.md) · [Public performance and accessibility measurements](docs/PERFORMANCE.md)
+
+For typed native callers, [the C++ library entry point](engine/exchange.hpp) distinguishes order and command identities, price, quantity, side, time in force and execution metadata. [Compile and run the example](tests/library.cpp) with `make test`.

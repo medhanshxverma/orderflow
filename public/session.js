@@ -1,5 +1,6 @@
 let worker, request=0;
 const pending=new Map();
+export let initialized=false;
 export let state={book:[],events:[],result:'ok'},tape=[],history=[],branch=null;
 export const px=p=>(p/10000).toFixed(2);
 export function seeded(){
@@ -24,7 +25,7 @@ function update(mode,source){
         const response=await ask(mode,commands);
         tape=mode==='restore'?commands.slice():tape.concat(commands);
         history=mode==='restore'?response.events:history.concat(response.events);
-        state=response.frame;
+        state=response.frame;initialized=true;
         return state;
     });
     serial=task.catch(()=>{});return task;

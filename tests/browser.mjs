@@ -44,7 +44,7 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
    if(route==='journal'){await page.locator('.paper summary').nth(2).click();await page.getByText(/Accuracy was 74.80% and macro F1 was 0.2853/).waitFor();}
    if(route==='trading'){await page.getByRole('button',{name:'Preview ticket'}).click();await page.locator('[data-action="confirm"]').click();await page.waitForFunction(()=>document.querySelector('[data-field="fills"]')?.textContent.includes('Counterparty'));}
    if(route==='network'){await page.locator('[data-action="next"]').click();}
-   if(route==='engine'){await page.selectOption('#workload','cancel');await page.waitForSelector('#benchresult table');}
+   if(route==='engine'){await page.selectOption('#workload','cancel');await page.waitForSelector('#benchresult table');await page.locator('.of-perf [data-for=section]').selectOption({index:1});await page.locator('.of-perf [data-for=scale]').selectOption('relative');}
    if(name==='chromium'){
     if(['replay','derivatives','trading','quant'].includes(route))await page.screenshot({path:out+'/'+route+'.png'});
     const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();report.accessibility.push({route,violations:audit.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}))});

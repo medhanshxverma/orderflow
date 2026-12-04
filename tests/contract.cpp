@@ -3,6 +3,7 @@
 #include <iostream>
 #include <limits>
 using namespace of;
+static_assert(!std::is_copy_constructible_v<Book<>>);
 int main() {
   Book<> b;
   auto go = [&](Id n, int op, Id id, int side, int p, int q, int tif = 0,

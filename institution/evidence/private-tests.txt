@@ -1,5 +1,10 @@
 Django PostgreSQL test runner
 
+test_all_native_scenarios_and_quantity_conservation (lab.test_jobs.ResearchExecution.test_all_native_scenarios_and_quantity_conservation) ... ok
+test_closed_parameter_schema_and_quota (lab.test_jobs.ResearchExecution.test_closed_parameter_schema_and_quota) ... ok
+test_expired_lease_fences_worker_and_bounds_recovery (lab.test_jobs.ResearchExecution.test_expired_lease_fences_worker_and_bounds_recovery) ... ok
+test_owner_scoped_queue_results_and_idempotent_submission (lab.test_jobs.ResearchExecution.test_owner_scoped_queue_results_and_idempotent_submission) ... ok
+test_worker_timeout_is_durable_and_redacted (lab.test_jobs.ResearchExecution.test_worker_timeout_is_durable_and_redacted) ... ok
 test_analyst_allowlist_and_evidence_binding (lab.tests.WorkspaceSecurity.test_analyst_allowlist_and_evidence_binding) ... ok
 test_analyst_rejects_model_instructions_and_uncited_claims (lab.tests.WorkspaceSecurity.test_analyst_rejects_model_instructions_and_uncited_claims) ... ok
 test_desk_bound_confirmation_partial_fill_and_cancel (lab.tests.WorkspaceSecurity.test_desk_bound_confirmation_partial_fill_and_cancel) ... ok
@@ -19,6 +24,6 @@ test_single_review_is_atomically_consumed (lab.tests.ConcurrentConfirmation.test
 test_explicit_cancel_and_receipt_after_fill_race (lab.tests.ReconciledCancellation.test_explicit_cancel_and_receipt_after_fill_race) ... ok
 
 ----------------------------------------------------------------------
-Ran 17 tests in 0.215s
+Ran 22 tests in 0.280s
 
 OK

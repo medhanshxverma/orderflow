@@ -2,6 +2,7 @@ from django.http import JsonResponse
 from django.urls import path
 from . import views
 from .analyst import explain
+from .jobs import jobs, job_detail
 
 urlpatterns = [
     path("", views.home),
@@ -11,6 +12,8 @@ urlpatterns = [
     path("v1/login", views.sign_in),
     path("v1/logout", views.sign_out),
     path("v1/account", views.account),
+    path("v1/jobs", jobs),
+    path("v1/jobs/<uuid:pk>", job_detail),
     path("v1/items", views.items),
     path("v1/items/<uuid:pk>", views.item),
     path("v1/desk", views.desk),

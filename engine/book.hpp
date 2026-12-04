@@ -161,6 +161,12 @@ template <class Index = ListIndex> class Book {
   }
 
 public:
+  Book() = default;
+  // A list index holds iterators into its own level queues. Fork by command replay.
+  Book(const Book &) = delete;
+  Book &operator=(const Book &) = delete;
+  Book(Book &&) = default;
+  Book &operator=(Book &&) = default;
   const auto &state() const { return orders; }
   Output submit(const Command &c) {
     if (c.cmd < 1)

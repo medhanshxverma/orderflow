@@ -4,6 +4,8 @@ import argparse
 from http.cookiejar import CookieJar
 import json
 import secrets
+import time
+from uuid import uuid4
 from urllib.request import Request, HTTPCookieProcessor, ProxyHandler, build_opener
 
 
@@ -40,6 +42,22 @@ def run(port):
             {"kind": "watchlist", "title": "Local check", "content": ["SIM"]},
         )
         assert request("GET", "/v1/items/" + item["id"])["content"] == ["SIM"]
+        payload = {
+            "request_key": str(uuid4()),
+            "scenario": "price-sweep",
+            "levels": 4,
+            "lot": 5,
+        }
+        job = request("POST", "/v1/jobs", payload)
+        assert request("POST", "/v1/jobs", payload)["id"] == job["id"]
+        deadline = time.monotonic() + 8
+        while time.monotonic() < deadline:
+            job = request("GET", "/v1/jobs/" + job["id"])
+            if job["state"] in ("completed", "failed"):
+                break
+            time.sleep(0.1)
+        assert job["state"] == "completed" and job["result"]["executed_shares"] == 18
+        assert job["result"]["resting_shares"] == 2
         review = request(
             "POST",
             "/v1/desk/preview",
@@ -59,7 +77,7 @@ def run(port):
         assert request("DELETE", "/v1/account", {"password": secret})["deleted"]
     assert not request("GET", "/v1/session")["username"]
     print(
-        "Loopback HTTP check passed: registration, CSRF, private record, preview, fill, evidence and account deletion"
+        "Loopback HTTP check passed: registration, CSRF, private record, durable native job, preview, fill, evidence and account deletion"
     )
 
 

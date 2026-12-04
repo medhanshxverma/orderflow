@@ -9,11 +9,48 @@ async function api(path, method = "GET", data) {
 }
 function handle(action) {return async event => {event.preventDefault();try {await action(event);}catch(e){$("message").textContent=e.message;}};}
 function button(label,action) {const node=document.createElement("button");node.textContent=label;node.onclick=handle(action);return node;}
+let user="", jobsTimer, requestKey=null, parametersFingerprint="";
+async function refreshJobs(){
+  clearTimeout(jobsTimer);
+  const expectedUser=user;
+  const {jobs}=await api("jobs");
+  if(!user || user!==expectedUser)return;
+  $("jobs").replaceChildren(...jobs.map(job=>{
+    const li=document.createElement("li");
+    li.textContent=job.parameters.scenario+" · "+job.parameters.levels+" orders × "+job.parameters.lot+" shares · "+job.state;
+    if(["completed","failed"].includes(job.state)){
+      li.append(button("Inspect",async()=>{
+        const result=await api("jobs/"+job.id);
+        if(user===expectedUser)$("job-output").textContent=JSON.stringify(result.result ?? result.error,null,2);
+      }),button("Delete job",async()=>{await api("jobs/"+job.id,"DELETE");$("job-output").textContent="";await refreshJobs();}));
+    }
+    return li;
+  }));
+  if(jobs.some(j=>["queued","running"].includes(j.state)))jobsTimer=setTimeout(()=>refreshJobs().catch(e=>$("job-status").textContent=e.message),1500);
+}
+$("jobs-form").onsubmit=handle(async event=>{
+  const raw=Object.fromEntries(new FormData(event.target));
+  const parameters={scenario:raw.scenario,levels:Number(raw.levels),lot:Number(raw.lot)};
+  const fingerprint=JSON.stringify(parameters);
+  if(!requestKey || fingerprint!==parametersFingerprint){requestKey=crypto.randomUUID();parametersFingerprint=fingerprint;}
+  const submit=event.submitter;submit.disabled=true;
+  try{
+    const job=await api("jobs","POST",{...parameters,request_key:requestKey});
+    requestKey=null;
+    $("job-status").textContent="Experiment "+job.id+" · "+job.state;
+    await refreshJobs();
+  } finally {submit.disabled=false;}
+});
 async function load(){
   const session = await api("session");
+  if(user!==session.username){
+    user=session.username;clearTimeout(jobsTimer);requestKey=null;
+    for(const id of ["items","orders","fills","review","citation","jobs","job-output","job-status","balances"])$(id).replaceChildren();
+  }
   $("auth").hidden=!!session.username;$("private").hidden=!session.username;
   $("message").textContent=session.username ? "Signed in as "+session.username : "Guest";
   if (!session.username) return;
+  await refreshJobs();
   const records=await api("items");
   $("items").replaceChildren(...records.items.map(item=>{
     const li=document.createElement("li");const details=document.createElement("details");const summary=document.createElement("summary");summary.textContent=item.title+" · "+item.kind;
@@ -31,7 +68,7 @@ async function load(){
     return li;
   }));
 }
-for(const kind of ["note","watchlist","research","experiment","portfolio","backtest","comparison","derivative","preference","bookmark"]) $("save").kind.add(new Option(kind,kind));
+for(const kind of ["note","watchlist","research","experiment","portfolio","backtest","comparison","derivative","preference","bookmark"]) $("save").elements.namedItem("kind").add(new Option(kind,kind));
 $("credentials").onsubmit=handle(async e=>{await api(e.submitter.value,"POST",Object.fromEntries(new FormData(e.target)));e.target.reset();await load();});
 $("logout").onclick=handle(async()=>{await api("logout","POST",{});$("review").replaceChildren();await load();});
 $("save").onsubmit=handle(async e=>{const record=Object.fromEntries(new FormData(e.target));try{record.content=JSON.parse(record.content);}catch{} await api("items","POST",record);e.target.reset();await load();});
