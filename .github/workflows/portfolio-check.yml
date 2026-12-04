@@ -1,0 +1,27 @@
+name: Verify portfolio card before publication
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  portfolio:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_BASE_PATH: /portfolio
+      NEXT_PUBLIC_SITE_URL: https://medhanshxverma.github.io/portfolio
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.13.1'
+      - name: Apply the prepared addition to the verified base
+        run: |
+          git clone --filter=blob:none https://github.com/medhanshxverma/portfolio.git build/portfolio
+          git -C build/portfolio checkout "$(cat portfolio/base-commit.txt)"
+          git -C build/portfolio apply --check "$PWD/portfolio/orderflow-card.patch"
+          git -C build/portfolio apply "$PWD/portfolio/orderflow-card.patch"
+      - run: npm ci && npm run lint && npm run typecheck && npm test && npm run build
+        working-directory: build/portfolio
+      - run: npx playwright install --with-deps chromium && npm run test:browser
+        working-directory: build/portfolio
+

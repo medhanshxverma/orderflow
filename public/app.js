@@ -5,6 +5,7 @@ const routes={overview:'Overview',exchange:'Exchange',replay:'Market Replay',lab
 const aliases={exchange:'FIFO priority limit market order iceberg cancel book Order DNA Fork the Market',replay:'historical Nasdaq ITCH LOBSTER liquidity landscape',lab:'First Come First Served Better Price partial fill all or nothing FOK spread anatomy',quant:'forecast features logistic regression model FI-2010 volatility chronological',strategy:'backtesting autopsy portfolio accounting',derivatives:'Black Scholes Merton implied volatility binomial Greeks Monte Carlo payoff surface',engine:'benchmark intrusive allocation throughput latency',network:'shard infrastructure recovery replication',workspace:'save restore export snapshot',settings:'theme after hours trading floor motion'};
 const tour=['exchange','exchange','exchange','quant','derivatives','engine'],instructions=['Submit a market buy from the ticket.','Select a queue block to inspect its Order DNA.','Fork this state and submit a second instruction.','Compare forecasts against a baseline.','Change a pricing input and inspect the Greeks.','Compare five native benchmark trials.'];
 let guide=-1,serial=0,current='overview';
+document.querySelector('.skip').onclick=e=>{e.preventDefault();main.focus();};
 function theme(value){document.documentElement.dataset.theme=value;try{localStorage.setItem('orderflow-theme',value)}catch{}$('theme').title=value==='dark'?'Switch to Trading Floor':'Switch to After Hours';}
 try{theme(localStorage.getItem('orderflow-theme')??'light')}catch{theme('light')}
 $('theme').onclick=()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark');
@@ -23,8 +24,21 @@ function palette(menu=false){
 }
 $('menu').onclick=()=>palette(true);$('search').onclick=()=>palette(false);
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();palette();}});
-function analyst(){
-    modal('The Analyst','<p class="meta">Deterministic · read only</p><p>Choose a question about the current synthetic exchange or its evidence.</p><div class="toolbar"><button data-q="spread">Explain the spread</button><button data-q="fill">Trace the last fill</button><button data-q="study">Inspect the evidence</button></div><div id="answer" role="status"></div>');
+async function analyst(){
+    const {explain,topics}=await import('./analyst.js');
+    const recommended={engine:'benchmark',quant:'forecast',strategy:'cost',derivatives:'price',risk:'risk',network:'recovery'}[current];
+    const topicOrder=Object.keys(topics).sort((a,b)=>Number(b===recommended)-Number(a===recommended));
+    modal('The Analyst','<p class="meta">Deterministic · read only</p><p>Choose a question about the current synthetic exchange or its evidence.</p><div class="toolbar"><button data-q="spread">Explain the spread</button><button data-q="fill">Trace the last fill</button><button data-q="study">Inspect the evidence</button></div><label>Research annotation<select id="researchtopic">'+topicOrder.map(t=>'<option value="'+t+'">'+topics[t]+'</option>').join('')+'</select></label><button id="explain">Read annotation</button><div id="answer" role="status"></div>');
+    $('explain').onclick=async()=>{
+        const answer=$('answer'),args={workload:$('workload')?.value,model:main.querySelector('[name=model]')?.value};
+        if(current==='derivatives'){
+            const f=main.querySelector('form');
+            if(f?.elements.spot){const v=f.elements;args.contract={s:+v.spot.value,k:+v.strike.value,t:+v.days.value/365,r:+v.rate.value/100,q:+v.yield.value/100,v:+v.vol.value/100,kind:v.kind.value};}
+        }
+        try{const result=await explain($('researchtopic').value,args);answer.replaceChildren();
+            const p=document.createElement('p'),a=document.createElement('a');p.textContent=result.text;a.href=result.url;a.textContent=result.source;answer.append(p,a);
+        }catch(e){answer.textContent=e.message;}
+    };
     $('dialogbody').onclick=e=>{const q=e.target.dataset.q;if(!q||!$('answer'))return;const s=S.stats(),trade=S.history.filter(a=>a.kind==='trade').at(-1);
         if(q==='spread')$('answer').textContent=s.spread===null?'Both sides need a quote to calculate the spread.':'Best ask '+S.px(s.ask)+' less best bid '+S.px(s.bid)+' gives '+S.px(s.spread)+'. Source: current WASM book at event #'+S.history.at(-1).seq+'.';
         if(q==='fill')$('answer').textContent=trade?'Event #'+trade.seq+': incoming order '+trade.id+' traded '+trade.qty+' shares with resting order '+trade.other+' at '+S.px(trade.price)+'.':'This session has no executions yet.';
@@ -78,7 +92,7 @@ window.addEventListener('fork-depth',async({detail})=>{
             const n=commands.length+1;commands.push([n,0,1000+n,side,price,q,0,0]);
         }
         if(commands.some(c=>c[3]===0)&&commands.some(c=>c[3]===1)&&Math.max(...commands.filter(c=>!c[3]).map(c=>c[4]))>=Math.min(...commands.filter(c=>c[3]).map(c=>c[4])))throw Error('Locked or crossed historical depth cannot seed this continuous venue.');
-        await S.restore(commands);S.fork();location.hash='exchange';
+        await S.restore(commands);S.fork((detail.synthetic?'Synthetic replay':'Locally imported historical replay')+' · '+String(detail.instrument).slice(0,32)+' · frame '+Number(detail.index)+'. One hypothetical order per displayed level; historical queue priority is unknown. The recorded tape remains intact.');location.hash='exchange';
     }catch(e){modal('Fork unavailable','<p>'+esc(e.message)+'</p>');}
 });
 function run(){render().catch(e=>{const n=$('notice');if(n){n.className='notice';n.textContent='Could not initialize: '+e.message;}else main.innerHTML=head('Module error','Unable to open this view.',esc(e.message));});}

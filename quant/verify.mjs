@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {performance} from 'node:perf_hooks';
-import {bsm,bounds,impliedVol,tree,monteCarlo,payoff,payoffLimits,futures} from '../public/quant/pricing.mjs';
+import {bsm,bounds,impliedVol,tree,monteCarlo,payoff,payoffLimits,futures,calendarPosition} from '../public/quant/pricing.mjs';
+import {surfaceData} from '../public/quant/surface.mjs';
 import {account,fill,mark,backtest,risk,fxBars,eventBars} from '../public/quant/portfolio.mjs';
 const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
 const close=(a,b,tol)=>assert.ok(Math.abs(a-b)<=tol,`${a} vs ${b}; tolerance ${tol}`);
@@ -93,9 +94,32 @@ check('Aggressive event fills respect observed opposite depth and execution dela
   assert.equal(res.executed,8);assert.ok(res.trades.every(t=>t.quantity===1&&t.price===101&&t.decision<t.fillDate));
 });
 const scenarios=[0,2,5,10,25].map(fee=>{const run=backtest(bars,{fee});return {feeBps:fee,net:run.net,gross:run.gross,fills:run.trades.length,maxDrawdown:run.maxDD};});
-const evidence={tests,maxPriceError,quantLibVersion:ref.version,reference:bsm(base).price,trees,mcRuns,scenarios};
-if(process.argv.includes('--record'))writeFileSync(new URL('../public/quant/verification.json',import.meta.url),JSON.stringify(evidence,null,2)+'\n');
-console.log(JSON.stringify(evidence,null,2));
+let calendarError=0;
+check('Calendar near-expiry residual, debit, tail bounds and QuantLib cross-check',()=>{
+  for(const point of ref.calendar){
+    const c=calendarPosition({...base,q:point.yield_},.25,point.spot);
+    close(c.nearPremium,point.near,2e-5);close(c.farPremium,point.far,2e-5);close(c.farValue,point.mark,2e-5);
+    close(c.pnl,point.pnl,.004);calendarError=Math.max(calendarError,Math.abs(c.pnl-point.pnl));
+    assert.ok(c.pnl>=c.min-.001&&c.pnl<=c.max+.001);
+    if(point.yield_>0)assert.equal(c.min,-Infinity);
+    if(point.yield_<0)assert.equal(c.max,Infinity);
+  }
+  const empty=calendarPosition(base,.25,0);
+  close(empty.pnl,empty.min,1e-8);
+  assert.throws(()=>calendarPosition(base,0,100));assert.throws(()=>calendarPosition(base,.25,-1));
+});
+check('Surface masks preserve holes, remove adjacent faces and retain exact nodes',()=>{
+  const full=surfaceData(.2,-.14),hole=surfaceData(.2,-.14,'Missing central quote');
+  assert.equal(full.faces.length,30);assert.equal(hole.faces.length,26);
+  assert.equal(hole.nodes[3][3],null);
+  for(const {corners} of hole.faces)assert.ok(corners.every(([x,y])=>hole.nodes[y][x]!==null));
+  for(let j=0;j<6;j++)for(let i=0;i<7;i++)if(i!==3||j!==3)assert.equal(hole.nodes[j][i],full.nodes[j][i]);
+  const wing=surfaceData(.2,-.14,'Missing long-dated wing');
+  assert.equal(wing.nodes.flat().filter(v=>v===null).length,4);
+  assert.throws(()=>surfaceData(.2,-.14,'unknown'));
+});
+const evidence={tests,maxPriceError,maxCalendarPnlError:calendarError,calendarCases:ref.calendar.length,quantLibVersion:ref.version,reference:bsm(base).price,trees,mcRuns,scenarios};
+
 const {matcher}=await import('../public/engine-api.js');
 const {runExchange}=await import('../public/quant/exchange-run.mjs');
 const wasm=readFileSync(new URL('../public/assets/matcher.wasm',import.meta.url));
@@ -111,4 +135,4 @@ if(process.argv.includes('--record')){
   evidence.exchangeRun={commands:simulation.commands,fills:simulation.trades.length,sharesFilled:simulation.executions,sharesRequested:simulation.requests,end:simulation.end};
   writeFileSync(new URL('../public/quant/verification.json',import.meta.url),JSON.stringify(evidence,null,2)+'\n');
 }
-console.log('Verified actual C++/WASM exchange fills',simulation.trades.length);
+console.log(JSON.stringify(evidence,null,2));

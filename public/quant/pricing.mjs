@@ -121,3 +121,36 @@ export function payoffLimits(legs) {
   if(slope && values[last]*slope<0) roots.push(knots[last]-values[last]/slope);
   return {min:slope<0?-Infinity:Math.min(...values),max:slope>0?Infinity:Math.max(...values),roots};
 }
+
+// Buy one longer-dated call and sell one shorter-dated call at the same strike.
+// P&L is measured at the short leg's expiry. Initial premiums are unfinanced.
+export function calendarPosition(o,extraYears,scenarioSpot,multiplier=100) {
+  requireRange(extraYears,1/365,10,'Additional maturity');
+  requireRange(scenarioSpot,0,1e8,'Scenario spot');
+  requireRange(multiplier,1,10000,'Multiplier');
+  const near={...o,kind:'call'}, far={...near,t:near.t+extraYears};
+  const shortValue=bsm(near),longValue=bsm(far), debit=longValue.price-shortValue.price;
+  const farMark=spot=>spot===0?0:bsm({...near,s:spot,t:extraYears}).price;
+  const intrinsic=spot=>Math.max(0,spot-near.k);
+  const pnl=spot=>multiplier*(farMark(spot)-intrinsic(spot)-debit);
+  const greeks={};
+  for(const g of ['delta','gamma','theta','vega','rho']){
+    greeks[g]=longValue[g]===null||shortValue[g]===null?null:multiplier*(longValue[g]-shortValue[g]);
+  }
+  // For q>=0 the remaining call's delta is at most one, giving a peak at K.
+  // For q<0 the lower bound follows from discounted intrinsic; the right tail grows.
+  let min,max,lowerExact=true;
+  if(near.q>0){
+    min=-Infinity;max=pnl(near.k);
+  }else if(near.q===0){
+    min=multiplier*(Math.min(0,near.k*(1-Math.exp(-near.r*extraYears)))-debit);
+    max=pnl(near.k);
+  }else{
+    min=multiplier*(-Math.max(0,near.k*Math.expm1((near.q-near.r)*extraYears))-debit);
+    max=Infinity;
+    lowerExact=near.r>=near.q;
+  }
+  return {nearPremium:shortValue.price,farPremium:longValue.price,debit,
+    farValue:farMark(scenarioSpot),shortSettlement:intrinsic(scenarioSpot),pnl:pnl(scenarioSpot),
+    residualTimeValue:farMark(scenarioSpot)-intrinsic(scenarioSpot),greeks,min,max,lowerExact,extraYears};
+}

@@ -1,0 +1,182 @@
+"""Private per-order operator workflow with durable intent before HTTP submission."""
+
+import argparse
+import fcntl
+import getpass
+import hashlib
+import json
+import os
+from pathlib import Path
+import sqlite3
+import sys
+import time
+from dataclasses import asdict
+from uuid import uuid4
+from .alpaca import Alpaca, check_ack
+from .core import Ticket, validate, Refused
+
+
+class Journal:
+    def __init__(self, db, mode, account):
+        self.db = db
+        self.mode = mode
+        self.identity = hashlib.sha256(account.encode()).hexdigest()
+        db.executescript("""
+        CREATE TABLE IF NOT EXISTS scope(mode TEXT PRIMARY KEY, identity TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS reviews(id TEXT PRIMARY KEY,ticket TEXT NOT NULL,expires REAL NOT NULL,state TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS audit(seq INTEGER PRIMARY KEY,id TEXT,event TEXT NOT NULL,at REAL NOT NULL);
+        """)
+        with db:
+            if not db.execute("SELECT 1 FROM scope").fetchone():
+                db.execute("INSERT INTO scope VALUES (?,?)", (mode, self.identity))
+            if db.execute("SELECT * FROM scope").fetchall() != [(mode, self.identity)]:
+                raise Refused("Journal is bound to a different account or environment.")
+
+    def audit(self, client_id, event):
+        self.db.execute(
+            "INSERT INTO audit(id,event,at) VALUES (?,?,?)",
+            (client_id, event, time.time()),
+        )
+
+    def preview(self, adapter, ticket):
+        validate(ticket, adapter.account())
+        ref = str(uuid4())
+        with self.db:
+            self.db.execute(
+                "INSERT INTO reviews VALUES (?,?,?,'review')",
+                (ref, json.dumps(asdict(ticket), sort_keys=True), time.time() + 45),
+            )
+            self.audit(ref, "reviewed")
+        return ref
+
+    def status(self, ref):
+        row = self.db.execute(
+            "SELECT ticket,expires,state FROM reviews WHERE id=?", (ref,)
+        ).fetchone()
+        if row is None:
+            raise Refused("Unknown review.")
+        return Ticket.parse(json.loads(row[0])), row[1], row[2]
+
+    def submit(self, adapter, ref, confirmation, enabled):
+        ticket, expires, state = self.status(ref)
+        if (
+            confirmation != ref
+            or state != "review"
+            or not enabled()
+            or time.time() >= expires
+        ):
+            raise Refused("Confirmation expired, consumed, disabled or mismatched.")
+        if self.db.execute(
+            "SELECT 1 FROM reviews WHERE state='uncertain' LIMIT 1"
+        ).fetchone():
+            raise Refused("Reconcile outstanding submission first.")
+        validate(ticket, adapter.account())
+        with self.db:
+            if not enabled() or time.time() >= expires:
+                raise Refused("Review expired or disabled during revalidation.")
+            if (
+                self.db.execute(
+                    "UPDATE reviews SET state='uncertain' WHERE id=? AND state='review'",
+                    (ref,),
+                ).rowcount
+                != 1
+            ):
+                raise Refused("Review already consumed.")
+            self.audit(ref, "submission intent committed")
+        response = adapter.submit(ticket, ref)
+        return self.resolve(ref, ticket, response)
+
+    def resolve(self, ref, ticket, response):
+        state = check_ack(response, ticket, ref)
+        with self.db:
+            self.db.execute("UPDATE reviews SET state=? WHERE id=?", (state, ref))
+            self.audit(ref, state)
+        return state
+
+    def reconcile(self, adapter, ref):
+        ticket, _, state = self.status(ref)
+        if state == "review":
+            raise Refused("Review has not been submitted.")
+        return self.resolve(ref, ticket, adapter.lookup(ref))
+
+
+def run(mode):
+    prefix = "ORDERFLOW_" + mode.upper() + "_"
+    parser = argparse.ArgumentParser(
+        description=mode + " private operator, whole-share equity limits"
+    )
+    subs = parser.add_subparsers(dest="action", required=True)
+    preview = subs.add_parser("preview")
+    preview.add_argument("side", choices=["buy", "sell"])
+    preview.add_argument("quantity", type=int)
+    preview.add_argument("limit_cents", type=int)
+    for command in ("confirm", "reconcile"):
+        subs.add_parser(command).add_argument("ref")
+    subs.add_parser("halt")
+    args = parser.parse_args()
+    os.umask(0o077)
+    root_value = os.environ.get(prefix + "DIR")
+    if not root_value:
+        raise Refused("Dedicated private directory must be configured.")
+    root = Path(root_value).resolve()
+    repo = Path(__file__).resolve().parents[2]
+    if root == repo or repo in root.parents:
+        raise Refused("Private storage must be outside the repository.")
+    root.mkdir(parents=True, exist_ok=True, mode=0o700)
+    if root.stat().st_uid != os.getuid() or root.stat().st_mode & 0o077:
+        raise Refused("Private directory must be operator-owned with mode 0700.")
+    halt = root / "HALTED"
+    if args.action == "halt":
+        halt.touch(mode=0o600)
+        print("New orders disabled.")
+        return
+    symbol = os.environ.get(prefix + "SYMBOL", "")
+    account = os.environ.get(prefix + "ACCOUNT", "")
+    if os.environ.get(prefix + "AUTHORIZED") != "yes":
+        raise Refused("Owner authorization required.")
+    adapter = Alpaca(
+        os.environ.get(prefix + "KEY", ""),
+        os.environ.get(prefix + "SECRET", ""),
+        account,
+        symbol,
+        paper=mode == "paper",
+    )
+
+    def enabled():
+        return os.environ.get(prefix + "ENABLE") == "yes" and not halt.exists()
+
+    with (
+        (root / "operator.lock").open("a") as lock,
+        sqlite3.connect(root / "orders.sqlite") as db,
+    ):
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        journal = Journal(db, mode, account)
+        if args.action == "preview":
+            if not enabled():
+                raise Refused("New orders disabled.")
+            ticket = Ticket.parse(
+                {
+                    "symbol": symbol,
+                    "side": args.side,
+                    "quantity": args.quantity,
+                    "limit_cents": args.limit_cents,
+                }
+            )
+            print(
+                mode.upper(), asdict(ticket), "Review", journal.preview(adapter, ticket)
+            )
+        elif args.action == "confirm":
+            if not sys.stdin.isatty():
+                raise Refused("Interactive confirmation required.")
+            print(
+                mode.upper(),
+                "Account ends",
+                account[-4:],
+                asdict(journal.status(args.ref)[0]),
+            )
+            entered = getpass.getpass(
+                "Enter the exact review ID to authorize this order: "
+            )
+            print(journal.submit(adapter, args.ref, entered, enabled))
+        else:
+            print(journal.reconcile(adapter, args.ref))

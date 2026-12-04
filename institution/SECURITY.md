@@ -1,0 +1,19 @@
+# Local security model
+
+The working trust boundary is a single-user operating system account and private loopback services. Django and PostgreSQL hold private workspace records. The public Pages artifact receives synthetic fixtures and experiment measurements. The HTTP API has a fake brokerage capability. Terminal paper/live operators are separately configured outside the web process.
+
+| Risk | Implemented control and evidence | Residual limit |
+|---|---|---|
+| Cross-user data access | Every item/review query filters the authenticated owner. Separate users exercise GET, PUT, DELETE, export, confirmation and cancellation in the PostgreSQL suite. | OS/database administrators retain access. |
+| Session theft and cross-site actions | Django database sessions, Argon2 hashing, one-hour expiry, Strict SameSite cookies, CSRF middleware and sign-out. Writes require JSON. | Local HTTP trusts the machine. Internet exposure requires TLS and secure cookies. |
+| Oversized payloads | Body cap 16 KiB, 100 workspace items, bounded review count, 250 fake orders, throttled requests. No executable uploads. | In-process budgets apply to the provided single-process server; host-wide controls and quotas are separate work. |
+| Stale checks and duplicate orders | PostgreSQL row lock and atomic preview consumption. Concurrent confirmation yields one success and one conflict. Journaled broker intents support reconciliation after ambiguous responses. | Brokerage snapshots are several HTTPS reads. Other software using the same account can change it. |
+| Accidental real execution | Public assets contain no operator service. Private web routes expose only local synthetic orders. Fixed TLS hosts, separate environment keys and account-bound journals, exact manual confirmation, short expiry and halt marker gate terminal operation. | A second operator or malicious code with OS access can bypass application controls. An in-flight network request can outlive a halt. |
+| Secret exposure | Generated session key, credential-free bootstrap, external private state, no URI-supplied broker auth, transport error sanitization and allowlisted web environment. | Local storage is access-controlled. Disk/backup encryption and operational secret rotation belong to the operator. |
+| Untrusted content and AI | Display user records with text nodes. Provider endpoint is loopback only, HTTP redirects are unsupported. Generated answers may select a verified, read-only research citation. | A model can select an irrelevant but valid citation. No connected model was verified. |
+| Journal corruption | Independently stored durable heads, native replay and hash-chain checks detect tested truncation. Replica compares chain entries during catch-up. | A writer with full disk control could replace both journal and head. A local replica shares physical-host risk. |
+| Dependency exposure | Exact private Python requirements and the recorded pip-audit advisory result. | The audit covers known advisories for those pinned packages at execution time. It does not attest the operating system, binaries or later disclosures. |
+
+The paper and live operations are source-level capabilities for separately authorized review. No account secrets, real account records or broker responses were collected in these tests. For the loopback web service, Ctrl-C stops the listener. The documented stop command shuts down PostgreSQL. A trading halt marker prevents new terminal orders while reconciliation remains accessible.
+
+[Django session management](https://docs.djangoproject.com/en/5.2/topics/http/sessions/) · [OWASP API Security](https://owasp.org/API-Security/) · [OWASP session management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) · [PostgreSQL row locking](https://www.postgresql.org/docs/current/explicit-locking.html)

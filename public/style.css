@@ -8,3 +8,7 @@
 
 
 @media(prefers-reduced-motion:no-preference){.filled-block{animation:fill-mark .65s ease-out}@keyframes fill-mark{0%{filter:brightness(1.45)}100%{filter:brightness(1)}}}
+
+#diagram{aspect-ratio:620/324;width:100%;min-width:0}
+.hero>*{min-width:0}
+@media(max-width:380px){.mast{gap:.4rem}.utility{gap:.2rem}.utility button{padding:.45rem}.brand{font-size:1.85rem;gap:5px}.hero h1{font-size:4rem}.hero .actions{gap:.45rem}.platehead,.platefoot{padding:.7rem}.platehead{flex-wrap:wrap}.legend{gap:.55rem}.entries{grid-template-columns:minmax(0,1fr)}.plate svg text{letter-spacing:0}.pagehead h1{font-size:3.05rem;overflow-wrap:anywhere}}

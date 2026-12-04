@@ -1,7 +1,8 @@
 import * as S from './session.js';
-import {drawing,glyph} from './floor-art.js';
+import {landing,plate} from './landing.js';
+import {drawing} from './floor-art.js';
 import {$,main,head,modal,notice,esc,repo} from './ui.js';
-let timer=null,tick=0,aggregate=false,selected=null;
+let timer=null,tick=0,aggregate=false;
 export function stop(){clearInterval(timer);timer=null;}
 const cash=v=>v==null?'—':S.px(v);
 const visible=(items,html)=>items.map(html).join('');
@@ -22,7 +23,7 @@ export function inspect(id){
     }
     $('dnastep').selectedIndex=entries.length-1;$('dnastep').onchange=display;display();
 }
-function plate(compact){return '<figure class="plate"><div class="platehead"><strong>The Matching Floor</strong><span class="legend"><span><i></i> Bid</span><span class="sell"><i></i> Ask</span></span></div><div id="diagram"></div><figcaption class="platefoot"><span class="meta" id="caption">Loading C++ engine</span>'+(compact?'<button id="quick">Buy 12 shares</button>':'<button id="toggledepth">Aggregate depth</button>')+'</figcaption></figure>';}
+
 function repaint(){
     if(!$('diagram'))return;
     $('diagram').replaceChildren(drawing(S.state.book,inspect,aggregate && !$('quick'),S.state.events));
@@ -45,7 +46,10 @@ function branchStats(){
     if(!S.branch)return 'Original synthetic session';
     const now=S.stats(),before=S.stats(S.branch.book),trades=S.history.filter(e=>e.seq>S.branch.seq&&e.kind==='trade');
     const volume=trades.reduce((s,e)=>s+e.qty,0);
-    return 'Hypothetical branch · displayed bid depth '+before.buy+' → '+now.buy+', ask depth '+before.sell+' → '+now.sell+'. Spread '+cash(before.spread)+' → '+cash(now.spread)+'. '+volume+' executed'+(volume?' at VWAP '+cash(trades.reduce((s,e)=>s+e.qty*e.price,0)/volume):'')+'.';
+    const byId=new Map(S.tape.filter(c=>c[1]===0||c[1]===1).map(c=>[String(c[2]),c[3]]));
+    const priced=trades.map(e=>({e,side:byId.get(e.id)}));
+    const cost=priced.reduce((s,{e,side})=>{const quote=side?before.bid:before.ask;return quote==null?NaN:s+e.qty*(side?quote-e.price:e.price-quote);},0);
+    return esc(S.branch.origin)+' · Hypothetical branch · displayed bid depth '+before.buy+' → '+now.buy+', ask depth '+before.sell+' → '+now.sell+'. Spread '+cash(before.spread)+' → '+cash(now.spread)+'. '+volume+' executed'+(volume?' at VWAP '+cash(trades.reduce((s,e)=>s+e.qty*e.price,0)/volume):'')+'. Execution cost versus the original best opposing quote: '+(Number.isFinite(cost)?cash(cost):'unavailable')+'.';
 }
 async function act(fn,msg){
     try{await fn();repaint();notice(typeof msg==='function'?msg():msg??S.state.result);}
@@ -53,7 +57,7 @@ async function act(fn,msg){
 }
 export async function ready(){if(!S.tape.length)await S.restore(S.seeded());repaint();}
 export function overview(){
-    main.innerHTML='<section class="hero"><div><span class="eyebrow">Electronic markets laboratory</span><h1>Behind<br> every <em>trade.</em></h1><p>Explore the algorithms, decisions, and data that make electronic markets work.</p><div class="actions"><a class="button primary" href="#exchange">Enter the exchange</a><button id="tour">Guided exhibition</button></div><div class="textlinks"><a href="#journal">Explore the research</a><a href="'+repo+'">View source</a></div></div>'+plate(true)+'</section><p class="sr" id="notice" role="status"></p><section><div class="section-title"><h2>Inside the laboratory</h2><span class="meta">Experiments &amp; field notes</span></div><div class="entries">'+[['exchange','Place an order.','Follow a single instruction through the engine.'],['replay','Rewind a market.','Trace liquidity as the order book changes.'],['lab','Run an experiment.','Test the rules that govern an execution.']].map(([r,t,d])=>'<a class="entry" href="#'+r+'">'+glyph(r)+'<h3>'+t+'</h3><p>'+d+'</p></a>').join('')+'</div></section><div class="indexlinks"><a href="#derivatives">Derivatives Studio</a><a href="#quant">Forecasting</a><a href="#risk">Risk Office</a><a href="#network">Market Network</a><a href="#engine">Engine Room</a></div>';
+    if(!document.getElementById('quick'))main.innerHTML=landing();
     $('quick').onclick=()=>act(()=>S.submit(1,0,0,12),()=>{const fills=S.state.events.filter(e=>e.kind==='trade');$('caption').textContent=fills.length?'Bought '+fills.reduce((s,e)=>s+e.qty,0)+' · last '+cash(fills.at(-1).price):'Empty ask queue';return $('caption').textContent;});
 }
 export function exchange(){

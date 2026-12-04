@@ -1,0 +1,59 @@
+{
+  "experiment": "local-model-citation-selection-01",
+  "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+  "runtime": "llama.cpp b13000 CPU, four threads, one slot, 2048-token context",
+  "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "public_corpus": "cluster-recovery-01",
+  "retrieval": "Up to three cited events ranked by term overlap and inverse document frequency.",
+  "out_of_scope_abstained": true,
+  "candidate_count": 11,
+  "mutation_checks": {
+    "private_account_export_equal": true
+  },
+  "results": [
+    {
+      "question": "What happened when the original leader tried to write after promotion?",
+      "expected": "cluster-recovery-01#7",
+      "selected": "cluster-recovery-01#7",
+      "verified_excerpt": true,
+      "latency_ms": 517.5
+    },
+    {
+      "question": "Which event shows rollback of an uncommitted command?",
+      "expected": "cluster-recovery-01#9",
+      "selected": "cluster-recovery-01#9",
+      "verified_excerpt": true,
+      "latency_ms": 212.1
+    },
+    {
+      "question": "What happened when the durable head disagreed with the truncated log?",
+      "expected": "cluster-recovery-01#11",
+      "selected": "cluster-recovery-01#11",
+      "verified_excerpt": true,
+      "latency_ms": 212.0
+    },
+    {
+      "question": "Which process copied verified outcomes into the local replica?",
+      "expected": "cluster-recovery-01#3",
+      "selected": "cluster-recovery-01#3",
+      "verified_excerpt": true,
+      "latency_ms": 225.1
+    },
+    {
+      "question": "How did BETA sequence client ID 1?",
+      "expected": "cluster-recovery-01#4",
+      "selected": "cluster-recovery-01#4",
+      "verified_excerpt": true,
+      "latency_ms": 243.2
+    },
+    {
+      "question": "Which recovery action discarded the corrupt derived snapshot?",
+      "expected": "cluster-recovery-01#8",
+      "selected": "cluster-recovery-01#1",
+      "verified_excerpt": true,
+      "latency_ms": 212.8
+    }
+  ],
+  "correct_selections": 5,
+  "verified_excerpts": 6
+}

@@ -1,0 +1,43 @@
+Django test runner · local PostgreSQL temporary database
+
+test_postgres')...
+Found 16 test(s).
+Operations to perform:
+  Apply all migrations: auth, contenttypes, lab, sessions
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying lab.0001_initial... OK
+  Applying sessions.0001_initial...test_analyst_allowlist_and_evidence_binding (lab.tests.WorkspaceSecurity.test_analyst_allowlist_and_evidence_binding) ... ok
+test_analyst_rejects_model_instructions_and_uncited_claims (lab.tests.WorkspaceSecurity.test_analyst_rejects_model_instructions_and_uncited_claims) ... ok
+test_desk_bound_confirmation_partial_fill_and_cancel (lab.tests.WorkspaceSecurity.test_desk_bound_confirmation_partial_fill_and_cancel) ... ok
+test_excessive_body_wrong_type_and_invalid_json (lab.tests.WorkspaceSecurity.test_excessive_body_wrong_type_and_invalid_json) ... ok
+test_expired_and_unknown_session (lab.tests.WorkspaceSecurity.test_expired_and_unknown_session) ... ok
+test_halt_expiration_and_environment_boundary (lab.tests.WorkspaceSecurity.test_halt_expiration_and_environment_boundary) ... ok
+test_html_assets_and_secret_exclusion (lab.tests.WorkspaceSecurity.test_html_assets_and_secret_exclusion) ... ok
+test_missing_credentials_and_request_budget (lab.tests.WorkspaceSecurity.test_missing_credentials_and_request_budget) ... ok
+test_owner_scoped_crud_and_export (lab.tests.WorkspaceSecurity.test_owner_scoped_crud_and_export) ... ok
+test_registration_hash_session_logout_password_deletion (lab.tests.WorkspaceSecurity.test_registration_hash_session_logout_password_deletion) ... ok
+test_alpaca_credentials_hosts_account_permissions_response_bounds (lab.tests.BrokerContracts.test_alpaca_credentials_hosts_account_permissions_response_bounds) ... ok
+test_fake_duplicate_lost_response_and_out_of_order_stream (lab.tests.BrokerContracts.test_fake_duplicate_lost_response_and_out_of_order_stream) ... ok
+test_manual_journal_reconciliation_and_environment_isolation (lab.tests.BrokerContracts.test_manual_journal_reconciliation_and_environment_isolation) ... ok
+test_paper_transport_does_not_follow_redirects_and_redacts_failures (lab.tests.BrokerContracts.test_paper_transport_does_not_follow_redirects_and_redacts_failures) ... ok
+test_risk_bounds_freshness_buying_power_permissions_and_position (lab.tests.BrokerContracts.test_risk_bounds_freshness_buying_power_permissions_and_position) ... ok
+test_single_review_is_atomically_consumed (lab.tests.ConcurrentConfirmation.test_single_review_is_atomically_consumed) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.268s
+
+OK

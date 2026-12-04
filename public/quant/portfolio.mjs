@@ -26,17 +26,19 @@ export function fill(book, signedQty, price, feeBps) {
   const fee=Math.round(gross*(feeBps/10000));
   if(signedQty>0 && gross+fee>book.cash)throw new RangeError('Insufficient cash');
   if(signedQty<0 && qty>book.shares)throw new RangeError('Exceeds inventory');
-  if(signedQty>0) book.cost+=gross;
-  if(signedQty<0) {
-    const allocated=qty===book.shares?book.cost:Math.round(book.cost*(qty/book.shares));
-    book.cost-=allocated;book.realized+=gross-allocated;
-  }
-  book.cash-=Math.sign(signedQty)*gross+fee;
-  book.shares+=signedQty;book.fees+=fee;
+  const allocated=signedQty<0?(qty===book.shares?book.cost:Math.round(book.cost*(qty/book.shares))):0;
+  const next={
+    cash:book.cash-Math.sign(signedQty)*gross-fee, shares:book.shares+signedQty,
+    cost:book.cost+(signedQty>0?gross:-allocated),
+    realized:book.realized+(signedQty<0?gross-allocated:0), fees:book.fees+fee
+  };
+  if(!Object.values(next).every(Number.isSafeInteger))throw new RangeError('Account exceeds exact integer precision');
+  Object.assign(book,next);
   return {quantity:signedQty,price:unit/SCALE,fee:fee/SCALE};
 }
 export function mark(book,price) {
   const value=book.shares*checkPrice(price), equity=book.cash+value;
+  if(!Number.isSafeInteger(value)||!Number.isSafeInteger(equity))throw new RangeError('Mark exceeds exact integer precision');
   if(equity-book.initial!==book.realized+(value-book.cost)-book.fees)throw new Error('Ledger reconciliation failure');
   return {cash:book.cash/SCALE,shares:book.shares,basis:book.shares?book.cost/SCALE/book.shares:0,
     realized:book.realized/SCALE,unrealized:(value-book.cost)/SCALE,fees:book.fees/SCALE,equity:equity/SCALE,value:value/SCALE};
@@ -53,11 +55,11 @@ export function fxBars(rows) {
 }
 export function eventBars(rows) {
   // Users supply top-of-book rows at strictly increasing event IDs, ordered by exchange time.
-  return rows.map(({seq,time,bid,ask,bidSize,askSize})=>{
+  return rows.map(({seq,time,bid,ask,bidSize,askSize,score})=>{
     checkPrice(bid);checkPrice(ask);checkInt(seq,1,1e9,'sequence');
     if(ask<bid)throw new RangeError('Crossed quote');
     checkInt(bidSize,0,1e8,'bid size');checkInt(askSize,0,1e8,'ask size');
-    return {seq,date:time,price:(bid+ask)/2,bid,ask,bidSize,askSize};
+    return {seq,date:time,price:(bid+ask)/2,bid,ask,bidSize,askSize,score};
   });
 }
 function imbalance(b){const sum=b.bidSize+b.askSize;return sum?(b.bidSize-b.askSize)/sum:0;}

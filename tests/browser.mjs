@@ -1,4 +1,5 @@
 // Executed on remote Linux. QA never requires opening a local browser window.
+import {verifyQuantRoute} from '../quant/verify_browser.mjs';
 import {chromium,firefox,webkit} from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 import {mkdirSync,writeFileSync} from 'node:fs';
@@ -21,7 +22,7 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
    await audit('overview-light');await page.click('#theme');await page.screenshot({path:out+'/desktop-dark.png'});await audit('overview-dark');await page.click('#theme');
    for(const width of [320,390,768,1280,1440,1920]){
     await page.setViewportSize({width,height:870});if(width===390)await page.screenshot({path:out+'/mobile.png',fullPage:true});
-    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);if(overflow)report.overflows.push('overview '+width);
+    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);if(overflow)report.overflows.push({route:'overview',width,elements:await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,16).map(e=>e.tagName+'.'+e.className))});
    }
    await page.setViewportSize({width:1280,height:900});
   }
@@ -38,6 +39,7 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
   await page.goto(origin+'#lab');await page.selectOption('#scenario','5');await page.fill('#parameter','50');await page.click('#run');assert.match(await page.locator('#outcome').innerText(),/insufficient liquidity/);
   for(const route of ['quant','strategy','derivatives','risk','trading','network','engine','journal','settings','about']){
    await page.goto(origin+'#'+route);await page.waitForSelector('main h1');assert.doesNotMatch(await page.locator('main h1').innerText(),/unavailable|Unable to open/i);
+   if(['quant','strategy','derivatives','risk'].includes(route))await verifyQuantRoute(page,route);
    if(route==='trading'){await page.getByRole('button',{name:'Preview ticket'}).click();await page.locator('[data-action="confirm"]').click();await page.waitForFunction(()=>document.querySelector('[data-field="fills"]')?.textContent.includes('Counterparty'));}
    if(route==='network'){await page.locator('[data-action="next"]').click();}
    if(route==='engine'){await page.selectOption('#workload','cancel');await page.waitForSelector('#benchresult table');}
@@ -49,6 +51,7 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
     await page.setViewportSize({width:1280,height:900});
    }
   }
+  await page.goto(origin+'mini.html');await page.click('#consume');await page.getByText('Filled 12 against #41.').waitFor();await page.goto(origin);
   await page.click('#analyst');await page.click('[data-q="spread"]');assert.ok((await page.locator('#answer').innerText()).length>0);await page.click('#dismiss');
   report.runs.push({browser:name,version:browser.version(),status:'passed'});
  }catch(e){report.runs.push({browser:name,status:'failed',error:e.message});console.error(name,e.message);}

@@ -15,6 +15,8 @@ test: native build/contract build/diff
 	build/contract
 	build/diff 1000
 	node tests/parity.mjs
+	node tests/worker.mjs
+	node tests/analyst.mjs
 sanitize: | build
 	$(CXX) -std=c++20 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all tests/contract.cpp -o build/san-contract
 	build/san-contract

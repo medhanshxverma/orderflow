@@ -33,7 +33,7 @@ export const restore=commands=>update('restore',commands);
 export function submit(op,side,price,quantity,tif=0,peak=0,target=null){
     return update('submit',()=>{const n=tape.length+1;return [[n,op,target??(1000+n),side,price,quantity,tif,peak]];});
 }
-export function fork(){branch={tape:tape.slice(),book:state.book.slice(),seq:history.at(-1)?.seq??0};}
+export function fork(origin="Synthetic exchange session"){branch={origin,tape:tape.slice(),book:state.book.slice(),seq:history.at(-1)?.seq??0};}
 export async function original(){if(branch){await restore(branch.tape);branch=null;}}
 export function forgetBranch(){branch=null;}
 export function depth(book=state.book){

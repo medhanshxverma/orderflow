@@ -37,3 +37,6 @@
 .qstudio .qchart-frame{border-bottom:1px solid currentColor}
 .qstudio [hidden]{display:none!important}
 @media(max-width:600px){.qstudio .qhead{margin:1.4rem 0}.qstudio .qgrid{gap:1rem}.qstudio .qtoolbar{gap:.6rem .9rem}.qstudio select{max-width:calc(100vw - 4rem)}}
+.qcalendar-controls{display:flex;gap:1rem;flex-wrap:wrap}
+.qstudio .qnode{border:0;background:transparent;padding:.2rem .3rem;white-space:nowrap;font-weight:500}
+.qstudio circle[data-strike]{cursor:pointer}

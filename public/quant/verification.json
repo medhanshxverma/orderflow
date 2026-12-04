@@ -10,9 +10,13 @@
     "Cash conservation, weighted average cost, partial sale, fees and closed positions",
     "Signal chronology, lagged releases, fills, risk metrics and cost sensitivity",
     "Aggressive event fills respect observed opposite depth and execution delay",
+    "Calendar near-expiry residual, debit, tail bounds and QuantLib cross-check",
+    "Surface masks preserve holes, remove adjacent faces and retain exact nodes",
     "Seeded C++/WASM exchange strategy ledger"
   ],
   "maxPriceError": 0.000007952863290583423,
+  "maxCalendarPnlError": 0.0011941785182898457,
+  "calendarCases": 12,
   "quantLibVersion": "1.44",
   "reference": 10.450575619322287,
   "trees": [
@@ -42,7 +46,7 @@
       "paths": 1000,
       "steps": 32,
       "seed": 42,
-      "elapsedMs": 1.3988329999999998
+      "elapsedMs": 1.9007919999999956
     },
     {
       "price": 10.72532140326933,
@@ -52,7 +56,7 @@
       "paths": 4000,
       "steps": 32,
       "seed": 42,
-      "elapsedMs": 4.1015000000000015
+      "elapsedMs": 4.036166000000009
     },
     {
       "price": 10.420901130036484,
@@ -62,7 +66,7 @@
       "paths": 16000,
       "steps": 32,
       "seed": 42,
-      "elapsedMs": 8.411834000000002
+      "elapsedMs": 8.072457999999997
     }
   ],
   "scenarios": [

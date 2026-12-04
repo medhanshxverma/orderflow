@@ -1,4 +1,5 @@
-import {bsm,impliedVol,tree,monteCarlo,payoff,payoffLimits,futures} from './pricing.mjs';
+import {bsm,impliedVol,tree,monteCarlo,payoff,payoffLimits,futures,calendarPosition} from './pricing.mjs';
+import {tenors,moneyness,surfaceData} from './surface.mjs';
 import {backtest,fxBars,risk} from './portfolio.mjs';
 
 const resources=new Map();
@@ -20,11 +21,16 @@ function table(headers,rows){
   return `<div class="qscroll" tabindex="0" role="region" aria-label="${esc(headers[0])} table"><table><thead><tr>${headers.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 function chart(series,caption,format=x=>fmt(x),ticks=[]){
-  const values=series.flatMap(a=>a.points),lo=Math.min(...values),hi=Math.max(...values),span=hi-lo||1;
+  const values=series.flatMap(a=>a.points).filter(Number.isFinite),lo=Math.min(...values),hi=Math.max(...values),span=hi-lo||1;
   const left=75,top=18,height=135,width=570,colors=['currentColor','#a97842','#818b81'];
   const paths=series.map(({points},k)=>{
-    const coords=points.map((v,i)=>`${(left+i*width/Math.max(1,points.length-1)).toFixed(2)},${(top+height-(v-lo)/span*height).toFixed(2)}`).join(' ');
-    return `<polyline points="${coords}" fill="none" stroke="${colors[k]}" stroke-width="2.2" ${k===1?'stroke-dasharray="6 3"':''}/>`;
+    let drawing=false;
+    const path=points.map((v,i)=>{
+      if(!Number.isFinite(v)){drawing=false;return '';}
+      const cmd=drawing?'L':'M';drawing=true;
+      return `${cmd}${(left+i*width/Math.max(1,points.length-1)).toFixed(2)},${(top+height-(v-lo)/span*height).toFixed(2)}`;
+    }).join(' ');
+    return `<path d="${path}" fill="none" stroke="${colors[k]}" stroke-width="2.2" ${k===1?'stroke-dasharray="6 3"':''}/>`;
   }).join('');
   const labels=[lo,(lo+hi)/2,hi].map((v,i)=>`<line x1="${left}" x2="650" y1="${top+height-i*height/2}" y2="${top+height-i*height/2}" stroke="currentColor" opacity=".2"/><text x="2" y="${top+height-i*height/2+4}" fill="currentColor">${esc(format(v))}</text>`).join('');
   return `<figure><svg role="img" aria-label="${esc(caption)}" viewBox="0 0 665 183" style="font:13px monospace">${labels}${paths}<text x="${left}" y="178" fill="currentColor">${esc(ticks[0]??'Start')}</text><text x="645" y="178" text-anchor="end" fill="currentColor">${esc(ticks[1]??'End')}</text></svg><figcaption>${esc(caption)}</figcaption></figure>`;
@@ -120,35 +126,45 @@ const templates={
   'Long call':[['call',0,1]],'Short call':[['call',0,-1]],'Long put':[['put',0,1]],'Short put':[['put',0,-1]],
   'Bull call spread':[['call',0,1],['call',10,-1]],'Long straddle':[['put',0,1],['call',0,1]],
   'Long strangle':[['put',-5,1],['call',5,1]],'Iron condor':[['put',-15,1],['put',-5,-1],['call',5,-1],['call',15,1]],
-  'Long futures':[['future',0,1]]
+  'Long futures':[['future',0,1]],'Call calendar':[['call',0,-1],['call',0,1]]
 };
-function surface(o,rotation,mode,scale){
-  const tenors=[.08,.16,.25,.5,.75,1], strikes=[.75,.85,.95,1,1.05,1.15,1.25];
-  const vols=tenors.map(t=>strikes.map(m=>Math.max(.001,o.v+.12*Math.log(m)**2-.14*Math.log(m)+.018*Math.sqrt(t))));
+function surface(o,rotation,mode,scale,tenor,skew,mask,strike){
+  const strikes=moneyness,{nodes:vols,faces}=surfaceData(o.v,skew,mask);
   const angle=rotation*Math.PI/180, co=Math.cos(angle),si=Math.sin(angle);
   function point(i,j){
     const x=(i-3)/3,y=(j-2.5)/2.5,z=(vols[j][i]-o.v)*1100;
     return [320+scale*165*(co*x-si*y),166+scale*(43*(si*x+co*y)-z)];
   }
-  const cells=[];
-  for(let j=0;j<tenors.length-1;j++)for(let i=0;i<strikes.length-1;i++){
-    const a=(i-2.5)/3,b=(j-2)/2.5;
-    cells.push({depth:si*a+co*b,vol:vols[j][i],xy:[[i,j],[i+1,j],[i+1,j+1],[i,j+1]].map(([ii,jj])=>point(ii,jj).join(',')).join(' ')});
-  }
-  const heat=table(['Tenor / K÷S',...strikes.map(x=>fmt(x,2))],tenors.map((t,j)=>[fmt(t,2)+' y',...vols[j].map(v=>pct(v,2))]));
-  if(mode==='Heatmap')return heat.replaceAll('<td>','<td style="background:color-mix(in srgb, #ad844e 14%, transparent)">');
-  const mesh=cells.sort((a,b)=>a.depth-b.depth).map(c=>`<polygon points="${c.xy}" fill="hsl(145 22% ${Math.min(85,Math.max(25,50+(c.vol-o.v)*400))}%)" stroke="currentColor" stroke-width="1.1"/>`).join('');
-  return `<figure><svg viewBox="0 0 640 285" role="img" aria-label="Projected synthetic volatility surface over moneyness and tenor">${mesh}<text x="20" y="272" fill="currentColor">K / S · 0.75–1.25</text><text x="620" y="272" text-anchor="end" fill="currentColor">Tenor · 0.08–1 year</text></svg><figcaption>Model-implied volatility by strike and maturity. The grid below gives every calculated value.</figcaption></figure><details><summary>Inspect exact surface points</summary>${heat}</details>`;
+  const all=vols.flat().filter(Number.isFinite),low=Math.min(...all),range=Math.max(...all)-low||1;
+  const selected=vols[tenors.indexOf(tenor)][strikes.indexOf(strike)];
+  const inspection=metrics([['Selected strike / spot',fmt(strike,2)],['Tenor · years',fmt(tenor,2)],['Model volatility',selected===null?'Missing':pct(selected)]]);
+  const heat='<div class="qscroll" tabindex="0" role="region" aria-label="Volatility heatmap"><table><thead><tr><th scope="col">Years / K÷S</th>'+strikes.map(k=>`<th scope="col">${fmt(k,2)}</th>`).join('')+'</tr></thead><tbody>'+vols.map((row,j)=>'<tr><th scope="row">'+fmt(tenors[j],2)+'</th>'+row.map((v,i)=>`<td style="background:color-mix(in srgb,var(--brass) ${v===null?0:12+38*(v-low)/range}%,transparent)"><button type="button" class="qnode" data-tenor="${tenors[j]}" data-strike="${strikes[i]}" aria-label="Inspect ${tenors[j]} year, moneyness ${strikes[i]}">${v===null?'Missing':pct(v)}</button></td>`).join('')+'</tr>').join('')+'</tbody></table></div>';
+  const slice=vols[tenors.indexOf(tenor)];
+  const sliceChart=chart([{points:slice},{points:strikes.map(()=>o.v)}],`Maturity slice at ${tenor} years (solid), against flat input volatility (dashed). Missing nodes leave a gap.`,x=>pct(x,1),['K/S 0.75','K/S 1.25']);
+  if(mode==='Heatmap')return inspection+heat+sliceChart;
+  const mesh=faces.map(({i,j,corners})=>{
+    const x=(i-2.5)/3,y=(j-2)/2.5;
+    return {depth:si*x+co*y,vol:vols[j][i],xy:corners.map(([x,y])=>point(x,y).join(',')).join(' ')};
+  }).sort((a,b)=>a.depth-b.depth).map(c=>`<polygon points="${c.xy}" fill="hsl(145 22% ${Math.min(85,Math.max(25,50+(c.vol-o.v)*400))}%)" stroke="currentColor" stroke-width="1.1"/>`).join('');
+  const dots=vols.map((row,j)=>row.map((v,i)=>{
+    if(v===null)return '';
+    const [x,y]=point(i,j),chosen=tenors[j]===tenor&&strikes[i]===strike;
+    return `<circle cx="${x}" cy="${y}" r="${chosen?5:3}" fill="${chosen?'var(--brass)':'var(--ink)'}" data-tenor="${tenors[j]}" data-strike="${strikes[i]}"><title>${tenors[j]} y · K/S ${strikes[i]} · ${pct(v)}</title></circle>`;
+  }).join('')).join('');
+  return inspection+`<figure><svg viewBox="0 0 640 285" role="img" aria-label="Projected synthetic volatility surface over moneyness and tenor">${mesh}${dots}<text x="20" y="272" fill="currentColor">K / S · 0.75–1.25</text><text x="620" y="272" text-anchor="end" fill="currentColor">Tenor · 0.08–1 year</text></svg><figcaption>Each marker is an available synthetic model node. A missing node removes every face that touches it.</figcaption></figure><details><summary>Inspect exact surface points</summary>${heat}</details>`+sliceChart;
 }
 function derivatives(root){
   root.innerHTML=head('Mathematical finance','Derivatives Studio','Price a contract, inspect its sensitivities and follow the same assumptions into a portfolio payoff.')+
-    `<form><div class="qtoolbar">${select('kind','European contract',['call','put'],'call')}${num('spot','Underlying · USD',100,1,10000,.01)}${num('strike','Strike · USD',100,20,10000,.01)}${num('days','Days to maturity',365,0,3650)}${num('vol','Volatility · %',20,0,200,.1)}${num('rate','Rate · %',5,-10,30,.1)}${num('yield','Yield · %',0,-10,30,.1)}</div><div class="qtoolbar">${select('contract','Monte Carlo payoff',['european','asian','up-and-out'],'asian')}${num('barrier','Upper barrier · USD',130,.01,100000,.01)}${num('quote','IV quote · USD',10.45,0,10000,.01)}${select('spread','Position',Object.keys(templates),'Bull call spread')}</div><div class="qtoolbar">${select('view','Volatility surface',['Mesh','Heatmap'],'Mesh')}${num('rotation','Rotation · degrees',34,-180,180,1)}${num('zoom','Zoom · ×',1,.4,1.1,.1)}</div></form><p class="qerrors" role="status"></p><div class="qresults"></div>`;
+    `<form><div class="qtoolbar">${select('kind','European contract',['call','put'],'call')}${num('spot','Underlying · USD',100,1,10000,.01)}${num('strike','Strike · USD',100,20,10000,.01)}${num('days','Days to maturity',365,0,3650)}${num('vol','Volatility · %',20,0,200,.1)}${num('rate','Rate · %',5,-10,30,.1)}${num('yield','Yield · %',0,-10,30,.1)}</div><div class="qtoolbar">${select('contract','Monte Carlo payoff',['european','asian','up-and-out'],'asian')}${num('barrier','Upper barrier · USD',130,.01,100000,.01)}${num('quote','IV quote · USD',10.45,0,10000,.01)}${select('spread','Position',Object.keys(templates),'Bull call spread')}<span class="qcalendar-controls" hidden>${num('extraDays','Far leg · extra days',90,1,3650)}${num('calendarSpot','Spot at near expiry',100,0,10000,.01)}</span></div><div class="qtoolbar">${select('view','Volatility surface',['Mesh','Heatmap'],'Mesh')}${num('rotation','Rotation · degrees',34,-180,180,1)}${num('zoom','Zoom · ×',1,.4,1.1,.1)}${num('skew','Smile skew',-.14,-.5,.5,.01)}${select('tenor','Inspect tenor · years',tenors.map(String),'0.5')}${select('node','Inspect strike / spot',moneyness.map(String),'1')}${select('mask','Node availability',['Complete grid','Missing central quote','Missing long-dated wing'],'Complete grid')}</div></form><p class="qerrors" role="status"></p><div class="qresults"></div>`;
   forms(root,values=>{
     const o={s:+values.spot,k:+values.strike,t:+values.days/365,r:+values.rate/100,q:+values.yield/100,v:+values.vol/100,kind:values.kind};
     const model=bsm(o), mc=monteCarlo(o,values.contract,1000,32,42,+values.barrier);
     let iv;
     try{iv=pct(impliedVol(o,+values.quote));}catch{iv='Outside solver domain';}
     function treePrice(american){try{return fmt(tree(o,256,american),4);}catch{return 'Outside tree domain';}}
+    const isCalendar=values.spread==='Call calendar';
+    root.querySelector('.qcalendar-controls').hidden=!isCalendar;
+    const calendar=isCalendar?calendarPosition(o,+values.extraDays/365,+values.calendarSpot):null;
     const legs=templates[values.spread].map(([kind,offset,units])=>{
       const k=kind==='future'?futures(o):o.k+offset,premium=kind==='future'?0:bsm({...o,k,kind}).price;
       return {kind,k,units,premium};
@@ -160,17 +176,33 @@ function derivatives(root){
     }
     const limits=payoffLimits(legs),xs=Array.from({length:101},(_,i)=>Math.max(0,o.k*.4+i*o.k*.012));
     const payoffText=x=>x===Infinity?'Unbounded upside':x===-Infinity?'Unbounded loss':fmt(x);
+    let position;
+    if(calendar){
+      const nearPnl=xs.map(s=>calendarPosition(o,+values.extraDays/365,s).pnl);
+      position=chart([{points:nearPnl}],'USD P&L at short expiry under constant input volatility. One far call repriced with residual time; one near call settled at intrinsic.',x=>fmt(x,0),[fmt(xs[0]),fmt(xs.at(-1))])+
+        table(['Leg','Contracts','Days at inception','Premium / unit'],[['Near call',-1,values.days,fmt(calendar.nearPremium,4)],['Far call',1,Number(values.days)+Number(values.extraDays),fmt(calendar.farPremium,4)]])+
+        metrics([['Far call value / unit',fmt(calendar.farValue,4)],['Short settlement / unit',fmt(calendar.shortSettlement,4)],['Residual over intrinsic / unit',fmt(calendar.residualTimeValue,4)],['Scenario P&L · USD',fmt(calendar.pnl)]])+
+        table(['Net initial debit · USD','Lower P&L '+(calendar.lowerExact?'limit':'bound'),'Upper P&L limit'],[[fmt(100*calendar.debit),payoffText(calendar.min),payoffText(calendar.max)]])+
+        '<p>The short call settles at the scenario spot. The long call retains '+values.extraDays+' calendar days. Premiums are paid at inception with zero financing. Tail bounds use the constant rate, yield and volatility assumptions. European call value minus intrinsic can be negative under carry.</p>'+
+        table(['Portfolio delta','Gamma','Theta / year','Vega / 1.00 vol','Rho / 1.00 rate'],[Object.values(calendar.greeks).map(x=>fmt(x,3))]);
+    }
     const pnl=chart([{points:xs.map(s=>payoff(legs,s))}],'Net expiration P&L in USD, using model premiums and a multiplier of 100.',x=>fmt(x,0),[fmt(xs[0]),fmt(xs.at(-1))]);
     root.querySelector('.qresults').innerHTML=section('Theoretical value',metrics([['European · USD/unit',fmt(model.price,4)],['American tree · USD/unit',treePrice(true)],['Implied volatility',iv]])+
       table(['Delta','Gamma','Theta / year','Vega / 1.00 vol','Rho / 1.00 rate'],[[model.delta,model.gamma,model.theta,model.vega,model.rho].map(x=>fmt(x,5))])+
       `<p>European tree, 256 steps: ${treePrice(false)} USD. Carry-implied futures price: ${fmt(futures(o),4)} USD. Constant volatility, continuously compounded rates and dividend yield. Price at expiry equals intrinsic value.</p>`)+
       section('Path-dependent valuation',metrics([['Monte Carlo · USD/unit',fmt(mc.price,4)],['Standard error',fmt(mc.se,4)],['Paths',fmt(mc.paths,0)]])+
       `<p class="qmeta">Approximate 95% interval [${fmt(mc.low,4)}, ${fmt(mc.high,4)}] · seed 42 · 32 equally spaced monitoring dates · independent antithetic pair means.</p><p>Asian contracts use the arithmetic average of the 32 post-inception fixings. The upper knockout includes inception and each fixing. Crossings between fixings are unobserved.</p>`)+
-      section(values.spread,pnl+table(['Leg','Contracts','Strike / delivery','Premium per unit'],legs.map(l=>[l.kind,l.units,fmt(l.k),fmt(l.premium,4)]))+
+      section(values.spread,position??(pnl+table(['Leg','Contracts','Strike / delivery','Premium per unit'],legs.map(l=>[l.kind,l.units,fmt(l.k),fmt(l.premium,4)]))+
       metrics([['Break-even spot',limits.roots.map(x=>fmt(x)).join(', ')||'—'],['Minimum P&L · USD',payoffText(limits.min)],['Maximum P&L · USD',payoffText(limits.max)]])+
-      table(['Portfolio delta','Gamma','Theta / year','Vega / 1.00 vol','Rho / 1.00 rate'],[Object.values(aggregate).map(x=>fmt(x,3))]))+
-      section('Volatility surface',surface(o,+values.rotation,values.view,+values.zoom)+
-      '<p>Hypothetical smile and term structure. Every grid node uses the same explicit formula. Angled faces join adjacent nodes for display. The surface has no calibrated quotes, extrapolation or arbitrage guarantee.</p>');
+      table(['Portfolio delta','Gamma','Theta / year','Vega / 1.00 vol','Rho / 1.00 rate'],[Object.values(aggregate).map(x=>fmt(x,3))])))+
+      section('Volatility surface',surface(o,+values.rotation,values.view,+values.zoom,+values.tenor,+values.skew,values.mask,+values.node)+
+      '<p>Hypothetical smile and term structure. Available nodes use an explicit formula. Masked observations remain missing in the mesh, heatmap and slice. The surface has no calibrated quotes, extrapolation or arbitrage guarantee.</p>');
+  });
+  root.addEventListener('click',e=>{
+    const node=e.target.closest('[data-tenor][data-strike]');if(!node)return;
+    const tenor=root.querySelector('[name=tenor]'),strike=root.querySelector('[name=node]');
+    tenor.value=node.dataset.tenor;strike.value=node.dataset.strike;
+    strike.dispatchEvent(new Event('input',{bubbles:true}));strike.focus();
   });
 }
 function riskOffice(root,raw){
@@ -191,7 +223,7 @@ function riskOffice(root,raw){
       table(['Position','Mark · USD','Value · USD'],[['USD cash','1.0000',fmt(cash)],['EUR spot',fmt(spot,4),fmt(units*spot)],['EUR call, 0.5 years',fmt(g.price,4),fmt(n*g.price)]])+
       `<p class="qmeta">Spot observation ${raw.at(-1)[0]} · K 1.05 USD/EUR · σ 15% · USD rate 3% · EUR yield 2%. All positions long. Gross and net marked invested value equal ${fmt(start-cash)} USD.</p>`)+
       section('One-observation loss',metrics([['Historical VaR · USD',fmt(start*measures.historicalVaR)],['Expected shortfall · USD',fmt(start*measures.expectedShortfall)],['Normal VaR · USD',fmt(start*measures.parametricVaR)]])+
-      `<p>Apply each of ${rtn.length} historical EUR/USD changes to today’s fixed hypothetical holdings at the sample endpoint. Reprice the call at fixed maturity and volatility. VaR uses a one-sided 95% threshold. Expected shortfall averages the worst 5% of sampled returns. Annualized scenario volatility is ${pct(measures.annualVol)}. The drawdown of constant-parameter historical marks is ${pct(peak.draw)}. Losses can exceed every scenario shown.</p>`)+
+      `<p>Apply each of ${rtn.length} historical EUR/USD changes to the fixed hypothetical holdings at the sample endpoint. Reprice the call at fixed maturity and volatility. VaR uses a one-sided 95% threshold. Expected shortfall averages the worst 5% of sampled returns. Annualized scenario volatility is ${pct(measures.annualVol)}. The drawdown of constant-parameter historical marks is ${pct(peak.draw)}. Losses can exceed every scenario shown.</p>`)+
       section('Shock analysis',metrics([['User scenario P&L · USD',fmt(stressed)],['Scenario value · USD',fmt(start+stressed)]])+
       table(['Scenario','Spot change','Vol / rate change (points)','Repriced P&L · USD'],scenarios.map(([label,p,v,r])=>[label,p+'%',v+' / '+r,fmt(shock(p,v,r))]))+
       table(['Position delta','Gamma','Theta / year','Vega / unit','Rho / unit'],[[units+n*g.delta,n*g.gamma,n*g.theta,n*g.vega,n*g.rho].map(v=>fmt(v,3))]));
