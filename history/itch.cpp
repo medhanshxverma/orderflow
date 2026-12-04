@@ -1,4 +1,5 @@
 // Streaming decoder for historical two-byte-length-prefixed Nasdaq ITCH 5.0.
+#include <algorithm>
 #include <array>
 #include <cstdint>
 #include <fstream>
@@ -10,6 +11,8 @@
 #include <string_view>
 #include <unordered_map>
 #include <unordered_set>
+#include <utility>
+#include <vector>
 
 namespace {
 using Id = std::uint64_t;
@@ -18,7 +21,8 @@ struct Event {
     char type{}, side{' '}, state{' '}, printable{' '};
     unsigned locate{};
     Id time{}, ref{}, new_ref{}, match{}, shares{}, price{};
-    std::string stock;
+    std::string stock, participant;
+    char primary_maker{' '}, maker_mode{' '};
     bool supported{true};
 };
 void check(bool ok, const char* why) {
@@ -29,13 +33,14 @@ Id integer(const unsigned char* p, unsigned n) {
     for (unsigned i = 0; i < n; ++i) value = value * 256 + p[i];
     return value;
 }
-std::string symbol(const unsigned char* p) {
-    std::string s(reinterpret_cast<const char*>(p), 8);
+std::string ascii_field(const unsigned char* p, unsigned length) {
+    std::string s(reinterpret_cast<const char*>(p), length);
     while (!s.empty() && s.back() == ' ') s.pop_back();
-    check(!s.empty(), "empty stock symbol");
-    for (unsigned char c : s) check(c >= 32 && c <= 126, "nonprintable symbol");
+    check(!s.empty(), "empty text field");
+    for (unsigned char c : s) check(c >= 32 && c <= 126, "nonprintable text field");
     return s;
 }
+std::string symbol(const unsigned char* p) { return ascii_field(p,8); }
 constexpr std::size_t id_budget = 2'000'000;
 struct Book {
     std::unordered_map<Id, Order> orders;
@@ -45,9 +50,9 @@ struct Book {
     std::map<char, Id> counts, skipped;
     Id seq{};
     Event apply(const unsigned char* p, unsigned length) {
-        static const std::map<char,unsigned> sizes = {{'S',12},{'R',39},{'H',25},{'A',36},{'F',40},{'E',31},{'C',36},{'X',23},{'D',19},{'U',35},{'P',44},{'Q',40},{'B',19}};
+        static const std::map<char,unsigned> sizes = {{'S',12},{'R',39},{'H',25},{'Y',20},{'L',26},{'A',36},{'F',40},{'E',31},{'C',36},{'X',23},{'D',19},{'U',35},{'P',44},{'Q',40},{'B',19}};
         char k = static_cast<char>(p[0]);
-        check(k >= 'A' && k <= 'z', "nonprintable message type");
+        check((k >= 'A' && k <= 'Z') || (k >= 'a' && k <= 'z'), "invalid message type");
         auto fmt = sizes.find(k);
         if (fmt != sizes.end()) check(length == fmt->second, "incorrect message length");
         Event e; e.type = k;
@@ -65,6 +70,22 @@ struct Book {
                 states[e.locate] = e.state;
             }
             return e;
+        }
+        if (k == 'Y' || k == 'L') {
+            const auto transmitted = symbol(p + (k == 'L' ? 15 : 11));
+            check(e.stock.empty() || e.stock == transmitted, "directory symbol mismatch");
+            e.stock = transmitted;
+            if (k == 'Y') {
+                e.state = p[19];
+                check(std::string_view("012").find(e.state) != std::string_view::npos, "invalid Reg SHO action");
+            } else {
+                e.participant = ascii_field(p+11,4); e.primary_maker = p[23];
+                e.maker_mode = p[24]; e.state = p[25];
+                check(e.primary_maker == 'Y' || e.primary_maker == 'N', "invalid primary maker flag");
+                check(std::string_view("NPSRL").find(e.maker_mode) != std::string_view::npos, "invalid maker mode");
+                check(std::string_view("AEWSD").find(e.state) != std::string_view::npos, "invalid participant state");
+            }
+            return e; // Neither message mutates displayed resting orders.
         }
         if (k == 'B') { e.match = integer(p+11,8); return e; } // Bust notice affects tape, not displayed depth.
         if (k == 'Q') { e.shares = integer(p+11,8); e.stock = symbol(p+19); e.price = integer(p+27,4); e.match = integer(p+31,8); return e; }
@@ -105,6 +126,25 @@ struct Book {
         return e;
     }
 };
+// A local validation stream. Return sorted records for exact comparison to a second decoder.
+void write_checkpoint(const Book& book, const std::unordered_set<std::string>& selected) {
+    std::vector<std::pair<Id,Order>> records;
+    for (const auto& [id,order] : book.orders) {
+        auto name = book.stocks.find(order.locate);
+        if (name != book.stocks.end() && selected.contains(name->second))
+            records.emplace_back(id,order);
+    }
+    std::sort(records.begin(),records.end(),[](const auto& a,const auto& b){ return a.first < b.first; });
+    std::cout << "{\"sequence\":" << book.seq << ",\"records\":[";
+    bool first=true;
+    for (const auto& [id,order] : records) {
+        if (!first) std::cout << ",";
+        first=false;
+        std::cout << "[" << std::quoted(book.stocks.at(order.locate)) << ",\"" << id
+                  << "\",\"" << order.side << "\"," << order.price << "," << order.shares << "]";
+    }
+    std::cout << "]}\n";
+}
 void write_counts(const std::map<char,Id>& counts) {
     bool first = true; std::cout << "{";
     for (auto [k,v] : counts) { if (!first) std::cout << ","; first = false; std::cout << std::quoted(std::string(1,k)) << ":" << v; }
@@ -113,8 +153,17 @@ void write_counts(const std::map<char,Id>& counts) {
 }
 
 int main(int argc, char** argv) {
-    if (argc < 2 || argc > 3 || (argc == 3 && std::string_view(argv[2]) != "--events")) {
-        std::cerr << "Usage: itch INPUT [--events]\n"; return 2;
+    bool output_events=false, strict=false;
+    std::unordered_set<std::string> symbols;
+    for (int i=2;i<argc;++i) {
+        const std::string_view arg=argv[i];
+        if (arg=="--events") output_events=true;
+        else if (arg=="--strict") strict=true;
+        else if (arg=="--check-symbol" && i+1<argc) symbols.insert(argv[++i]);
+        else {std::cerr << "Unknown or incomplete option\n"; return 2;}
+    }
+    if (argc<2 || symbols.size()>16 || (output_events && !symbols.empty())) {
+        std::cerr << "Usage: itch INPUT [--strict] [--events | --check-symbol SYMBOL ...]\n"; return 2;
     }
     Book book;
     std::uint64_t frame_no = 0;
@@ -129,15 +178,21 @@ int main(int argc, char** argv) {
             check(n >= 11 && n <= frame.size(),"invalid frame size");
             check(!!in.read(reinterpret_cast<char*>(frame.data()),n),"truncated frame body");
             const auto e = book.apply(frame.data(),n);
-            if (argc == 3) {
+            if (strict && !e.supported) throw std::runtime_error("unsupported message in strict mode");
+            if (!symbols.empty() && book.seq % 8192 == 0) write_checkpoint(book,symbols);
+            if (output_events) {
                 std::cout << "{\"sequence\":" << book.seq << ",\"type\":" << std::quoted(std::string(1,e.type))
                     << ",\"supported\":" << (e.supported?"true":"false") << ",\"locate\":" << e.locate << ",\"stock\":" << std::quoted(e.stock)
                     << ",\"ns\":" << e.time << ",\"ref\":\"" << e.ref << "\",\"newRef\":\"" << e.new_ref
                     << "\",\"side\":\"" << e.side << "\",\"quantity\":" << e.shares << ",\"price\":" << e.price
-                    << ",\"match\":\"" << e.match << "\",\"state\":\"" << e.state << "\",\"printable\":\"" << e.printable << "\"}\n";
+                    << ",\"match\":\"" << e.match << "\",\"state\":\"" << e.state << "\",\"printable\":\"" << e.printable << "\"";
+                if (e.type=='L') std::cout << ",\"participant\":" << std::quoted(e.participant)
+                    << ",\"primaryMaker\":\"" << e.primary_maker << "\",\"makerMode\":\"" << e.maker_mode << "\"";
+                std::cout << "}\n";
             }
         }
-        if (argc == 2) {
+        if (!symbols.empty() && (book.seq % 8192 != 0 || book.seq == 0)) write_checkpoint(book,symbols);
+        if (!output_events && symbols.empty()) {
             std::cout << "{\"frames\":" << book.seq << ",\"openOrders\":" << book.orders.size() << ",\"counts\":";
             write_counts(book.counts); std::cout << ",\"unsupported\":"; write_counts(book.skipped); std::cout << "}\n";
         }

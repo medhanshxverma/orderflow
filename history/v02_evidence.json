@@ -1,0 +1,303 @@
+{
+  "aaplLayerComparison": {
+    "alignedInstants": 69444,
+    "asOfInstants": 11577,
+    "stateMismatches": 0,
+    "topTenStatesCompared": 81021
+  },
+  "checkpointIntervalFrames": 8192,
+  "inputs": "v02_sources.json",
+  "lobster": {
+    "AAPL-10": {
+      "eligibleLevels": 8019132,
+      "levelMismatches": 0,
+      "levelsPerSide": 10,
+      "messageCounts": {
+        "1": 191015,
+        "2": 3260,
+        "3": 171126,
+        "4": 23658,
+        "5": 11332
+      },
+      "rows": 400391,
+      "rowsWithMismatch": 0,
+      "subNanosecondSourceRows": 0
+    },
+    "AAPL-30": {
+      "eligibleLevels": 5199101,
+      "levelMismatches": 0,
+      "levelsPerSide": 30,
+      "messageCounts": {
+        "1": 41556,
+        "2": 467,
+        "3": 38325,
+        "4": 4067,
+        "5": 2201
+      },
+      "rows": 86616,
+      "rowsWithMismatch": 0,
+      "subNanosecondSourceRows": 1
+    },
+    "AMZN-10": {
+      "eligibleLevels": 5397384,
+      "levelMismatches": 0,
+      "levelsPerSide": 10,
+      "messageCounts": {
+        "1": 131954,
+        "2": 2917,
+        "3": 123458,
+        "4": 8974,
+        "5": 2445
+      },
+      "rows": 269748,
+      "rowsWithMismatch": 0,
+      "subNanosecondSourceRows": 2
+    },
+    "GOOG-10": {
+      "eligibleLevels": 2962213,
+      "levelMismatches": 0,
+      "levelsPerSide": 10,
+      "messageCounts": {
+        "1": 71258,
+        "2": 19,
+        "3": 64961,
+        "4": 7765,
+        "5": 3913
+      },
+      "rows": 147916,
+      "rowsWithMismatch": 0,
+      "subNanosecondSourceRows": 0
+    },
+    "INTC-10": {
+      "eligibleLevels": 12484339,
+      "levelMismatches": 0,
+      "levelsPerSide": 10,
+      "messageCounts": {
+        "1": 304790,
+        "2": 8028,
+        "3": 278739,
+        "4": 28924,
+        "5": 3559
+      },
+      "rows": 624040,
+      "rowsWithMismatch": 0,
+      "subNanosecondSourceRows": 5
+    },
+    "MSFT-10": {
+      "eligibleLevels": 13378896,
+      "levelMismatches": 0,
+      "levelsPerSide": 10,
+      "messageCounts": {
+        "1": 329566,
+        "2": 5602,
+        "3": 300183,
+        "4": 29798,
+        "5": 3616
+      },
+      "rows": 668765,
+      "rowsWithMismatch": 0,
+      "subNanosecondSourceRows": 3
+    },
+    "SPY-30": {
+      "eligibleLevels": 69162723,
+      "levelMismatches": 0,
+      "levelsPerSide": 30,
+      "messageCounts": {
+        "1": 572025,
+        "2": 2169,
+        "3": 544089,
+        "4": 33207,
+        "5": 1203
+      },
+      "rows": 1152693,
+      "rowsWithMismatch": 0,
+      "subNanosecondSourceRows": 8
+    }
+  },
+  "nasdaq": {
+    "2019-03-27": {
+      "counts": {
+        "A": 202691,
+        "D": 197516,
+        "E": 217,
+        "F": 25,
+        "H": 8711,
+        "L": 193195,
+        "P": 31,
+        "R": 8712,
+        "S": 2,
+        "U": 31713,
+        "X": 74919,
+        "Y": 8711
+      },
+      "frames": 726443,
+      "independent": {
+        "bySymbol": {
+          "AAPL": {
+            "depthCellsCompared": 1739,
+            "displayEvents": 684,
+            "orderRecordsCompared": 1903
+          },
+          "AMZN": {
+            "depthCellsCompared": 989,
+            "displayEvents": 230,
+            "orderRecordsCompared": 989
+          },
+          "GOOG": {
+            "depthCellsCompared": 106,
+            "displayEvents": 45,
+            "orderRecordsCompared": 106
+          },
+          "INTC": {
+            "depthCellsCompared": 0,
+            "displayEvents": 0,
+            "orderRecordsCompared": 0
+          },
+          "MSFT": {
+            "depthCellsCompared": 383,
+            "displayEvents": 21,
+            "orderRecordsCompared": 383
+          },
+          "SPY": {
+            "depthCellsCompared": 1513,
+            "displayEvents": 2928,
+            "orderRecordsCompared": 1774
+          }
+        },
+        "checkpoints": 89,
+        "depthCellMismatches": 0,
+        "firstFrameMinuteET": "03:02",
+        "frames": 726443,
+        "lastFrameMinuteET": "04:13",
+        "orderRecordMismatches": 0,
+        "unmatchedSelectedReferences": 0
+      },
+      "nativeUnmatchedReferences": 0,
+      "openOrders": 5103,
+      "unsupported": {}
+    },
+    "2019-07-30": {
+      "counts": {
+        "A": 209067,
+        "D": 198108,
+        "E": 433,
+        "F": 27,
+        "H": 8849,
+        "L": 210624,
+        "P": 21,
+        "R": 8849,
+        "S": 2,
+        "U": 20616,
+        "X": 47117,
+        "Y": 8849
+      },
+      "frames": 712562,
+      "independent": {
+        "bySymbol": {
+          "AAPL": {
+            "depthCellsCompared": 2508,
+            "displayEvents": 419,
+            "orderRecordsCompared": 2751
+          },
+          "AMZN": {
+            "depthCellsCompared": 1329,
+            "displayEvents": 413,
+            "orderRecordsCompared": 1399
+          },
+          "GOOG": {
+            "depthCellsCompared": 1361,
+            "displayEvents": 978,
+            "orderRecordsCompared": 1598
+          },
+          "INTC": {
+            "depthCellsCompared": 459,
+            "displayEvents": 8,
+            "orderRecordsCompared": 459
+          },
+          "MSFT": {
+            "depthCellsCompared": 1509,
+            "displayEvents": 279,
+            "orderRecordsCompared": 1570
+          },
+          "SPY": {
+            "depthCellsCompared": 1724,
+            "displayEvents": 3666,
+            "orderRecordsCompared": 2029
+          }
+        },
+        "checkpoints": 87,
+        "depthCellMismatches": 0,
+        "firstFrameMinuteET": "03:02",
+        "frames": 712562,
+        "lastFrameMinuteET": "04:25",
+        "orderRecordMismatches": 0,
+        "unmatchedSelectedReferences": 0
+      },
+      "nativeUnmatchedReferences": 0,
+      "openOrders": 10771,
+      "unsupported": {}
+    },
+    "2020-01-30": {
+      "counts": {
+        "A": 190581,
+        "D": 182713,
+        "E": 1575,
+        "F": 42,
+        "H": 8905,
+        "L": 216704,
+        "P": 265,
+        "R": 8915,
+        "S": 2,
+        "U": 22087,
+        "X": 67971,
+        "Y": 8906
+      },
+      "frames": 708666,
+      "independent": {
+        "bySymbol": {
+          "AAPL": {
+            "depthCellsCompared": 3102,
+            "displayEvents": 736,
+            "orderRecordsCompared": 3710
+          },
+          "AMZN": {
+            "depthCellsCompared": 1819,
+            "displayEvents": 455,
+            "orderRecordsCompared": 2125
+          },
+          "GOOG": {
+            "depthCellsCompared": 663,
+            "displayEvents": 28,
+            "orderRecordsCompared": 663
+          },
+          "INTC": {
+            "depthCellsCompared": 317,
+            "displayEvents": 25,
+            "orderRecordsCompared": 322
+          },
+          "MSFT": {
+            "depthCellsCompared": 2768,
+            "displayEvents": 975,
+            "orderRecordsCompared": 3681
+          },
+          "SPY": {
+            "depthCellsCompared": 1297,
+            "displayEvents": 9312,
+            "orderRecordsCompared": 1641
+          }
+        },
+        "checkpoints": 87,
+        "depthCellMismatches": 0,
+        "firstFrameMinuteET": "03:02",
+        "frames": 708666,
+        "lastFrameMinuteET": "04:11",
+        "orderRecordMismatches": 0,
+        "unmatchedSelectedReferences": 0
+      },
+      "nativeUnmatchedReferences": 0,
+      "openOrders": 7164,
+      "unsupported": {}
+    }
+  },
+  "schemaVersion": 2
+}

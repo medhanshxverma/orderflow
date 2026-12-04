@@ -38,7 +38,8 @@ def lobster_tape(archive, dest, offset, limit):
         trade = None
         if kind in ("execution","hidden","cross") and event["price"] > 0 and event["quantity"] > 0:
             trade = {"price":event["price"],"quantity":event["quantity"]}
-        frames.append(dict(index=len(frames), sourceRow=index+1, t=(event["ns"]-t0)/1e6, sessionNs=event["ns"], kind=kind,
+        frames.append(dict(**({"sourceSeconds": event["sourceSeconds"]} if "sourceSeconds" in event else {}),
+                           index=len(frames), sourceRow=index+1, t=(event["ns"]-t0)/1e6, sessionNs=event["ns"], kind=kind,
                            side={1:"bid",-1:"ask"}.get(event["direction"]) if kind not in ("cross","halt") else None,
                            price=event["price"] if event["price"]>0 else None, quantity=event["quantity"], trade=trade,
                            orderRef=event["orderRef"] if event["orderRef"] != "0" else None,
@@ -52,7 +53,7 @@ def itch_tape(binary, executable, symbol, dest, offset, limit):
     observed = 0
     kinds = {"A":"add","F":"add","U":"replace","D":"delete","X":"cancel","E":"execution",
              "C":"execution","P":"hidden","Q":"cross","H":"state"}
-    with subprocess.Popen([str(executable.resolve()),str(binary),"--events"],stdout=subprocess.PIPE,text=True) as parser:
+    with subprocess.Popen([str(executable.resolve()),str(binary),"--events","--strict"],stdout=subprocess.PIPE,text=True) as parser:
         try:
             for line in parser.stdout:
                 event = json.loads(line)

@@ -6,6 +6,9 @@ import subprocess
 import tempfile
 import unittest
 import zipfile
+from independent_depth import compare_checkpoint, verify_itch, compare_lobster_layers
+from v02_study import framed_prefix
+import gzip
 from generate import generate
 from lobster import depth, message, compare, process
 from local_replay import itch_tape, lobster_tape
@@ -72,6 +75,47 @@ class Itch(unittest.TestCase):
                 result=self.run_input(data); self.assertEqual(result.returncode,1);self.assertIn("frame",result.stderr)
                 self.assertNotIn("Sanitizer",result.stderr)
 
+    def test_administrative_fields_and_unsupported_modes(self):
+        directory = frame("R", STOCK + b" " * 20)
+        flags = frame("Y", STOCK + b"2") + frame("L", b"ABCD" + STOCK + b"NSA")
+        output = self.run_input(directory + add() + flags, "--events", "--strict")
+        self.assertEqual(output.returncode, 0, output.stderr)
+        _, _, sho, maker = [json.loads(line) for line in output.stdout.splitlines()]
+        self.assertEqual(sho["state"], "2")
+        self.assertEqual((maker["participant"], maker["primaryMaker"], maker["makerMode"], maker["state"]),
+                         ("ABCD", "N", "S", "A"))
+        self.assertEqual(json.loads(self.run_input(directory + add() + flags).stdout)["openOrders"], 1)
+        for raw in (frame("Y", STOCK+b"3"), frame("L", b"ABCD"+STOCK+b"QNA"),
+                    frame("L", b"ABCD"+STOCK+b"NXA"), frame("L", b"ABCD"+STOCK+b"YNX"),
+                    frame("L", b"    "+STOCK+b"YNA"), frame("Y", b"OTHER   "+b"0"), frame("L", b"")):
+            with self.subTest(raw=raw):
+                self.assertEqual(self.run_input(directory+raw, "--strict").returncode, 1)
+        unsupported = frame("J", b" " * 7)
+        self.assertFalse(json.loads(self.run_input(unsupported, "--events").stdout)["supported"])
+        self.assertIn("frame 1: unsupported", self.run_input(unsupported, "--strict").stderr)
+
+    def test_independent_selected_checkpoints(self):
+        raw = frame("R", STOCK+b" "*20) + add() + frame("Y", STOCK+b"0")
+        path = self.root / "synthetic-prefix.itch"
+        path.write_bytes(raw)
+        stats = verify_itch(path, self.bin, ("SIM",))
+        self.assertEqual(stats["orderRecordMismatches"], 0)
+        self.assertEqual(stats["depthCellMismatches"], 0)
+        self.assertEqual(stats["bySymbol"]["SIM"]["depthCellsCompared"], 1)
+        broken = {"sequence": 3, "records": [["SIM", "1", "B", 10000, 9]]}
+        compare_checkpoint({1: ("SIM", "B", 10000, 10)}, broken, 3, ("SIM",), stats)
+        self.assertEqual((stats["orderRecordMismatches"], stats["depthCellMismatches"]), (1, 1))
+        prefix, remainder = framed_prefix(gzip.compress(raw + frame("D", u8(1))[:5]))
+        self.assertEqual((prefix, remainder), (raw, 5))
+
+    def test_local_itch_export_rejects_unsupported_earlier_frame(self):
+        path = self.root/"unsupported.itch"
+        path.write_bytes(frame("R", STOCK+b" "*20) + frame("J", b" "*7) + add())
+        dest = self.root/"unsupported-replay.json"
+        with self.assertRaisesRegex(ValueError, "rejected"):
+            itch_tape(path, self.bin, "SIM", dest, 0, 1)
+        self.assertFalse(dest.exists())
+
     def test_extreme_fields(self):
         r=self.run_input(add(ref=2**64-1,qty=2**32-1,price=2**32-1),"--events")
         self.assertEqual(json.loads(r.stdout)["ref"],str(2**64-1))
@@ -104,6 +148,43 @@ class Samples(unittest.TestCase):
         self.assertEqual(compare(a,b,event,1),(2,0))
         event["quantity"]=8
         self.assertEqual(compare(a,b,event,1),(2,1))
+
+    def test_fractional_nanosecond_input(self):
+        fields = ["1.000000001004", "1", "7", "5", "10", "1"]
+        data = message(fields)
+        self.assertEqual(data["ns"], 1000000001)
+        self.assertEqual(data["sourceSeconds"], fields[0])
+        self.assertNotIn("sourceSeconds", message(["1.000000001"] + fields[1:]))
+        for invalid in ("NaN", "Inf", "-0.1", "86400", "1.0000000011"):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                message([invalid] + fields[1:])
+        with tempfile.TemporaryDirectory() as folder:
+            archive, out = Path(folder)/"fixture.zip", Path(folder)/"replay.json"
+            with zipfile.ZipFile(archive, "w") as z:
+                prefix = "SIM_2000-01-01_0_100_"
+                z.writestr(prefix+"message_1.csv", ",".join(fields) + "\n")
+                z.writestr(prefix+"orderbook_1.csv", "12,2,10,5\n")
+            self.assertEqual(process(archive)["subNanosecondSourceRows"], 1)
+            lobster_tape(archive, out, 0, 1)
+            self.assertEqual(json.loads(out.read_text())["frames"][0]["sourceSeconds"], fields[0])
+
+    def test_cross_layer_asof_and_repeated_timestamp(self):
+        with tempfile.TemporaryDirectory() as folder:
+            def fixture(name, states):
+                archive = Path(folder)/name
+                prefix = "SIM_2000-01-01_0_100_"
+                with zipfile.ZipFile(archive, "w") as z:
+                    z.writestr(prefix+"message_10.csv", "".join(f"{t},1,7,1,100,1\n" for t, _ in states))
+                    rows = []
+                    for _, qty in states:
+                        cells = [v for i in range(10) for v in (101+i, 1, 100-i, qty)]
+                        rows.append(",".join(map(str,cells))+"\n")
+                    z.writestr(prefix+"orderbook_10.csv", "".join(rows))
+                return archive
+            shallow = fixture("ten.zip", [(1,1), (1,2), (3,4)])
+            deep = fixture("deeper.zip", [(1,2), (2,2), (3,5)])
+            stats = compare_lobster_layers(shallow, deep)
+            self.assertEqual((stats["alignedInstants"], stats["asOfInstants"], stats["stateMismatches"]), (2,1,1))
 
     def test_pairing_and_local_export(self):
         with tempfile.TemporaryDirectory() as folder:

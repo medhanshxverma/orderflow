@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 2,
+  "retrievedOn": "2026-12-04",
+  "classification": "Private market-data validation. Publish counts and hashes only. No exchange or LOBSTER redistribution rights established.",
+  "zone": "America/New_York",
+  "priceScale": 10000,
+  "nasdaq": [
+    {
+      "date": "2019-03-27",
+      "url": "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/03272019.NASDAQ_ITCH50.gz",
+      "file": "2019-03-27.gz.part",
+      "archiveBytes": 5510131732,
+      "bytes": 8388608,
+      "sha256": "049162938f564c5bcfe7e0d10df0b8162e1d18d660b6047c060fb35712afb779",
+      "framedFile": "2019-03-27.itch",
+      "framedBytes": 21099606,
+      "framedSHA256": "bc7ca0d91751d205331fc51263ed41b3456b0b0aa2e6beb299eee19a9ff345f8",
+      "discardedTrailingBytes": 19
+    },
+    {
+      "date": "2019-07-30",
+      "url": "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/07302019.NASDAQ_ITCH50.gz",
+      "file": "2019-07-30.gz.part",
+      "archiveBytes": 3662140094,
+      "bytes": 8388608,
+      "sha256": "efeaa4515465a77b130256d4c3198d98a6c3ede79dcbe0ad5be507eab4f18bcb",
+      "framedFile": "2019-07-30.itch",
+      "framedBytes": 20755830,
+      "framedSHA256": "c639ba52e50e0007659e6ee47af5300bdc4dadc3cf97011019933bdc49b56482",
+      "discardedTrailingBytes": 12
+    },
+    {
+      "date": "2020-01-30",
+      "url": "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/01302020.NASDAQ_ITCH50.gz",
+      "file": "2020-01-30.gz.part",
+      "archiveBytes": 5597158940,
+      "bytes": 8388608,
+      "sha256": "be31bce73cfafb0772d28e7cf6c5ef6c9680921ad986c54cb4cb6d8e3e29044e",
+      "framedFile": "2020-01-30.itch",
+      "framedBytes": 20531096,
+      "framedSHA256": "066d7caeb037cbe6cae6b3dac83e4384f937b04a3d67756eb7ac6c3b86c6ee57",
+      "discardedTrailingBytes": 0
+    }
+  ],
+  "lobster": [
+    {
+      "symbol": "AAPL",
+      "levels": 10,
+      "date": "2012-06-21",
+      "sessionET": "09:30\u201316:00",
+      "url": "https://php.lobsterdata.com/info/sample/LOBSTER_SampleFile_AAPL_2012-06-21_10.zip",
+      "file": "AAPL-10.zip",
+      "bytes": 7318779,
+      "sha256": "326839316d67d7819ca0541ffdf73cdb044d6ae4105cce0ef9c615e8848e9d43"
+    },
+    {
+      "symbol": "AMZN",
+      "levels": 10,
+      "date": "2012-06-21",
+      "sessionET": "09:30\u201316:00",
+      "url": "https://php.lobsterdata.com/info/sample/LOBSTER_SampleFile_AMZN_2012-06-21_10.zip",
+      "file": "AMZN-10.zip",
+      "bytes": 4814504,
+      "sha256": "5cff62a609b27aef82285382ad646c4c2facc0a692a60bedda633de64c4aa54f"
+    },
+    {
+      "symbol": "GOOG",
+      "levels": 10,
+      "date": "2012-06-21",
+      "sessionET": "09:30\u201316:00",
+      "url": "https://php.lobsterdata.com/info/sample/LOBSTER_SampleFile_GOOG_2012-06-21_10.zip",
+      "file": "GOOG-10.zip",
+      "bytes": 2812466,
+      "sha256": "2fa66b61c7c4d4cd3f19180aaa7f5937a26355f81b2ac8e4a84e36550e8dde4a"
+    },
+    {
+      "symbol": "INTC",
+      "levels": 10,
+      "date": "2012-06-21",
+      "sessionET": "09:30\u201316:00",
+      "url": "https://php.lobsterdata.com/info/sample/LOBSTER_SampleFile_INTC_2012-06-21_10.zip",
+      "file": "INTC-10.zip",
+      "bytes": 8266754,
+      "sha256": "327121717467df0050654ba8a76e490d4dfe5a454a166294ace59b7e0877dff6"
+    },
+    {
+      "symbol": "MSFT",
+      "levels": 10,
+      "date": "2012-06-21",
+      "sessionET": "09:30\u201316:00",
+      "url": "https://php.lobsterdata.com/info/sample/LOBSTER_SampleFile_MSFT_2012-06-21_10.zip",
+      "file": "MSFT-10.zip",
+      "bytes": 8956947,
+      "sha256": "0825e00ec83cb8ac8b53fd1efb7f2138b7848659e625c49621ebd9b55757be4c"
+    },
+    {
+      "symbol": "AAPL",
+      "levels": 30,
+      "date": "2012-06-21",
+      "sessionET": "09:30\u201310:30",
+      "url": "https://php.lobsterdata.com/info/sample/LOBSTER_SampleFile_AAPL_2012-06-21_30.zip",
+      "file": "AAPL-30.zip",
+      "bytes": 2451183,
+      "sha256": "1a67be5d318c29a7462cf4a86f46d018c4235994cb2129bd553141e47ff0906b"
+    },
+    {
+      "symbol": "SPY",
+      "levels": 30,
+      "date": "2012-06-21",
+      "sessionET": "09:30\u201310:30",
+      "url": "https://php.lobsterdata.com/info/sample/LOBSTER_SampleFile_SPY_2012-06-21_30.zip",
+      "file": "SPY-30.zip",
+      "bytes": 18023905,
+      "sha256": "b71c9717cc94f41cb6e0259fa784aae5b6d1ca20d81101f615f0965168bec8be"
+    }
+  ],
+  "fi2010": {
+    "source": "73eb48d7-4dbc-4a10-a52a-da745b47a649",
+    "compressedPrefixBytesConsumed": 68354027,
+    "members": {
+      "Test_Dst_Auction_ZScore_CF_1.txt": {
+        "bytes": 107552074,
+        "crc32": "d28a5317",
+        "sha256": "5f7535c3b5021722c602de770296ae1ef5e8ce84f1f8bddfafc13807d0de2131"
+      },
+      "Test_Dst_Auction_ZScore_CF_2.txt": {
+        "bytes": 80388778,
+        "crc32": "d885a0cb",
+        "sha256": "8aba6f4a84dbddcbaecd074c1f51aa3a70f16ad4bd5ba06ab16a44e8ca5229de"
+      },
+      "Test_Dst_Auction_ZScore_CF_3.txt": {
+        "bytes": 103113066,
+        "crc32": "7165aaf4",
+        "sha256": "fc9070764152361433b4eb09fa2a96857b5313075bbc5c566c1993371057e7ea"
+      },
+      "Test_Dst_Auction_ZScore_CF_4.txt": {
+        "bytes": 98151962,
+        "crc32": "2c84b932",
+        "sha256": "56299307f4f0b8061d275696b6419a39d00c072ebb16f3c7bb704ecb2e979770"
+      },
+      "Test_Dst_Auction_ZScore_CF_5.txt": {
+        "bytes": 112651450,
+        "crc32": "9a823d65",
+        "sha256": "21bc9b6730322ccb0233a835ef3539c0b33ea75a57f5b98ec472986234e78175"
+      },
+      "Test_Dst_Auction_ZScore_CF_6.txt": {
+        "bytes": 107516314,
+        "crc32": "81e24e0b",
+        "sha256": "b55e626c9f046c381a50da9bbdf3a0a464293a76520a5368416cf0dc66680f45"
+      },
+      "Test_Dst_Auction_ZScore_CF_7.txt": {
+        "bytes": 142975930,
+        "crc32": "d4629cdb",
+        "sha256": "38ad0ddc7ac4a110483a7bc393394b273ae9dc605561e1b5233b175552ab7406"
+      },
+      "Test_Dst_Auction_ZScore_CF_8.txt": {
+        "bytes": 138155482,
+        "crc32": "4c1957a7",
+        "sha256": "bcf114c414dc3ec0519dece72d6a725b4f345110cab4ba0fc0c45ea11dabbabe"
+      },
+      "Test_Dst_Auction_ZScore_CF_9.txt": {
+        "bytes": 88804298,
+        "crc32": "2922dbda",
+        "sha256": "4f4f8dbd08896886473159521032a0ff650a758373f5cbb3372adebaa4a02267"
+      },
+      "Train_Dst_Auction_ZScore_CF_1.txt": {
+        "bytes": 112863626,
+        "crc32": "dc4f07e4",
+        "sha256": "0e8d275fa7217aa11e58a1b4045d1bd070fe0b4a05ed548520ef7c29ce57649f"
+      }
+    },
+    "catalogURL": "https://etsin.fairdata.fi/dataset/73eb48d7-4dbc-4a10-a52a-da745b47a649",
+    "variant": "Auction, ZScore, train day one plus nine official test members",
+    "license": "CC BY 4.0 per Fairdata catalog",
+    "authors": "Ntakaris, Magris, Kanniainen, Gabbouj and Iosifidis",
+    "archiveBytes": 1864361899
+  }
+}

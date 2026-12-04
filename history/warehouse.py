@@ -22,13 +22,13 @@ def export(tape_path, destination):
         with duckdb.connect(str(temp / "history.duckdb")) as db:
             db.execute("CREATE TABLE provenance(source VARCHAR, symbol VARCHAR, synthetic BOOLEAN, price_scale BIGINT)")
             db.execute("INSERT INTO provenance VALUES (?,?,?,?)", [tape["source"],tape["instrument"],tape["synthetic"],tape["priceScale"]])
-            db.execute("CREATE TABLE events(event_index INTEGER PRIMARY KEY, elapsed_ms DOUBLE, session_ns BIGINT, kind VARCHAR, side VARCHAR, price BIGINT, quantity BIGINT, source_row BIGINT, order_ref VARCHAR)")
+            db.execute("CREATE TABLE events(event_index INTEGER PRIMARY KEY, elapsed_ms DOUBLE, session_ns BIGINT, kind VARCHAR, side VARCHAR, price BIGINT, quantity BIGINT, source_row BIGINT, order_ref VARCHAR, source_seconds VARCHAR)")
             db.execute("CREATE TABLE depth(event_index INTEGER, side VARCHAR, level INTEGER, price BIGINT, shares BIGINT, PRIMARY KEY(event_index,side,level))")
             db.execute("BEGIN TRANSACTION")
             for index, frame in enumerate(tape["frames"]):
                 if frame["index"] != index:
                     raise ValueError("invalid event numbering")
-                db.execute("INSERT INTO events VALUES (?,?,?,?,?,?,?,?,?)", [index,frame["t"],frame.get("sessionNs"),frame["kind"],frame.get("side"),frame.get("price"),frame.get("quantity"),frame.get("sourceRow"),frame.get("orderRef")])
+                db.execute("INSERT INTO events VALUES (?,?,?,?,?,?,?,?,?,?)", [index,frame["t"],frame.get("sessionNs"),frame["kind"],frame.get("side"),frame.get("price"),frame.get("quantity"),frame.get("sourceRow"),frame.get("orderRef"),frame.get("sourceSeconds")])
                 for side in ("bids","asks"):
                     rows = [(index,side,l,p,q) for l,(p,q) in enumerate(frame[side],1)]
                     if rows: db.executemany("INSERT INTO depth VALUES (?,?,?,?,?)", rows)

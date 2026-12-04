@@ -40,13 +40,19 @@ def message(fields):
         seconds = Decimal(fields[0])
     except InvalidOperation as exc:
         raise ValueError("invalid seconds after midnight") from exc
-    ns = seconds * 1_000_000_000
-    if not ns.is_finite() or ns != ns.to_integral_value() or not 0 <= ns < 86_400_000_000_000:
+    if not seconds.is_finite() or not 0 <= seconds < 86400:
         raise ValueError("invalid seconds after midnight")
+    ns = seconds * 1_000_000_000
+    nominal = ns.to_integral_value()
+    # A few source CSV fields lie within 0.004 ns of a nominal integer timestamp.
+    # Keep their exact original text while adapting to the integer-ns replay clock.
+    if abs(ns - nominal) > Decimal("0.01") or nominal >= 86_400_000_000_000:
+        raise ValueError("timestamp outside documented nanosecond import tolerance")
     kind, ref, qty, price, direction = map(int, fields[1:])
     if kind not in range(1, 8) or (kind in range(1, 6) and (qty <= 0 or price <= 0 or direction not in (-1, 1))):
         raise ValueError("invalid message fields")
-    return {"ns": int(ns), "type": kind, "orderRef": str(ref), "quantity": qty, "price": price, "direction": direction}
+    exact_source = {"sourceSeconds": fields[0]} if nominal != ns else {}
+    return {**exact_source, "ns": int(nominal), "type": kind, "orderRef": str(ref), "quantity": qty, "price": price, "direction": direction}
 
 
 def visible(book, side, price, levels):
@@ -96,6 +102,8 @@ def process(archive, emit=False, collect=None, limit=None):
                     if a is None or b is None:
                         raise ValueError(f"unpaired row {index + 1}")
                     event, book = message(a), depth(b, levels)
+                    if "sourceSeconds" in event:
+                        stats["subNanosecondSourceRows"] += 1
                     if event["ns"] < last_time:
                         raise ValueError(f"backwards timestamp at row {index + 1}")
                     if prior is not None:
