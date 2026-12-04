@@ -1,4 +1,4 @@
-#include "../engine/book.hpp"
+#include "../engine/pool.hpp"
 #include "../engine/reference.hpp"
 #include <cstdlib>
 #include <iostream>
@@ -19,14 +19,14 @@ Command sample(std::mt19937& rng,int i,int& next,const std::vector<Order>& order
 int main(int argc,char**argv){
     int sessions=argc>1?std::atoi(argv[1]):1000;
     for(int seed=0;seed<sessions;++seed){
-        std::mt19937 gen(seed);Reference oracle;Book<> baseline;int next=1;
+        std::mt19937 gen(seed);Reference oracle;Book<> baseline;Book<PoolIndex> pool;int next=1;
         Command previous{};
         for(int i=1;i<=1000;i++){
             auto c=sample(gen,i,next,oracle.state());
             if(i%97==0)c=previous;
             if(i%131==0)c.cmd=previous.cmd;
-            auto ref=oracle.submit(c),actual=baseline.submit(c);
-            if(ref.result!=actual.result||ref.events!=actual.events||oracle.state()!=baseline.state()){
+            auto ref=oracle.submit(c),actual=baseline.submit(c),fast=pool.submit(c);
+            if(fast.result!=ref.result||fast.events!=ref.events||pool.state()!=oracle.state()||ref.result!=actual.result||ref.events!=actual.events||oracle.state()!=baseline.state()){
                 std::cerr<<"Mismatch seed "<<seed<<" at "<<i<<"\n";return 1;}
             previous=c;
         }
