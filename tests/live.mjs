@@ -15,6 +15,15 @@ try{
             await page.setViewportSize({width:390,height:844});await page.screenshot({path:dir+'/orderflow-mobile.png',fullPage:true});
             await page.goto(url+'#replay');await page.reload();await page.locator('[data-c="step"]').click();
             await page.setViewportSize({width:1440,height:1000});
+            await page.goto(url+'#quant');
+            const study=page.locator('.qv2');
+            await study.locator('summary').click();
+            await study.locator('.qv2out table').first().waitFor();
+            await study.scrollIntoViewIfNeeded();
+            await page.screenshot({path:dir+'/quant-study.png'});
+            await page.goto(url+'#engine');
+            await page.getByRole('heading',{name:'Keeping a book open'}).waitFor();
+            await page.screenshot({path:dir+'/engine-study.png'});
         }else{
             const card=page.getByRole('region',{name:'OrderFlow electronic markets laboratory'});
             await card.scrollIntoViewIfNeeded();const mini=card.frameLocator('iframe');

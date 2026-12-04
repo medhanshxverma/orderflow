@@ -58,6 +58,10 @@ export async function lab(){
 }
 export async function engine(){
     main.innerHTML=head('Engine room','Measuring the queue.','Compare native C++ queue implementations on identical command streams.')+'<section class="panel stack"><div class="formgrid"><label>Workload<select id="workload">'+['deep','aggressive','cancel','amend','sparse','mixed'].map(w=>'<option>'+w+'</option>').join('')+'</select></label><label>Commands per trial<select id="size"><option>10000</option><option>100000</option><option selected>1000000</option></select></label></div><div id="benchresult" aria-live="polite">Loading recorded trials…</div></section><div class="indexlinks"><a href="data/benchmark.json">Raw trial records</a><a href="'+repo+'/tree/main/perf">Scaling and serialization study</a><a href="data/runtimes.json">Native and WASM runs</a><a href="'+repo+'/blob/main/docs/BENCHMARKS.md">Methodology</a><a href="#network">Market Network</a></div>';
+    const streamStudy=document.createElement('section');
+    streamStudy.className='report';
+    streamStudy.innerHTML='<div><h2>Keeping a book open</h2><p>At 8,192 resting orders the continuous native matcher processed a median 7.85 million commands per second. Each of five trials kept the same book open for 262,144 cancellations and placements.</p><p>With 512 resting orders and the same reset schedule, the original matcher was faster. The study breaks out the cost of archival, slot reuse and repeated setup.</p></div><a href="'+repo+'/blob/main/docs/CONTINUOUS.md">Read the sustained-operation comparison</a>';
+    main.querySelector('.panel').before(streamStudy);
     const d=await (await fetch('data/benchmark.json')).json();if(!$('workload'))return;
     function draw(){
         const rows=d.runs.filter(r=>r.workload===$('workload').value && r.count===+$('size').value);
