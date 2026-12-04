@@ -24,7 +24,7 @@ function table(headers,rows){
 }
 function chart(series,caption,format=x=>fmt(x),ticks=[]){
   const values=series.flatMap(a=>a.points).filter(Number.isFinite),lo=Math.min(...values),hi=Math.max(...values),span=hi-lo||1;
-  const left=75,top=18,height=135,width=570,colors=['currentColor','#a97842','#818b81'];
+  const left=75,top=18,height=135,width=570,colors=['var(--ice)','var(--peach)','var(--lav)'];
   const paths=series.map(({points},k)=>{
     let drawing=false;
     const path=points.map((v,i)=>{
@@ -161,7 +161,7 @@ function surface(o,rotation,mode,scale,tenor,skew,mask,strike){
   const mesh=faces.map(({i,j,corners})=>{
     const x=(i-2.5)/3,y=(j-2)/2.5;
     return {depth:si*x+co*y,vol:vols[j][i],xy:corners.map(([x,y])=>point(x,y).join(',')).join(' ')};
-  }).sort((a,b)=>a.depth-b.depth).map(c=>`<polygon points="${c.xy}" fill="hsl(145 22% ${Math.min(85,Math.max(25,50+(c.vol-o.v)*400))}%)" stroke="currentColor" stroke-width="1.1"/>`).join('');
+  }).sort((a,b)=>a.depth-b.depth).map(c=>`<polygon points="${c.xy}" fill="color-mix(in srgb,var(--ice) ${Math.min(95,Math.max(5,50+(c.vol-o.v)*400))}%,var(--lav))" stroke="currentColor" stroke-width="1.1"/>`).join('');
   const dots=vols.map((row,j)=>row.map((v,i)=>{
     if(v===null)return '';
     const [x,y]=point(i,j),chosen=tenors[j]===tenor&&strikes[i]===strike;

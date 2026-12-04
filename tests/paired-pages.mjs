@@ -4,8 +4,8 @@ import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 const dest='build/paired', scores=[];
 mkdirSync(dest,{recursive:true});
-const ports={v1:8101,v2:8102};
-for(let trial=1;trial<=3;trial++)for(const edition of trial%2?['v1','v2']:['v2','v1'])for(const site of ['orderflow','portfolio']){
+const ports={previous:8101,orbit:8102};
+for(let trial=1;trial<=3;trial++)for(const edition of trial%2?['previous','orbit']:['orbit','previous'])for(const site of ['orderflow','portfolio']){
     const url='http://127.0.0.1:'+ports[edition]+'/'+site+'/';
     const path=dest+'/'+[edition,site,trial].join('-')+'.json';
     const proc=spawnSync('node_modules/.bin/lighthouse',[url,'--quiet','--only-categories=performance,accessibility','--chrome-flags=--headless --no-sandbox --disable-dev-shm-usage','--output=json','--output-path='+path],{stdio:'inherit'});
@@ -20,7 +20,7 @@ for(let trial=1;trial<=3;trial++)for(const edition of trial%2?['v1','v2']:['v2',
 }
 const browser=await chromium.launch(), probes=[];
 try{
-for(const edition of ['v1','v2'])for(const site of ['orderflow','portfolio']){
+for(const edition of ['previous','orbit'])for(const site of ['orderflow','portfolio']){
     const page=await browser.newPage({viewport:{width:390,height:844}});
     const requests=[],workers=[];
     page.on('request',r=>requests.push(r.url()));
@@ -32,7 +32,7 @@ for(const edition of ['v1','v2'])for(const site of ['orderflow','portfolio']){
         const iframe=page.locator('iframe[title="OrderFlow miniature matching engine"]');
         await iframe.scrollIntoViewIfNeeded();root=iframe.contentFrame();
     }
-    const action=root.locator(site==='portfolio'?'#consume':'#quick');
+    const orbit=site==='orderflow'&&edition==='orbit';const action=root.locator(site==='portfolio'?'#consume':orbit?'.hero-actions .primary':'#quick');
     await action.waitFor();
     await page.waitForTimeout(500);
     const target=site==='portfolio'?page.frames().find(f=>f.url().endsWith('mini.html')):page.mainFrame();
@@ -40,9 +40,10 @@ for(const edition of ['v1','v2'])for(const site of ['orderflow','portfolio']){
     const before={workers:[...workers],wasm:requests.filter(x=>x.endsWith('.wasm')).length,resources,elapsedMs:Date.now()-start};
     const at=Date.now();await action.click();
     if(site==='portfolio')await root.getByText('Filled 12 against #41.').waitFor();
+    else if(orbit){await page.locator('[data-action=step]').click();await page.waitForFunction(()=>document.querySelector('#orbit-clock')?.textContent.includes('step 201'));await page.goto('http://127.0.0.1:'+ports[edition]+'/orderflow/#orbit-floor');await page.locator('[data-opt=type]').selectOption('market');await page.locator('#human-ticket button').click();await page.locator('#send-human').click();await page.getByText('Instruction delivered through the simulation scheduler.').waitFor();}
     else await page.waitForFunction(()=>document.querySelector('#caption')?.textContent.includes('Bought 12'));
     const firstFillMs=Date.now()-at;
-    if(edition==='v2'){assert.equal(before.workers.length,0);assert.equal(before.wasm,0);}
+    if(edition==='orbit'){assert.equal(before.workers.length,0);assert.equal(before.wasm,0);}
     // Measure fresh compile/instantiate independently of the end-to-end interaction.
     const moduleCost=await target.evaluate(async()=>{
         const bytes=await (await fetch('assets/matcher.wasm')).arrayBuffer();

@@ -9,8 +9,8 @@ try{
     for(const name of ['orderflow','portfolio']){
         const url=base+name+'/';const r=await page.goto(url);assert.equal(r.status(),200);
         if(name==='orderflow'){
-            await page.waitForSelector('#diagram [data-order]');await page.screenshot({path:dir+'/orderflow-desktop.png'});
-            await page.click('#quick');await page.waitForFunction(()=>document.querySelector('#caption')?.textContent.includes('Bought 12'));
+            await page.waitForSelector('.hero-network .orbit-scene');await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:dir+'/orderflow-desktop.png'});
+            await page.click('.hero-actions .primary');await page.locator('[data-action=step]').click();await page.waitForFunction(()=>document.querySelector('#orbit-clock')?.textContent.includes('step 201'));await page.screenshot({path:dir+'/theatre-desktop.png'});await page.goto(url+'#overview');
             await page.setViewportSize({width:320,height:800});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
             await page.setViewportSize({width:390,height:844});await page.screenshot({path:dir+'/orderflow-mobile.png',fullPage:true});
             await page.goto(url+'#replay');await page.reload();await page.locator('[data-c="step"]').click();

@@ -16,7 +16,10 @@ export function orbitScene(v,{participant='',venue='OFX',detail=1,category='',pa
  const events=v.events??[],all=v.participants??[],venues=v.venues??[];
  const placed=all.map((p,i)=>({p,i,xy:pos([193,30,222,329,74,152,270,5,119,308][i%10]+pan,[263,293,202,185,266,208,249,295,276,300][i%10])})).filter(({p})=>detail<3||!category||p.role===category||p.id===participant);
  const centers=new Map(venues.map((p,i)=>[p.id,i===0?[340,211]:pos(i===1?159:345,134)]));
- const points=new Map([...placed.map(({p,xy})=>[p.id,xy]),...centers]);
+ const channels=['router','consolidator','clearing','auction','publisher','reference-process'];
+ const observed=new Set(events.flatMap(e=>[e.source,e.destination]));
+ const relays=channels.map((id,i)=>[id,pos([235,58,102,184,316,16][i]+pan,[138,192,137,113,260,225][i])]).filter(([id])=>observed.has(id));
+ const points=new Map([...placed.map(({p,xy})=>[p.id,xy]),...centers,...relays]);
  const links=new Map();
  for(const e of events){
    let a=e.source,b=e.destination;
@@ -32,10 +35,10 @@ export function orbitScene(v,{participant='',venue='OFX',detail=1,category='',pa
  const paths=ranked.map(({a,b,e},i)=>{
    const [x,y]=points.get(a),[u,w]=points.get(b),k=centers.has(a)?.17:-.17;
    const d='M'+x+' '+y+' Q'+((x+u)/2+(w-y)*k)+' '+((y+w)/2-(u-x)*k)+' '+u+' '+w;
-   const active=participant?(a===participant||b===participant):i>=ranked.length-4;
+   const active=participant?(a===participant||b===participant):i>=ranked.length-6;
    const list=events.filter(ev=>(ev.source===a&&ev.destination===b)||(ev.participantId===a&&ev.venueId===b)).slice(-2);
    list.forEach((m,j)=>{const t=.27+.20*j+(i%4)*.071,f=1-t,cx=(x+u)/2+(w-y)*k,cy=(y+w)/2-(u-x)*k;
-    marks.push('<circle data-ev="'+safe(m.eventId)+'" cx="'+(f*f*x+2*t*f*cx+t*t*u)+'" cy="'+(f*f*y+2*t*f*cy+t*t*w)+'" r="'+(active?3.7:2.5)+'" fill="'+inks[(i+j)%5]+'" opacity=".86"><title>'+safe(m.eventType+' · '+m.eventId)+'</title></circle>');});
+    marks.push('<circle data-ev="'+safe(m.eventId)+'" cx="'+(f*f*x+2*t*f*cx+t*t*u)+'" cy="'+(f*f*y+2*t*f*cy+t*t*w)+'" r="'+(active?4.5:3.2)+'" fill="'+inks[(i+j)%5]+'" opacity=".86"><title>'+safe(m.eventType+' · '+m.eventId)+'</title></circle>');});
    return '<path d="'+d+'" fill="none" stroke="'+(active?inks[i%3]:'var(--orbit-line)')+'" stroke-width="'+(active?2.4:1.2)+'" opacity="'+(active?.93:.75)+'"><title>'+safe(e.eventId+' · '+e.eventType)+'</title></path>';
  }).join('');
  const node=placed.map(({p,i,xy:[x,y]})=>{
@@ -44,8 +47,9 @@ export function orbitScene(v,{participant='',venue='OFX',detail=1,category='',pa
    const r=6+Math.min(6,Math.sqrt(count)/2);
    return '<g class="orb-target" data-part="'+safe(p.id)+'" tabindex="0" role="button" aria-label="Inspect '+safe(p.id)+'"><title>'+safe(p.id+' · '+p.role+' · '+count+' events')+'</title><circle class="orb-hit" cx="'+x+'" cy="'+y+'" r="18"/><g fill="'+inks[group]+'">'+roleShape(group,x,y,r)+'</g>'+((detail>1||p.id===participant||i===0||i===6)?'<text x="'+x+'" y="'+(y+(y<200?-19:24))+'" class="orbit-label" text-anchor="middle">'+safe(p.id)+'</text>':'')+'</g>';
  }).join('');
+ const stations=relays.map(([id,[x,y]])=>'<g><title>'+safe(id)+' · recorded message endpoint</title><circle cx="'+x+'" cy="'+y+'" r="5" fill="var(--paper)" stroke="var(--lav)" stroke-width="1.7"/>'+(detail>=2?'<text x="'+x+'" y="'+(y-10)+'" class="orbit-label" text-anchor="middle">'+safe(id)+'</text>':'')+'</g>').join('');
  const hubs=[...centers].map(([id,[x,y]],i)=>'<g data-venue="'+safe(id)+'" class="orb-target" tabindex="0" role="button" aria-label="Inspect venue '+safe(id)+'"><circle cx="'+x+'" cy="'+y+'" r="'+(i?17:54)+'" fill="var(--panel)" stroke="'+(i?'var(--orbit-line)':'var(--ice)')+'" stroke-width="'+(i?1.6:2.7)+'"/>'+(i?'':'<circle cx="340" cy="211" r="43" fill="none" stroke="var(--ice)" opacity=".48"/><text x="340" y="206" class="hub-cap" text-anchor="middle">EXCHANGE</text>')+'<text text-anchor="middle" class="'+(i?'orbit-label':'hub-type')+'" x="'+x+'" y="'+(y+(i?4:20))+'">'+safe(id)+'</text></g>').join('');
- return '<svg class="orbit-scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" role="group" aria-label="Synthetic market network. Select a participant or venue to inspect its recorded activity.">'+ring+paths+marks.join('')+node+hubs+'</svg>';
+ return '<svg class="orbit-scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" role="group" aria-label="Synthetic market network. Select a participant or venue to inspect its recorded activity.">'+ring+paths+marks.join('')+stations+node+hubs+'</svg>';
 }
 export function rows(headers,body){
  return '<div class="orbit-scroll"><table><thead><tr>'+headers.map(h=>'<th scope="col">'+safe(h)+'</th>').join('')+'</tr></thead><tbody>'+body.map(r=>'<tr>'+r.map(x=>'<td>'+safe(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';

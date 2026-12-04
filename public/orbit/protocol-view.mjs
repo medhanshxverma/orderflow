@@ -97,11 +97,16 @@ function inspector(main,data) {
       summary.textContent=key+' · '+val+' · '+n+' byte'+(n===1?'':'s')+' at offset '+offset;
     }
     const selector=choose('Highlight field',p.fields.map(([name,offset,length],i)=>[String(i),name+' · '+offset+' + '+length]),String(field),v=>highlight(Number(v)));
+    const fieldCells=p.fields.map(([name,offset,width,value],i)=>{
+      const b=el('button',name);b.type='button';b.className='pl-field';
+      b.addEventListener('click',()=>{selector.querySelector('select').value=String(i);highlight(i)});
+      return [b,offset,width,value];
+    });
     const ordered=p.order==null?[]:data.packets.filter(q=>q.scope===p.scope&&String(q.order)===String(p.order));
     const chain=p.command==null?[]:data.packets.filter(q=>q.scope===p.scope&&q.command===p.command);
     const related=(rows)=>rows.length?table(['Message','Direction'],rows.map(q=>[packetLink(q),q.direction])):el('p','This session-control frame has no linked order.');
     body.replaceChildren(box(describe(p),statistics([['Wire profile',versions[p.protocol]],['Direction',p.direction],['Session',p.connection],['Captured at','+'+duration(p.elapsedNs)],['Sequence',p.sequence??'Unsequenced'],['Length',bytes.length+' B'],['Order',p.order??'—'],['Execution',p.execution??'—']]),
-      group(selector),summary,hex,table(['Decoded field','Byte offset','Bytes','Value'],p.fields.map(([a,b,c,d])=>[a,b,c,d]))),
+      group(selector),summary,hex,table(['Decoded field','Byte offset','Bytes','Value'],fieldCells)),
       box('Command chain',el('p','Native command '+(p.command??'—')+' · '+p.scope+' capture. Feed publication and response records share the same command identifier.'),related(chain)),
       box('Order DNA in this recording',related(ordered)),el('p','Payload validation passed. FIX offsets include the tag, delimiter and value. Binary offsets include the recorded OUCH transport header where present. ITCH records show application payloads before UDP wrapping.'));
     highlight(field);

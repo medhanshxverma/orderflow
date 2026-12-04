@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       paired:
-        description: Compare v0.1 and the selected revision on the same runner
+        description: Compare v0.2 and the selected revision on the same runner
         type: boolean
         default: false
 permissions:

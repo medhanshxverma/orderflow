@@ -17,3 +17,4 @@ body{font-family:Manrope,system-ui,sans-serif}h1,h2,h3,.brand{font-family:Sora,s
 .orbit-center:has(.or-research)>.shell-meta,.orbit-center:has(.or-research)>h1{display:none}.or-research h1{overflow-wrap:anywhere}#orbit-content h1{overflow-wrap:anywhere}
 
 .orbit-center:has(.or-protocol)>.shell-meta,.orbit-center:has(.or-protocol)>h1{display:none}.orbit-center:has(.or-research) .or-research{padding:0}.orbit-center .r-split{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.orbit-center:has(.pl-shell)>.shell-meta,.orbit-center:has(.pl-shell)>h1{display:none}.orbit-center .pl-shell{padding:0}#dialogbody textarea,#tool-answer{width:100%;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}#dialogbody label:has(#orbit-args){display:grid}

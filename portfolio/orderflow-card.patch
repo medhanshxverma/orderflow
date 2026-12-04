@@ -1,105 +1,54 @@
-diff --git a/app/page.tsx b/app/page.tsx
-index c23c45d..d75c49b 100644
---- a/app/page.tsx
-+++ b/app/page.tsx
-@@ -1,3 +1,4 @@
-+import OrderFlowCard from "@/components/OrderFlowCard";
- import type { Metadata } from "next";
- import { Hero } from "@/components/Hero";
- import { PitchPreview, FaultCard } from "@/components/ProjectPreviews";
-@@ -33,6 +34,7 @@ export default function Home() {
-         <PitchPreview />
-         <FaultCard />
-       </div>
-+      <OrderFlowCard />
-       <Playground />
-       <Desk />
-       <div className="homeFoot">
 diff --git a/components/OrderFlowCard.module.css b/components/OrderFlowCard.module.css
-new file mode 100644
-index 0000000..11241c7
---- /dev/null
+index 11241c7..5711716 100644
+--- a/components/OrderFlowCard.module.css
 +++ b/components/OrderFlowCard.module.css
-@@ -0,0 +1,22 @@
-+.card {
-+  display: grid;
-+  grid-template-columns: minmax(0, 1fr) minmax(270px, .85fr);
-+  align-items: center;
-+  gap: clamp(1rem, 3vw, 2.75rem);
-+  margin-block: 1rem;
-+  padding: clamp(1rem, 3vw, 2.35rem);
-+  background: #eeede1;
-+  color: #203c30;
-+  border: 1px solid #899782;
-+  border-radius: 15px;
-+}
-+.copy { min-width: 0; }
-+.card h2 { font: normal clamp(2.2rem, 5vw, 3.7rem)/1 Georgia, serif; letter-spacing: -.075em; margin: .15em 0; }
-+.card h2 a { color: inherit; text-decoration: none; }
-+.card p { font-size: 1rem; line-height: 1.5; margin: .4rem 0; max-width: 47ch; }
-+.kicker, .card small { font: .78rem/1.5 ui-monospace, monospace; }
-+.kicker { color: #704b2b; text-transform: uppercase; letter-spacing: .1em; }
-+.links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: .8rem; }
-+.links a { font-size: .9rem; color: #203c30; text-decoration: underline; text-underline-offset: .22em; }
-+.floor { width: 100%; min-width: 0; height: 166px; border: 0; border-radius: 6px; background: #244535; }
-+@media (max-width: 720px) { .card { grid-template-columns: minmax(0,1fr); } }
+@@ -5,18 +5,20 @@
+   gap: clamp(1rem, 3vw, 2.75rem);
+   margin-block: 1rem;
+   padding: clamp(1rem, 3vw, 2.35rem);
+-  background: #eeede1;
+-  color: #203c30;
+-  border: 1px solid #899782;
++  background: #10131c;
++  color: #f1f3fa;
++  border: 1px solid #36415a;
+   border-radius: 15px;
+ }
+ .copy { min-width: 0; }
+-.card h2 { font: normal clamp(2.2rem, 5vw, 3.7rem)/1 Georgia, serif; letter-spacing: -.075em; margin: .15em 0; }
+-.card h2 a { color: inherit; text-decoration: none; }
++.card h2 { font: 650 clamp(2.1rem, 4.5vw, 3.5rem)/1 system-ui, sans-serif; letter-spacing: -.075em; margin: .15em 0; }
++.card h2 a { display: inline-flex; gap: .3em; align-items: center; color: inherit; text-decoration: none; }
+ .card p { font-size: 1rem; line-height: 1.5; margin: .4rem 0; max-width: 47ch; }
+ .kicker, .card small { font: .78rem/1.5 ui-monospace, monospace; }
+-.kicker { color: #704b2b; text-transform: uppercase; letter-spacing: .1em; }
++.kicker { color: #a5c6fc; text-transform: uppercase; letter-spacing: .1em; }
+ .links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: .8rem; }
+-.links a { font-size: .9rem; color: #203c30; text-decoration: underline; text-underline-offset: .22em; }
+-.floor { width: 100%; min-width: 0; height: 166px; border: 0; border-radius: 6px; background: #244535; }
++.links a { font-size: .9rem; color: #b9c8f4; text-decoration: underline; text-underline-offset: .22em; }
++.floor { width: 100%; min-width: 0; height: 166px; border: 0; border-radius: 6px; background: #191f2e; }
+ @media (max-width: 720px) { .card { grid-template-columns: minmax(0,1fr); } }
++
++.card small { color: #bcc8da; }
 diff --git a/components/OrderFlowCard.tsx b/components/OrderFlowCard.tsx
-new file mode 100644
-index 0000000..6793392
---- /dev/null
+index 6793392..4ab94c7 100644
+--- a/components/OrderFlowCard.tsx
 +++ b/components/OrderFlowCard.tsx
-@@ -0,0 +1,29 @@
-+import styles from "./OrderFlowCard.module.css";
-+
-+const demo = "https://medhanshxverma.github.io/orderflow/";
-+const source = "https://github.com/medhanshxverma/orderflow";
-+
-+export default function OrderFlowCard() {
-+  return (
-+    <section className={styles.card} aria-label="OrderFlow electronic markets laboratory">
-+      <div className={styles.copy}>
-+        <span className={styles.kicker}>Electronic markets</span>
-+        <h2><a href={demo}>orderflow.</a></h2>
-+        <p>Place a simulated order in a C++20 exchange. Follow the queue from arrival to execution in WebAssembly.</p>
-+        <small>1,000,000 randomized commands · zero oracle discrepancies</small>
-+        <div className={styles.links}>
-+          <a href={demo}>Enter the exchange</a>
-+          <a href={source}>Source</a>
-+          <a href={source + "/blob/main/docs/CASE_STUDY.md"}>Case study</a>
-+        </div>
-+      </div>
-+      <iframe
-+        className={styles.floor}
-+        src={demo + "mini.html"}
-+        title="OrderFlow miniature matching engine"
-+        loading="lazy"
-+        referrerPolicy="no-referrer"
-+      />
-+    </section>
-+  );
-+}
-diff --git a/components/Pages.tsx b/components/Pages.tsx
-index aed0b4d..646bbd7 100644
---- a/components/Pages.tsx
-+++ b/components/Pages.tsx
-@@ -1,3 +1,4 @@
-+import OrderFlowCard from "@/components/OrderFlowCard";
- import briefs from "@/content/case-briefs.json";
- import Image from "next/image";
- import { FileDown, Code2, BookOpen } from "lucide-react";
-@@ -236,13 +237,14 @@ export function Projects() {
-       <Intro
-         kicker="Work"
-         title="Selected work."
--        desc="A football Film Room and a distributed job lab. Each includes a recorded demonstration, engineering decisions, measurements and source code."
-+        desc="A football Film Room, a distributed job lab and an electronic exchange. Explore working demonstrations, engineering decisions, measurements and source code."
-       />
-       <WorkNav />
-       <div className="workCards">
-         <PitchPreview />
-         <FaultCard />
-       </div>
-+      <OrderFlowCard />
-       <div className="figGrid">
-         <figure className="figure">
-           <a href={url("/projects/pitchvision/")}>
+@@ -7,12 +7,12 @@ export default function OrderFlowCard() {
+   return (
+     <section className={styles.card} aria-label="OrderFlow electronic markets laboratory">
+       <div className={styles.copy}>
+-        <span className={styles.kicker}>Electronic markets</span>
+-        <h2><a href={demo}>orderflow.</a></h2>
+-        <p>Place a simulated order in a C++20 exchange. Follow the queue from arrival to execution in WebAssembly.</p>
++        <span className={styles.kicker}>Market Dynamics Edition · V.03</span>
++        <h2><a href={demo}><svg aria-hidden="true" viewBox="0 0 60 48" width="46" height="38"><g fill="none" stroke="#A5C6FC" strokeWidth="1.75"><circle cx="29" cy="24" r="16"/><ellipse cx="29" cy="24" rx="27" ry="7" transform="rotate(-37 29 24)"/></g><circle cx="49" cy="9" r="3" fill="#E7AD86"/></svg>orderflow.</a></h2>
++        <p>Trace an order through a simulated market. Independent participants trade across three venues powered by a C++20 matching engine in WebAssembly.</p>
+         <small>1,000,000 randomized commands · zero oracle discrepancies</small>
+         <div className={styles.links}>
+-          <a href={demo}>Enter the exchange</a>
++          <a href={demo}>Explore Market Theatre</a>
+           <a href={source}>Source</a>
+           <a href={source + "/blob/main/docs/CASE_STUDY.md"}>Case study</a>
+         </div>

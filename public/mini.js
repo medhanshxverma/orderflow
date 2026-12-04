@@ -19,6 +19,8 @@ async function show(action){
             block.title='Order '+order.id+', '+order.shown+' shares at 100.01';
             queue.append(block);
         }
+        for(const dot of document.querySelectorAll('[data-oid]')){const resting=offers.find(o=>String(o.id)===dot.dataset.oid);dot.setAttribute('r',resting?String(2+Math.sqrt(resting.shown)):0);}
+        document.getElementById('mini-orbits').setAttribute('aria-label',offers.length+' resting orders on OFX. Dot area scales with remaining shares.');
         if(!offers.length)queue.textContent='The ask queue is empty.';
         const trades=session.state.events.filter(e=>e.kind==='trade');
         message.textContent=trades.length?trades.map(t=>'Filled '+t.qty+' against #'+t.other).join(' · ')+'.':'Three FIFO asks at $100.01. Front of queue on the left.';

@@ -106,13 +106,13 @@ export async function renderResearch(root,route,api={}){
         grid.append(el('span',String(l)))
         for(const delay of col.values){
           const stats=describe(sourceRows.filter(r=>r[a]===l&&r[b]===delay).map(r=>scale(r[field],field)))
-          const b=btn(fmt(stats.mean,2),()=>{cell={[a]:l,[b]:delay};draw()})
-          b.setAttribute('aria-label',row.label+' '+l+', '+col.label+' '+delay+', '+fmt(stats.mean)+' '+unit)
-          b.setAttribute('aria-pressed',String(l===cell[a]&&delay===cell[b]))
+          const button=btn(fmt(stats.mean,2),()=>{cell={[a]:l,[b]:delay};draw()})
+          button.setAttribute('aria-label',row.label+' '+l+', '+col.label+' '+delay+', '+fmt(stats.mean)+' '+unit)
+          button.setAttribute('aria-pressed',String(l===cell[a]&&delay===cell[b]))
           const all=sourceRows.map(r=>scale(r[field],field)).filter(Number.isFinite)
           const u=(stats.mean-Math.min(...all))/(Math.max(...all)-Math.min(...all)||1)
-          b.style.background='color-mix(in srgb,var(--r-blue) '+(8+Math.round(25*u))+'%,transparent)'
-          grid.append(b)
+          button.style.background='color-mix(in srgb,var(--r-blue) '+(8+Math.round(25*u))+'%,transparent)'
+          grid.append(button)
         }
       }
       const rows=sourceRows.filter(r=>r[a]===cell[a]&&r[b]===cell[b])

@@ -35,7 +35,8 @@ async function analyst(){
     const {explain,topics}=await import('./analyst.js');
     const recommended={engine:'benchmark',quant:'forecast',strategy:'cost',derivatives:'price',risk:'risk',network:'recovery'}[current];
     const topicOrder=Object.keys(topics).sort((a,b)=>Number(b===recommended)-Number(a===recommended));
-    modal('The Analyst','<p class="meta">Deterministic · read only</p><p>Choose a question about the current synthetic exchange or its evidence.</p><div class="toolbar"><button data-q="spread">Explain the spread</button><button data-q="fill">Trace the last fill</button><button data-q="study">Inspect the evidence</button></div><label>Research annotation<select id="researchtopic">'+topicOrder.map(t=>'<option value="'+t+'">'+topics[t]+'</option>').join('')+'</select></label><button id="explain">Read annotation</button><div id="answer" role="status"></div>');
+    modal('The Analyst','<p class="meta">Deterministic research tools</p><p>Choose a question about the current synthetic exchange or its evidence.</p><div class="toolbar"><button data-q="spread">Explain the spread</button><button data-q="fill">Trace the last fill</button><button data-q="study">Inspect the evidence</button></div><label>Research annotation<select id="researchtopic">'+topicOrder.map(t=>'<option value="'+t+'">'+topics[t]+'</option>').join('')+'</select></label><button id="explain">Read annotation</button><div id="answer" role="status"></div>');
+    const {analystControls}=await import('./orbit/analyst-view.mjs');await analystControls($('dialogbody'));
     $('explain').onclick=async()=>{
         const answer=$('answer'),args={workload:$('workload')?.value,model:main.querySelector('[name=model]')?.value};
         if(current==='derivatives'){
@@ -73,7 +74,12 @@ async function render(){
     const version=++serial;floorModule?.stop();orbitModule?.leave();main.onclick=main.onkeydown=main.onchange=main.onsubmit=null;if(dialog.open)dialog.close();$('dialogbody').onclick=null;
     const r=location.hash.slice(1).split('?')[0]||'overview';current=r;document.title=(routes[r]??'Page unavailable')+' · OrderFlow';
     guidebar();main.removeAttribute('class');
-    if(r==='overview'){const m=await orbit();if(version===serial)await m.home(main);}
+    if(r==='overview'){
+        if(main.querySelector('.hero-network')){
+            const visit=async e=>{const n=e.target.closest('[data-ev],[data-part],[data-venue]');if(!n)return;const {context}=await import('./orbit/session.mjs');Object.assign(context,{participant:n.dataset.part??'',venue:n.dataset.venue??'OFX',order:'',event:n.dataset.ev??''});location.hash=n.dataset.ev?'causal?event='+encodeURIComponent(n.dataset.ev):'theatre';};
+            main.querySelector('.hero-network').onclick=visit;main.querySelector('.hero-network').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();visit(e);}};
+        }else{const m=await orbit();if(version===serial)await m.home(main);}
+    }
     else if(r==='floor-preview'){
         if($('diagram')?.dataset.opening && !S.initialized){
             const diagram=$('diagram'), quick=$('quick'), picker=$('floorinspect');

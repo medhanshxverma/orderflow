@@ -18,7 +18,7 @@ export async function open(){
  await opening;return record;
 }
 export async function execute(op,args={}){
- await open();if(['snapshot','ledger'].includes(op))return send(op,args);
+ await open();if(['snapshot','ledger','experiment'].includes(op))return send(op,args);
  return update(await send(op,args));
 }
 export function stop(){epoch++;clearTimeout(clock);clock=null;busy=false;}
