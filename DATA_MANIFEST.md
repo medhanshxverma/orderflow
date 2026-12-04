@@ -13,3 +13,5 @@
 | Model inference | Only cited, reproducible experiment outputs are packaged. Weights and private state are excluded. |
 
 Exact URLs, licenses, extraction bytes, hashes, transformations and known coverage limits are in the [historical ledger](history/manifest.json), [validation report](history/README.md), [quant asset register](quant/PUBLIC_DATA.md), and [private evidence register](institution/evidence/README.md). Local imports stay within the browser. Forking displayed historical depth creates a hypothetical order at each price level. Any resulting fill is simulated.
+
+The [v0.2 historical manifest](history/v02_sources.json) records the source objects and hashes for three Nasdaq prefixes and seven LOBSTER archives. Public outputs contain coverage counts, comparison totals and limitations. Raw feeds remain external. The [v0.2 quantitative study](quant/v02/REPORT.md) lists the ten normalized FI-2010 members, calendar assumptions, H.10 evidence and historical NYSE index vintage. [Updated quant asset register](quant/PUBLIC_DATA.md)

@@ -18,10 +18,16 @@ try{
         }else{
             const card=page.getByRole('region',{name:'OrderFlow electronic markets laboratory'});
             await card.scrollIntoViewIfNeeded();const mini=card.frameLocator('iframe');
+            await mini.getByRole('button',{name:'Buy 12 shares'}).waitFor();
+            assert.equal(page.workers().length,0,'Portfolio miniature started an idle worker');
             await mini.getByRole('button',{name:'Buy 12 shares'}).click();await mini.getByText('Filled 12 against #41.').waitFor();
             await card.screenshot({path:dir+'/portfolio-card.png'});
             await page.screenshot({path:dir+'/portfolio-desktop.png'});
             await page.setViewportSize({width:390,height:844});await card.scrollIntoViewIfNeeded();await card.screenshot({path:dir+'/portfolio-mobile.png'});
+            await page.setViewportSize({width:320,height:844});
+            assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+            await mini.getByRole('button',{name:'Reset'}).click();
+            await mini.getByText('Three FIFO asks at $100.01. Front of queue on the left.').waitFor();
             await page.goto(url+'projects/');await page.locator('iframe[title="OrderFlow miniature matching engine"]').waitFor();
         }
         evidence.sites.push({url,status:r.status(),browser:browser.version(),interactions:'passed'});

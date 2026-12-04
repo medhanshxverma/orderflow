@@ -63,3 +63,12 @@ Start each practice answer with the mechanism. Draw a concrete example, identify
 - Can you point to a change that you personally implemented or tested and describe how you verified it?
 
 The project specification and product direction are Medhansh's. The repository's initial software and recorded experiments were produced with Codex assistance. Describe independent contributions using your own dated work and measurements.
+
+## Version 0.2 follow-ups
+
+- A client retries an old cancel after its storage slot has been reused. Which identities must survive? Explain the live ID map, independent receipt window and monotone command watermark. Name the exact response once a receipt has expired.
+- The new matcher is slower under the same reset policy but faster in a long session. Which experiment supports each claim? Separate warm-up, repopulation, matcher submission, allocation counting and durable acknowledgments.
+- A balanced classifier has positive directional recall. What would convince you it can be traded? Identify directional precision, the test-day population, missing instrument boundaries, spreads, queue position and market impact before proposing a prospective study.
+- An acknowledgment is durable yet delivered to the wrong caller. Which identifier distinguishes an IPC attempt from a durable order? Reproduce the tagged fault and explain where fencing alone falls short.
+
+[Native comparison](CONTINUOUS.md) · [Forecast study](../quant/v02/REPORT.md) · [Acknowledgment experiment](../institution/evidence/RELIABILITY_V2.md)

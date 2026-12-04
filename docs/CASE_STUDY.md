@@ -89,3 +89,19 @@ Possible project bullets for Medhansh's review:
 - Evaluated FIFO queue layouts in an AI-assisted study of 180 measured native trials. The slot-based index processed a median 12.89 million commands/s on the million-command alternating-cancellation workload on one Apple M5 host.
 
 To claim personal implementation or experimental ownership later, replace the attribution only for work you actually repeat or independently modify and can demonstrate. The master résumé is outside this project.
+
+## What changed under sustained load
+
+In v0.1 a million-command timing run comprised many short sessions. A single book retained every admitted identity. The native v0.2 experiment changes the ownership contract so that a maker's logical ID survives slot recycling. The writer removes the index link, archives the terminal record and returns the integer slot to its own free stack. A separate monotone watermark prevents an evicted order or command from being executed as new. The guest retains the original session contract. [Walk through one admission, retry and retirement](CONTINUOUS.md)
+
+At 512 outstanding orders, the repeated-session baseline sustained 7.06 million commands/s versus 6.46 million in the new mode under the same reset schedule. Keeping that new book open raised the measured rate to 9.35 million. An 8,192-order continuous book sustained 7.85 million. Both the extra archival cost and the advantage of eliminating repeated setup matter when interpreting this comparison. The driver exercised cancellation and posting. Disk commits, market sweeps and browser drawing have separate costs. [All twenty measurements](../perf/continuous.json)
+
+## What changed under independent checks
+
+A kill between durable commit and reply left a valid acknowledgment unread on an IPC channel. The v0.1 gateway attributed that reply to its next caller. V0.2 checks a fresh transport correlation ID on each attempt and retains the durable command ID across retries. The tagged reproducer distinguishes incorrect response routing from loss of the underlying order. A separate browser-worker regression also caught a successful two-command batch returning events only for its final command. [Gateway reproducer and experiment](../institution/evidence/RELIABILITY_V2.md) · [Worker fixture](../tests/worker.mjs)
+
+Two decoders agreed on observable live orders and price levels at 263 checkpoints across three Nasdaq session openings. The 116.6 million LOBSTER cell comparisons cover transitions visible within the supplied depth. Hidden queues, discarded terminal bytes and intervals between checkpoints impose different limits on inference. [Historical coverage](../history/V02.md)
+
+The original FI-2010 majority result still matters. On four later, separately held-out days, changing training weights and fixing a decision threshold before evaluation recovered some directional recall. Only about one in five down or up calls from the balanced forest was correct. The experiment separates predictability, probability calibration and the cost of acting on a signal. [Chronology, baselines and failure analysis](../quant/v02/REPORT.md)
+
+**Additional résumé wording for review.** “Directed an AI-assisted exchange laboratory that compared bounded and sustained native matching, reproduced a misrouted acknowledgment, and tested 8,192 resting orders across continuous 262,144-command trials.” Attribution depends on the work the presenter can personally explain and reproduce.

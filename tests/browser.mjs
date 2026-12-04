@@ -5,7 +5,7 @@ import AxeBuilder from '@axe-core/playwright';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 const out='build/qa';mkdirSync(out,{recursive:true});
-const report={runs:[],accessibility:[],timing:{},overflows:[]},errors=[];
+const report={runs:[],accessibility:[],timing:{},viewports:[],overflows:[]},errors=[];
 for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  const browser=await engine.launch();
  try{
@@ -24,6 +24,26 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
     await page.setViewportSize({width,height:870});if(width===390)await page.screenshot({path:out+'/mobile.png',fullPage:true});
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);if(overflow)report.overflows.push({route:'overview',width,elements:await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,16).map(e=>e.tagName+'.'+e.className))});
    }
+   for(const theme of ['light','dark']){
+    if(theme==='dark')await page.click('#theme');
+    for(const width of [320,390,768,1280,1440,1920]){
+     await page.setViewportSize({width,height:870});
+     const actual=await page.evaluate(()=>document.documentElement.scrollWidth);
+     assert.ok(actual<=width+1);
+     report.viewports.push({theme,width,actual});
+     await page.screenshot({path:out+'/overview-'+theme+'-'+width+'.png'});
+    }
+   }
+   await page.click('#theme');
+   const touch=await browser.newPage({viewport:{width:320,height:844},hasTouch:true});
+   await touch.goto(origin);
+   await touch.locator('.order-picker summary').tap();
+   const selected=await touch.locator('#floororder').inputValue();
+   await touch.locator('#floorinspect').tap();
+   await touch.getByText('OFX · synthetic order '+selected).waitFor();
+   await touch.locator('#dna-prev').tap();await touch.locator('#dna-next').tap();
+   await touch.screenshot({path:out+'/touch-order-dna.png'});
+   await touch.close();
    await page.setViewportSize({width:1280,height:900});
   }
   await page.click('#quick');await page.waitForFunction(()=>document.querySelector('#caption')?.textContent.includes('Bought'));

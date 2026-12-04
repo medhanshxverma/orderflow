@@ -21,8 +21,12 @@ jobs:
       - run: node tests/live.mjs
       - name: Measure both deployed sites
         run: |
-          for site in orderflow portfolio; do
-            npx --no-install lighthouse "https://medhanshxverma.github.io/$site/" --quiet --only-categories=performance,accessibility --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --output=json --output-path="build/live/lighthouse-$site.json"
+          for trial in 1 2 3; do
+            sites=(orderflow portfolio)
+            if [[ "$trial" == 2 ]]; then sites=(portfolio orderflow); fi
+            for site in "${sites[@]}"; do
+              npx --no-install lighthouse "https://medhanshxverma.github.io/$site/" --quiet --only-categories=performance,accessibility --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --output=json --output-path="build/live/lighthouse-$site-$trial.json"
+            done
           done
       - uses: actions/upload-artifact@v4
         if: always()

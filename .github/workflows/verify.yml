@@ -22,6 +22,8 @@ jobs:
       - run: make test
       - run: make sanitize CXX=clang++
       - run: node quant/verify.mjs
+      - run: python3 quant/v02/verify_public.py && node quant/v02/verify_execution.mjs
+      - run: python3 institution/tests/broker_recovery_v2.py --output build/broker-crashes.json
       - run: HISTORY_SANITIZE=1 python3 history/test_history.py
       - run: node institution/tests/desk.mjs
       - run: python3 scripts/audit.py
