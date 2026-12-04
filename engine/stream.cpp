@@ -21,6 +21,8 @@ int main(int argc, char **argv) try {
   of::Book<of::PoolIndex, true> book({limit(argv[1]), limit(argv[2]), limit(argv[3])});
   std::string line;
   while (std::getline(std::cin, line)) {
+    auto start=line.find_first_not_of(" \t\r");
+    if(start==std::string::npos || line[start]=='#') continue;
     if (line == "state") {
       std::cout << of::encode({of::Ok, {}}, book.state()) << '\n' << std::flush;
       continue;

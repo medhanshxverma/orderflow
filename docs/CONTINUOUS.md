@@ -1,6 +1,6 @@
 # Continuous native matching
 
-The guest demo and original CLI still admit 4,096 distinct commands and 2,048 order identities per session. The additional native executable uses the same matching and price-time queue implementation with three independently configurable limits. Run `make native`, then `build/orderflow-stream 16384 8192 8192 < tests/fifo.commands`. The arguments bound active admissions, recent command receipts and recent terminal orders respectively. Each accepts 1–1,000,000. A new admission requires a free slot even when the instruction might match immediately. Cancellation and replacement remain available at capacity.
+The guest demo and original CLI still admit 4,096 distinct commands and 2,048 order identities per session. The additional native executable uses the same matching and price-time queue implementation with three independently configurable limits. Run `make native`, then `build/orderflow-stream 16384 8192 8192 < tests/stream.commands`. The arguments bound active admissions, recent command receipts and recent terminal orders respectively. Each accepts 1–1,000,000. A new admission requires a free slot even when the instruction might match immediately. Cancellation and replacement remain available at capacity.
 
 ## Identity and ownership
 
@@ -16,7 +16,7 @@ The order limit bounds integer slot indexing. Each valid instruction has a maxim
 
 ```sh
 make native
-python3 scripts/stream.py build/stream.db --limits 16384 8192 8192 --snapshot build/checkpoint.db < tests/fifo.commands
+python3 scripts/stream.py build/stream.db --limits 16384 8192 8192 --snapshot build/checkpoint.db < tests/stream.commands
 echo state | python3 scripts/stream.py build/checkpoint.db --limits 16384 8192 8192
 ```
 

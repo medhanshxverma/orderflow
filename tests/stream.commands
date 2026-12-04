@@ -1,0 +1,7 @@
+# Two FIFO makers, a sweep, a reduced maker, and a retried cancellation
+1 0 101 1 1000000 20 0 0
+2 0 102 1 1000000 10 0 0
+3 1 103 0 0 24 2 0
+4 3 102 1 1000000 4 0 0
+5 2 102 1 0 0 0 0
+5 2 102 1 0 0 0 0
