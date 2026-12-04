@@ -7,6 +7,12 @@
 #include <memory>
 #include <random>
 #include <sys/resource.h>
+#ifdef __APPLE__
+#include <mach/mach.h>
+#else
+#include <cstdio>
+#include <unistd.h>
+#endif
 using Clock = std::chrono::steady_clock;
 using namespace of;
 static unsigned long long allocations = 0, bytes = 0;
@@ -16,6 +22,20 @@ void* operator new(std::size_t size) {
 }
 void operator delete(void *p) noexcept { std::free(p); }
 void operator delete(void *p, std::size_t) noexcept { std::free(p); }
+static long resident() {
+#ifdef __APPLE__
+  mach_task_basic_info_data_t info{};
+  mach_msg_type_number_t n=MACH_TASK_BASIC_INFO_COUNT;
+  if(task_info(mach_task_self(),MACH_TASK_BASIC_INFO,reinterpret_cast<task_info_t>(&info),&n)!=KERN_SUCCESS) std::abort();
+  return static_cast<long>(info.resident_size);
+#else
+  long pages, resident_pages;
+  FILE *stat=std::fopen("/proc/self/statm","r");
+  if(!stat || std::fscanf(stat,"%ld %ld",&pages,&resident_pages)!=2) std::abort();
+  std::fclose(stat);
+  return resident_pages*sysconf(_SC_PAGESIZE);
+#endif
+}
 static long rss() {
   rusage u{}; getrusage(RUSAGE_SELF,&u);
 #ifdef __APPLE__
@@ -51,10 +71,10 @@ int main(int argc,char** argv) {
       if(book->submit({++cmd,Limit,order,side,price,100,GTC,0}).result!=Ok) std::abort();
     }
   };
-  open(); const auto warm=rss();
+  open(); const auto warm=rss(), resident_warm=resident();
   unsigned long long measured_alloc=0,measured_bytes=0,events=0;
   size_t peak_slots=0;
-  long mid_rss=0;
+  long mid_rss=0, resident_mid=0;
   auto start=Clock::now(); long long reset_ns=0;
   for(int i=0;i<count;i+=2) {
     if(repeated && i && i%1024==0) {
@@ -73,7 +93,7 @@ int main(int argc,char** argv) {
       measured_alloc+=allocations-a;measured_bytes+=bytes-b;
       latencies[i+k]=std::chrono::duration_cast<std::chrono::nanoseconds>(end-t).count();
     }
-    if(i==count/2)mid_rss=rss();
+    if(i==count/2){mid_rss=rss();resident_mid=resident();}
   }
   auto elapsed=std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now()-start).count();
   peak_slots=std::max(peak_slots,book->state().size());
@@ -84,5 +104,6 @@ int main(int argc,char** argv) {
     <<",\"events\":"<<events<<",\"maxSlots\":"<<peak_slots<<",\"wallNs\":"<<elapsed
     <<",\"resetNs\":"<<reset_ns<<",\"submitP50Ns\":"<<latencies[count/2]<<",\"submitP99Ns\":"<<latencies[count*99/100]
     <<",\"submitP999Ns\":"<<latencies[count*999/1000]<<",\"allocations\":"<<measured_alloc<<",\"allocatedBytes\":"<<measured_bytes
+    <<",\"residentAfterWarmup\":"<<resident_warm<<",\"residentMidway\":"<<resident_mid<<",\"residentEnd\":"<<resident()
     <<",\"peakRssAfterWarmup\":"<<warm<<",\"peakRssMidway\":"<<mid_rss<<",\"peakRssEnd\":"<<rss()<<"}\n";
 }

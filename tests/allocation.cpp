@@ -25,6 +25,8 @@ int main() {
     fail_after=n;
     try { candidate.submit(take);fail_after=-1;break; }
     catch(const std::bad_alloc &) {fail_after=-1;++failures;}
+    try {candidate.submit(take);assert(false);}
+    catch(const std::logic_error &) {}
     // The native service drops the damaged instance. Recover the durable prefix
     // in a fresh engine before retrying the unacknowledged instruction.
     Venue restored({4,2,2});seed(restored);

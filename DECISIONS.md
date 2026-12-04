@@ -8,3 +8,7 @@
 6. **Static Pages and local services.** GitHub Pages supports the public guest app with a repository-relative base and hash routes. A separate local PostgreSQL backend provides authentication. The optional operator and inference processes are isolated from public routing. A second public host adds no required capability.
 7. **Static editorial opening.** The homepage HTML is generated from the same landing component used by client navigation. Reserving the diagram aspect ratio removed the measured layout shift. Keep the initial snapshot synthetic and the ticket disabled until WASM initialization.
 8. **Measured claims and attribution.** Screenshots are taken on remote Linux browsers. Measurements include the experimental boundaries and source. Project direction belongs to Medhansh, while these implementations and experiment executions were AI-assisted.
+
+## Version 0.2
+
+Separate the sustained native contract from the bounded guest contract. Strictly increasing admissions permit safe rejection of evicted identities using two high-water marks. Retain hot receipts and terminal records independently. Use single-writer SQLite replay for the optional durable path. Expose the generated initial floor before the visitor first requests execution, and load the existing portfolio iframe's real matcher on first use. [Native contract](docs/CONTINUOUS.md)

@@ -41,3 +41,5 @@ make runtime-bench
 
 [Runtime trials](../public/data/runtimes.json) · [Shared kernel](../engine/trials.hpp)
 
+
+[Version 0.2 continuous processing study](CONTINUOUS.md) adds twenty tagged-baseline comparisons at 512 and 8,192 resting orders. Its throughput includes repeated-session rebuilds where specified, and its p99 measures individual submits. Compare like workloads within the new table. The earlier tables retain their original timing boundaries.

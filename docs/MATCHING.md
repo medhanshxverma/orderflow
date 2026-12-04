@@ -35,3 +35,7 @@ Semantic rejections leave the order book unchanged. Native allocation failure is
 ## Typed C++ library interface
 
 Include engine/exchange.hpp for typed tickets. Price and quantity are distinct compile-time types, as are command, order, trade and instrument IDs. Each Exchange owns its instrument and session, and its typed operations invoke the same matcher as the wire endpoints. The execution view exposes logical time, trade ID and taker status immediately after that fill. A later expiry can change an IOC or market order’s final status. [Runnable example](../tests/library.cpp)
+
+## Version 0.2 native stream
+
+The optional continuous native venue uses monotone logical IDs, independent bounded receipt and terminal archives, and reusable internal slots. Its durable entry point acknowledges after commit. The original limits and retry contract still apply to the guest venue. [Continuous contract, ownership and recovery](CONTINUOUS.md)

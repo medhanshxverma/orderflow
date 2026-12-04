@@ -38,6 +38,11 @@ public:
       m.erase(i);
   }
 };
+constexpr bool has_sequence_room(std::int64_t seq, std::int64_t priority) {
+  // At most one trade and refresh per share, plus the instruction boundaries.
+  constexpr auto safe = std::numeric_limits<std::int64_t>::max() - 2000004;
+  return seq <= safe && priority <= safe;
+}
 struct StreamLimits {
   unsigned live, receipts, terminals;
 };
@@ -52,6 +57,7 @@ template <class Index = ListIndex, bool continuous = false> class Book {
   struct StreamState {
     StreamLimits limit;
     Id newest_command = 0, newest_order = 0;
+    bool poisoned = false;
     std::vector<int> free;
     std::deque<Id> receipt_fifo, terminal_fifo;
     std::unordered_map<Id, Order> archive;
@@ -238,6 +244,17 @@ public:
   Book &operator=(Book &&) = default;
   const auto &state() const { return orders; }
   Output submit(const Command &c) {
+#ifdef __cpp_exceptions
+    if constexpr (continuous) {
+      if (stream.poisoned) throw std::logic_error("stream requires recovery");
+      try { return process(c); }
+      catch (...) { stream.poisoned = true; throw; }
+    }
+#endif
+    return process(c);
+  }
+private:
+  Output process(const Command &c) {
     if (c.cmd < 1)
       return {Invalid, {}};
     auto previous = receipts.find(c.cmd);
@@ -248,8 +265,7 @@ public:
       if (c.cmd <= stream.newest_command) return {OutsideWindow, {}};
       // A valid command can execute at most one million shares. Each unit
       // can generate one trade and one refresh, plus admission and resting.
-      constexpr auto safe = std::numeric_limits<std::int64_t>::max() - 2000004;
-      if (event_seq > safe || priority > safe) return {Capacity, {}};
+      if (!has_sequence_room(event_seq, priority)) return {Capacity, {}};
       stream.newest_command = c.cmd;
       if (receipts.size() == stream.limit.receipts) {
         receipts.erase(stream.receipt_fifo.front());

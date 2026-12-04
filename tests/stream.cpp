@@ -6,6 +6,9 @@
 using namespace of;
 using Stream = Book<PoolIndex, true>;
 
+static_assert(has_sequence_room(INT64_MAX-2000004, 0));
+static_assert(!has_sequence_room(INT64_MAX-2000003, 0));
+static_assert(!has_sequence_room(0, INT64_MAX));
 int main() {
   Stream book({5001, 16, 32});
   Id cmd = 0, id = 0;
