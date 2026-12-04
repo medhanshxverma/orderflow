@@ -6,6 +6,7 @@
 #include <deque>
 #include <limits>
 #include <stdexcept>
+#include <type_traits>
 #include <map>
 #include <unordered_map>
 #include <utility>

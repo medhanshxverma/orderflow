@@ -25,6 +25,7 @@ async function receive({request,mode,commands=[]}){
             const view=await fresh();apply(view,commands);
             postMessage({request,frame:view.frame,lastSequence:view.events.at(-1)?.seq??0});return;
         }
+        let firstEvent=0;
         if(mode==='restore'){
             const candidate=await fresh();
             apply(candidate,commands);
@@ -32,6 +33,7 @@ async function receive({request,mode,commands=[]}){
         }else{
             active??=await fresh();
             const checkpoint=active.tape.length;
+            firstEvent=active.events.length;
             try{apply(active,commands);}
             catch(error){
                 const prior=active.tape.slice(0,checkpoint);
@@ -39,7 +41,7 @@ async function receive({request,mode,commands=[]}){
                 throw error;
             }
         }
-        postMessage({request,frame:active.frame,events:mode==='restore'?active.events:active.frame.events,tapeLength:active.tape.length});
+        postMessage({request,frame:active.frame,events:active.events.slice(firstEvent),tapeLength:active.tape.length});
     }catch(error){postMessage({request,error:error.message});}
 }
 let queue=Promise.resolve();

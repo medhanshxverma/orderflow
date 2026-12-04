@@ -13,3 +13,14 @@ const outputs=cmds.map(c=>wasm.submit(c));assert.deepEqual(outputs,frames);
 wasm.reset();assert.deepEqual(cmds.map(c=>wasm.submit(c)),frames);
 console.log('500 native/WASM command frames identical, including 64-bit ID and replay.');
 
+const extreme=readFileSync('tests/extreme.commands','utf8');
+const edgeCommands=extreme.trim().split('\n').map(line=>line.split(' ').map((v,i)=>i===0||i===2?v:Number(v)));
+const edgeNative=spawnSync('./build/orderflow',[],{input:extreme,encoding:'utf8'});
+assert.equal(edgeNative.status,0);
+wasm.reset();
+const edgeFrames=edgeCommands.map(c=>wasm.submit(c));
+assert.deepEqual(edgeFrames,edgeNative.stdout.trim().split('\n').map(JSON.parse));
+assert.equal(edgeFrames[2].result,'insufficient liquidity');
+assert.equal(edgeFrames[7].result,'command conflict');
+assert.equal(edgeFrames.at(-1).result,'invalid');
+console.log(edgeFrames.length+' additional extreme-value native/WASM frames agreed.');

@@ -33,9 +33,12 @@ def operate(path, limits, lines, output, snapshot=None):
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         db = stack.enter_context(contextlib.closing(sqlite3.connect(path)))
         db.execute('PRAGMA synchronous=FULL')
+        db.execute('PRAGMA fullfsync=ON')
         with db:
             db.execute('CREATE TABLE IF NOT EXISTS config (singleton INTEGER PRIMARY KEY CHECK(singleton=1), settings TEXT NOT NULL)')
             db.execute('CREATE TABLE IF NOT EXISTS log (n INTEGER PRIMARY KEY, command TEXT NOT NULL, checksum BLOB NOT NULL)')
+            db.execute('CREATE TABLE IF NOT EXISTS tip (singleton INTEGER PRIMARY KEY CHECK(singleton=1), records INTEGER NOT NULL, checksum BLOB NOT NULL)')
+            db.execute('INSERT OR IGNORE INTO tip VALUES (1,0,?)',(GENESIS,))
             db.execute('INSERT OR IGNORE INTO config VALUES (1,?)', (json.dumps([1,*limits]),))
         if json.loads(db.execute('SELECT settings FROM config WHERE singleton=1').fetchone()[0]) != [1,*limits]:
             raise ValueError('journal version or capacity mismatch')
@@ -53,6 +56,8 @@ def operate(path, limits, lines, output, snapshot=None):
             checksum = digest(checksum, command, frame)
             if n != count or checksum != expected:
                 raise ValueError('journal replay mismatch at record ' + str(n))
+        if db.execute('SELECT records,checksum FROM tip WHERE singleton=1').fetchone() != (count,checksum):
+            raise ValueError('journal tip mismatch')
         for line in lines:
             command = ' '.join(line.split())
             if not command or command.startswith('#'):
@@ -63,6 +68,7 @@ def operate(path, limits, lines, output, snapshot=None):
                 count += 1
                 with db:
                     db.execute('INSERT INTO log VALUES (?,?,?)', (count, command, checksum))
+                    db.execute('UPDATE tip SET records=?,checksum=? WHERE singleton=1',(count,checksum))
             print(frame, file=output, flush=True)
         if snapshot:
             # Refuse replacement. Publish only after the complete copy is flushed.

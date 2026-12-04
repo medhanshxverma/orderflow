@@ -16,12 +16,16 @@ with tempfile.TemporaryDirectory() as td:
     a=run(db,tail).stdout
     assert a==run(snap,tail).stdout
     frames=list(map(json.loads,a.splitlines()))
+    assert [e['other'] for e in frames[0]['events'] if e['kind']=='trade']==[str(i) for i in range(1,201)]
     assert frames[1]['result']=='ok' and frames[2]['result']=='terminal order'
     assert len(frames[-1]['book'])==3999
     assert json.loads(run(db,tail.splitlines()[0]+'\n').stdout)['events']==[]
     invalid = run(db,'4204 2 202 0 0 0 0 0\ninvalid\n',check=False)
     assert invalid.returncode and len(invalid.stdout.splitlines())==1
     assert len(json.loads(run(db,'state\n').stdout)['book'])==3998
+    with sqlite3.connect(db) as conn:
+        conn.execute('DELETE FROM log WHERE n=(SELECT MAX(n) FROM log)')
+    assert 'tip mismatch' in run(db,'state\n',check=False).stderr
     with sqlite3.connect(snap) as conn:
         conn.execute("UPDATE log SET command='1 4 0 0 0 0 0 0' WHERE n=1")
     assert 'replay mismatch' in run(snap,'state\n',check=False).stderr

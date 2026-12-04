@@ -51,3 +51,9 @@ sanitize: stream-sanitize
 stream-sanitize: | build
 	$(CXX) -std=c++20 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all tests/stream.cpp -o build/san-stream
 	build/san-stream
+build/allocation: tests/allocation.cpp $(HEADERS) | build
+	$(CXX) $(FLAGS) $< -o $@
+.PHONY: allocation-test
+test: allocation-test
+allocation-test: build/allocation
+	build/allocation

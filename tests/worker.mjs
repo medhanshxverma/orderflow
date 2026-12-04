@@ -17,3 +17,7 @@ console.log('Invalid restore and failed multi-command submission preserved the o
 
 const base=await send('inspect',[seed]);assert.equal(base.frame.book[0].shown,20);
 const afterInspect=await send('submit',[[3,1,3,0,0,3,0,0]]);assert.equal(afterInspect.frame.book[0].shown,14);
+const batch=await send('submit',[[4,1,4,0,0,1,0,0],[5,1,5,0,0,1,0,0]]);
+assert.deepEqual(batch.events.map(e=>e.commandId),['4','4','5','5']);
+assert.equal((await send('submit',[])).events.length,0);
+console.log('Successful batches return all and only newly emitted events, including an empty batch.');
