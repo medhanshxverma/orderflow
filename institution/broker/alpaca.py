@@ -5,6 +5,7 @@ import json
 from datetime import datetime
 from decimal import Decimal, InvalidOperation, ROUND_CEILING, ROUND_FLOOR
 from urllib.parse import quote, urlencode
+from uuid import UUID
 from .core import Account, Refused
 
 
@@ -136,6 +137,10 @@ class Alpaca:
         }
         return self.request("POST", "/v2/orders", body)
 
+    def cancel(self, broker_order_id):
+        # Only a validated single broker order UUID can occupy this path.
+        return self.request("DELETE", "/v2/orders/" + str(UUID(broker_order_id)))
+
     def lookup(self, client_id):
         self.identity()
         return self.request(
@@ -185,3 +190,45 @@ def check_ack(response, ticket, client_id):
     if not matches:
         raise Uncertain("Broker response fields could not be reconciled.")
     return response["status"]
+
+
+def receipt(response, ticket, client_id):
+    status = check_ack(response, ticket, client_id)
+    try:
+        broker_id = str(UUID(response["id"]))
+        quantity = Decimal(response["filled_qty"])
+        if (
+            not quantity.is_finite()
+            or quantity != quantity.to_integral_value()
+            or not 0 <= quantity <= ticket.quantity
+        ):
+            raise ValueError()
+        if (
+            status == "filled"
+            and quantity != ticket.quantity
+            or status == "partially_filled"
+            and not 0 < quantity < ticket.quantity
+        ):
+            raise ValueError()
+        average = None
+        if quantity:
+            price = Decimal(response["filled_avg_price"])
+            if (
+                not price.is_finite()
+                or price <= 0
+                or (ticket.side == "buy" and price * 100 > ticket.limit_cents)
+                or (ticket.side == "sell" and price * 100 < ticket.limit_cents)
+            ):
+                raise ValueError()
+            average = str(price)
+        return {
+            "broker_id": broker_id,
+            "client_id": client_id,
+            "status": status,
+            "filled": int(quantity),
+            "average_price_usd": average,
+        }
+    except (TypeError, KeyError, ValueError, InvalidOperation):
+        raise Uncertain(
+            "Broker execution receipt is incomplete or inconsistent."
+        ) from None

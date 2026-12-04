@@ -63,20 +63,15 @@ export async function engine(){
         const rows=d.runs.filter(r=>r.workload===$('workload').value && r.count===+$('size').value);
         const values=x=>[...x].sort((a,b)=>a-b)[2];
         const summary=['list','pool'].map(e=>{const group=rows.filter(r=>r.engine===e);return {e,rate:values(group.map(r=>r.commandsPerSecond)),p95:values(group.map(r=>r.p95ns)),fills:values(group.map(r=>r.executions))};});
-        $('benchresult').innerHTML='<h3>Median across five trials</h3><div class="scroll"><table><thead><tr><th>FIFO storage</th><th>Commands/s</th><th>p95 (ns)</th><th>Executions</th></tr></thead><tbody>'+summary.map(s=>'<tr><td>'+(s.e==='list'?'List nodes':'Intrusive links')+'</td><td>'+Math.round(s.rate).toLocaleString()+'</td><td>'+s.p95+'</td><td>'+s.fills+'</td></tr>').join('')+'</tbody></table></div><p class="muted">'+esc(d.cpu)+' · '+esc(d.host)+' · single thread. Each trial repeats a 1,000-command stream in fresh books. Timing includes event creation and clock sampling.</p>';
+        $('benchresult').innerHTML='<h3>Median across five trials</h3><div class="scroll"><table><thead><tr><th>FIFO storage</th><th>Commands/s</th><th>p95 (ns)</th><th>Executions</th></tr></thead><tbody>'+summary.map(s=>'<tr><td>'+(s.e==='list'?'List nodes':'Intrusive links')+'</td><td>'+Math.round(s.rate).toLocaleString()+'</td><td>'+s.p95+'</td><td>'+s.fills+'</td></tr>').join('')+'</tbody></table></div><p class="muted">'+esc(d.cpu)+' · '+esc(d.host)+' · single thread. Each trial repeats a 1,000-command stream in fresh books. Timing includes event creation and clock sampling.</p><details><summary>Inspect individual trials</summary><div class="scroll"><table><thead><tr><th>Seed</th><th>Queue</th><th>Commands/s</th><th>p50 ns</th><th>p95 ns</th><th>p99 ns</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+r.seed+'</td><td>'+r.engine+'</td><td>'+Math.round(r.commandsPerSecond).toLocaleString()+'</td><td>'+r.p50ns+'</td><td>'+r.p95ns+'</td><td>'+r.p99ns+'</td></tr>').join('')+'</tbody></table></div></details>';
     }
     $('size').onchange=$('workload').onchange=draw;draw();
 }
-export function journal(){
-    const reports=[
-        ['Anatomy of liquidity','In a 128-frame synthetic tape, changing order size changes the levels consumed and the realized execution cost.','replay','Inspect liquidity'],
-        ['Matching rules under pressure','One million randomized commands compare the scan oracle, list queues and intrusive links.','engine','Compare engines'],
-        ['Reconstructing historical liquidity','Inspect the Nasdaq parser’s bounded coverage and paired LOBSTER depth checks.','replay','Explore replay'],
-        ['Forecasting the next move','Review chronological evaluations, label construction and model comparisons.','quant','Open Quant Studio'],
-        ['What survives transaction costs?','Trace entries, exits, fills and costs through the strategy ledger.','strategy','Open Strategy Lab'],
-        ['Pricing by independent methods','Compare a closed form with numerical methods and inspect sensitivities.','derivatives','Open pricing'],
-        ['Recovering a lost acknowledgment','Replay a sequenced exchange shard through worker loss and recovery.','network','Inspect recovery']
-    ];
-    main.innerHTML=head('Independent engineering studies','Research journal.','Methods, measured results, and the limits of each experiment.')+reports.map(([t,d,r,l])=>'<article class="report"><div><h3>'+t+'</h3><p>'+d+'</p></div><a href="#'+r+'">'+l+'</a></article>').join('')+'<div class="indexlinks"><a href="'+repo+'/blob/main/EVIDENCE.md">Evidence register</a><a href="'+repo+'/blob/main/DATA_MANIFEST.md">Dataset provenance</a><a href="'+repo+'/blob/main/STUDY_GUIDE.md">Developer curriculum</a></div>';
+export async function journal(){
+    main.innerHTML=head('Independent engineering studies','Research journal.','Read the research question, inspect the measured outcome, and reproduce each experiment.')+'<section id="papers"></section><div class="indexlinks"><a href="'+repo+'/blob/main/EVIDENCE.md">Evidence register</a><a href="'+repo+'/blob/main/DATA_MANIFEST.md">Dataset provenance</a><a href="'+repo+'/blob/main/STUDY_GUIDE.md">Developer curriculum</a></div>';
+    const target=$('papers'),response=await fetch('data/journal.json');
+    if(!response.ok)throw Error('Research journal unavailable');
+    const reports=await response.json();
+    const routes=['engine','replay','quant','strategy','derivatives','network','lab'];
+    target.innerHTML=reports.map((r,i)=>'<details class="paper"><summary>'+esc(r.title)+'</summary><div class="papertext">'+r.content+'<p><a class="button" href="#'+routes[i]+'">Explore the experiment</a></p></div></details>').join('');
 }
-

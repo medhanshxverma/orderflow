@@ -13,6 +13,11 @@ import subprocess
 import tempfile
 import time
 
+if __package__:
+    from . import collateral
+else:
+    import collateral
+
 CTX = mp.get_context("spawn")
 GENESIS = "0" * 64
 SYMBOLS = ("ALPHA", "BETA")
@@ -33,7 +38,7 @@ def connect(path):
     return db
 
 
-def initialize(path):
+def initialize(path, risk=False):
     db = connect(path)
     db.executescript("""
     CREATE TABLE head(symbol TEXT PRIMARY KEY, generation INTEGER, seq INTEGER, hash TEXT);
@@ -42,6 +47,8 @@ def initialize(path):
     CREATE TABLE snapshots(symbol TEXT PRIMARY KEY, seq INTEGER, hash TEXT, book TEXT);
     """)
     db.executemany("INSERT INTO head VALUES (?,0,0,?)", [(s, GENESIS) for s in SYMBOLS])
+    if risk:
+        collateral.initialize(db, SYMBOLS)
     db.close()
 
 
@@ -115,6 +122,11 @@ def replay(db, symbol, engine):
 def shard(pipe, db_path, symbol, generation, exe):
     db = connect(db_path)
     engine = Native(exe)
+    risk_enabled = bool(
+        db.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='wallets'"
+        ).fetchone()
+    )
     try:
         start = time.perf_counter()
         db.execute("BEGIN")
@@ -132,7 +144,8 @@ def shard(pipe, db_path, symbol, generation, exe):
             request = pipe.recv()
             if request == "stop":
                 break
-            fields, failpoint = request
+            fields, failpoint = request[:2]
+            actor = request[2] if len(request) == 3 else None
             cmd = encode(fields)
             db.execute("BEGIN IMMEDIATE")
             active, head, checksum = db.execute(
@@ -149,14 +162,27 @@ def shard(pipe, db_path, symbol, generation, exe):
                 (symbol, fields[0]),
             ).fetchone()
             if row:
+                same_owner = not risk_enabled or db.execute(
+                    "SELECT actor FROM cmd_owners WHERE symbol=? AND client=?",
+                    (symbol, fields[0]),
+                ).fetchone() == (actor,)
                 db.rollback()
                 pipe.send(
                     {"seq": row[0], "reconciled": True, "outcome": json.loads(row[2])}
-                    if row[1] == cmd
+                    if row[1] == cmd and same_owner
                     else {"error": "client ID conflict"}
                 )
                 continue
+            if risk_enabled:
+                try:
+                    collateral.screen(db, actor, symbol, fields)
+                except collateral.Declined as exc:
+                    db.rollback()
+                    pipe.send({"error": str(exc)})
+                    continue
             outcome = engine.command(fields)
+            if risk_enabled:
+                collateral.settle(db, actor, symbol, fields, outcome)
             seq += 1
             answer = encode(outcome)
             prev = digest([prev, seq, cmd, answer])
@@ -255,7 +281,7 @@ def validate_fields(fields):
     )
 
 
-def gateway(pipe, routes):
+def gateway(pipe, routes, actor=None):
     try:
         while True:
             req = pipe.recv()
@@ -270,7 +296,7 @@ def gateway(pipe, routes):
                 continue
             channel = routes[symbol]
             try:
-                channel.send((fields, fault))
+                channel.send((fields, fault, actor))
                 if not channel.poll(5):
                     pipe.send({"error": "ambiguous response"})
                     continue
@@ -333,11 +359,13 @@ class Network:
             self.routes[symbol] = pair
         return pair, reply
 
-    def restart_gateway(self):
+    def restart_gateway(self, actor=None):
         if self.gate and self.gate[1].is_alive():
             self.gate[0].send("stop")
             self.gate[1].join(2)
-        self.gate = self.start(gateway, {s: p[0] for s, p in self.routes.items()})
+        self.gate = self.start(
+            gateway, {s: p[0] for s, p in self.routes.items()}, actor
+        )
 
     def deliver(self, symbol, fields, fault=None):
         self.gate[0].send((symbol, fields, fault))

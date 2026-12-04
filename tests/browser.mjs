@@ -37,9 +37,11 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
   await page.locator('[data-c="step"]').click();await page.locator('[data-c="fork"]').click();await page.waitForSelector('#ticket');
   await page.goto(origin+'#workspace');await page.click('#save');await page.click('#load');await page.waitForSelector('#levels');
   await page.goto(origin+'#lab');await page.selectOption('#scenario','5');await page.fill('#parameter','50');await page.click('#run');assert.match(await page.locator('#outcome').innerText(),/insufficient liquidity/);
+  await page.selectOption('#scenario','8');await page.click('#startTrial');await page.waitForFunction(()=>document.querySelector('#outcome')?.textContent.includes('zero discrepancies'));
   for(const route of ['quant','strategy','derivatives','risk','trading','network','engine','journal','settings','about']){
    await page.goto(origin+'#'+route);await page.waitForSelector('main h1');assert.doesNotMatch(await page.locator('main h1').innerText(),/unavailable|Unable to open/i);
    if(['quant','strategy','derivatives','risk'].includes(route))await verifyQuantRoute(page,route);
+   if(route==='journal'){await page.locator('.paper summary').nth(2).click();await page.getByText(/Accuracy was 74.80% and macro F1 was 0.2853/).waitFor();}
    if(route==='trading'){await page.getByRole('button',{name:'Preview ticket'}).click();await page.locator('[data-action="confirm"]').click();await page.waitForFunction(()=>document.querySelector('[data-field="fills"]')?.textContent.includes('Counterparty'));}
    if(route==='network'){await page.locator('[data-action="next"]').click();}
    if(route==='engine'){await page.selectOption('#workload','cancel');await page.waitForSelector('#benchresult table');}

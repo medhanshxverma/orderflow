@@ -25,6 +25,9 @@ const seek=root.querySelector('input[type="range"]');
 seek.value=seek.max;seek.dispatchEvent(new dom.window.Event('input'));
 assert.match(root.textContent,/separate damaged database copy/);
 assert.ok(root.querySelector('[data-action="next"]').disabled);
+const collateral=root.querySelector(".collateral-select");
+collateral.value="6";collateral.dispatchEvent(new dom.window.Event("change"));
+assert.match(root.textContent,/cash desk has \$5 available/);
 await renderInstitution(root,'trading');
 assert.match(root.textContent,/\$10,000.00/);
 async function wait(fn) {
@@ -38,4 +41,4 @@ await wait(()=>root.querySelector('[data-field="orders"]').textContent.includes(
 assert.match(root.querySelector('[data-field="stats"]').textContent,/5 shares/);
 root.querySelector('[data-action="halt"]').click();
 await wait(()=>root.textContent.includes('Resume new desk orders'));
-console.log('DOM interactions passed: recorded network seek and step, ticket preview/confirm, WASM fill and halt');
+console.log('DOM interactions passed: recorded network seek and step, collateral recovery, ticket preview/confirm, WASM fill and halt');

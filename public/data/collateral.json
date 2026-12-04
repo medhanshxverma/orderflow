@@ -1,0 +1,264 @@
+{
+  "id": "cluster-collateral-01",
+  "price_scale": 10000,
+  "synthetic": true,
+  "events": [
+    {
+      "step": 1,
+      "detail": "Two simulated accounts open with $100 total cash and ten ALPHA shares.",
+      "accounts": {
+        "cash-desk": {
+          "ALPHA": {
+            "cash": 1000000,
+            "reserved_cash": 0,
+            "available_cash": 1000000,
+            "shares": 0,
+            "available_shares": 0
+          },
+          "BETA": {
+            "cash": 1000000,
+            "reserved_cash": 0,
+            "available_cash": 1000000,
+            "shares": 0,
+            "available_shares": 0
+          }
+        },
+        "inventory-desk": {
+          "ALPHA": {
+            "cash": 0,
+            "reserved_cash": 0,
+            "available_cash": 0,
+            "shares": 10,
+            "available_shares": 10
+          },
+          "BETA": {
+            "cash": 0,
+            "reserved_cash": 0,
+            "available_cash": 0,
+            "shares": 0,
+            "available_shares": 0
+          }
+        }
+      }
+    },
+    {
+      "step": 2,
+      "detail": "A six-share ALPHA bid reserves $54. A BETA order that would double-spend the cash is declined.",
+      "accounts": {
+        "cash-desk": {
+          "ALPHA": {
+            "cash": 1000000,
+            "reserved_cash": 540000,
+            "available_cash": 460000,
+            "shares": 0,
+            "available_shares": 0
+          },
+          "BETA": {
+            "cash": 1000000,
+            "reserved_cash": 540000,
+            "available_cash": 460000,
+            "shares": 0,
+            "available_shares": 0
+          }
+        },
+        "inventory-desk": {
+          "ALPHA": {
+            "cash": 0,
+            "reserved_cash": 0,
+            "available_cash": 0,
+            "shares": 10,
+            "available_shares": 10
+          },
+          "BETA": {
+            "cash": 0,
+            "reserved_cash": 0,
+            "available_cash": 0,
+            "shares": 0,
+            "available_shares": 0
+          }
+        }
+      }
+    },
+    {
+      "step": 3,
+      "detail": "After a shard crash, retry retrieves one five-share execution. Cash and stock transfer once.",
+      "accounts": {
+        "cash-desk": {
+          "ALPHA": {
+            "cash": 550000,
+            "reserved_cash": 90000,
+            "available_cash": 460000,
+            "shares": 5,
+            "available_shares": 5
+          },
+          "BETA": {
+            "cash": 550000,
+            "reserved_cash": 90000,
+            "available_cash": 460000,
+            "shares": 0,
+            "available_shares": 0
+          }
+        },
+        "inventory-desk": {
+          "ALPHA": {
+            "cash": 450000,
+            "reserved_cash": 0,
+            "available_cash": 450000,
+            "shares": 5,
+            "available_shares": 5
+          },
+          "BETA": {
+            "cash": 450000,
+            "reserved_cash": 0,
+            "available_cash": 450000,
+            "shares": 0,
+            "available_shares": 0
+          }
+        }
+      }
+    },
+    {
+      "step": 4,
+      "detail": "A resting ask reserves three remaining shares. Another three-share sale exceeds free inventory.",
+      "accounts": {
+        "cash-desk": {
+          "ALPHA": {
+            "cash": 550000,
+            "reserved_cash": 90000,
+            "available_cash": 460000,
+            "shares": 5,
+            "available_shares": 5
+          },
+          "BETA": {
+            "cash": 550000,
+            "reserved_cash": 90000,
+            "available_cash": 460000,
+            "shares": 0,
+            "available_shares": 0
+          }
+        },
+        "inventory-desk": {
+          "ALPHA": {
+            "cash": 450000,
+            "reserved_cash": 0,
+            "available_cash": 450000,
+            "shares": 5,
+            "available_shares": 2
+          },
+          "BETA": {
+            "cash": 450000,
+            "reserved_cash": 0,
+            "available_cash": 450000,
+            "shares": 0,
+            "available_shares": 0
+          }
+        }
+      }
+    },
+    {
+      "step": 5,
+      "detail": "Gateway recovery retrieves the original cancellation. The last $9 reserve is released.",
+      "accounts": {
+        "cash-desk": {
+          "ALPHA": {
+            "cash": 550000,
+            "reserved_cash": 0,
+            "available_cash": 550000,
+            "shares": 5,
+            "available_shares": 5
+          },
+          "BETA": {
+            "cash": 550000,
+            "reserved_cash": 0,
+            "available_cash": 550000,
+            "shares": 0,
+            "available_shares": 0
+          }
+        },
+        "inventory-desk": {
+          "ALPHA": {
+            "cash": 450000,
+            "reserved_cash": 0,
+            "available_cash": 450000,
+            "shares": 5,
+            "available_shares": 2
+          },
+          "BETA": {
+            "cash": 450000,
+            "reserved_cash": 0,
+            "available_cash": 450000,
+            "shares": 0,
+            "available_shares": 0
+          }
+        }
+      }
+    },
+    {
+      "step": 6,
+      "detail": "After a BETA crash before commit, the retry reserves $50 once; the cash desk has $5 available.",
+      "accounts": {
+        "cash-desk": {
+          "ALPHA": {
+            "cash": 550000,
+            "reserved_cash": 500000,
+            "available_cash": 50000,
+            "shares": 5,
+            "available_shares": 5
+          },
+          "BETA": {
+            "cash": 550000,
+            "reserved_cash": 500000,
+            "available_cash": 50000,
+            "shares": 0,
+            "available_shares": 0
+          }
+        },
+        "inventory-desk": {
+          "ALPHA": {
+            "cash": 450000,
+            "reserved_cash": 0,
+            "available_cash": 450000,
+            "shares": 5,
+            "available_shares": 2
+          },
+          "BETA": {
+            "cash": 450000,
+            "reserved_cash": 0,
+            "available_cash": 450000,
+            "shares": 0,
+            "available_shares": 0
+          }
+        }
+      }
+    }
+  ],
+  "checks": [
+    "nonnegative available collateral at frame 1",
+    "cash and inventory conserved at frame 1",
+    "six-share working buy rests",
+    "cross-symbol double-spend rejected",
+    "nonnegative available collateral at frame 2",
+    "cash and inventory conserved at frame 2",
+    "actor cannot reconcile another's receipt",
+    "actor cannot cancel another's order",
+    "worker crashed after trade commit",
+    "worker reconciles original partial-fill outcome",
+    "nonnegative available collateral at frame 3",
+    "cash and inventory conserved at frame 3",
+    "inventory collateral reserved",
+    "uncovered sale declined",
+    "nonnegative available collateral at frame 4",
+    "cash and inventory conserved at frame 4",
+    "gateway crashes after cancellation",
+    "cancel retry deduplicated",
+    "nonnegative available collateral at frame 5",
+    "cash and inventory conserved at frame 5",
+    "BETA aborted reservation has unknown client outcome",
+    "uncommitted order did not reserve cash",
+    "retry commits fresh reservation",
+    "duplicate BETA order did not reserve twice",
+    "nonnegative available collateral at frame 6",
+    "cash and inventory conserved at frame 6"
+  ],
+  "limits": "Trusted in-process coordinator assigns the account to each local gateway. Fully collateralized limit GTCs and owned cancels only. One shared SQLite database covers both shards."
+}

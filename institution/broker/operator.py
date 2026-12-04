@@ -12,7 +12,7 @@ import sys
 import time
 from dataclasses import asdict
 from uuid import uuid4
-from .alpaca import Alpaca, check_ack
+from .alpaca import Alpaca, receipt, Uncertain
 from .core import Ticket, validate, Refused
 
 
@@ -24,6 +24,8 @@ class Journal:
         db.executescript("""
         CREATE TABLE IF NOT EXISTS scope(mode TEXT PRIMARY KEY, identity TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS reviews(id TEXT PRIMARY KEY,ticket TEXT NOT NULL,expires REAL NOT NULL,state TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS receipts(id TEXT PRIMARY KEY, content TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS cancel_reviews(id TEXT PRIMARY KEY,client TEXT NOT NULL,review TEXT NOT NULL,expires REAL NOT NULL,used INTEGER NOT NULL);
         CREATE TABLE IF NOT EXISTS audit(seq INTEGER PRIMARY KEY,id TEXT,event TEXT NOT NULL,at REAL NOT NULL);
         """)
         with db:
@@ -87,8 +89,25 @@ class Journal:
         return self.resolve(ref, ticket, response)
 
     def resolve(self, ref, ticket, response):
-        state = check_ack(response, ticket, ref)
+        latest = receipt(response, ticket, ref)
+        state = latest["status"]
         with self.db:
+            last = self.db.execute(
+                "SELECT content FROM receipts WHERE id=?", (ref,)
+            ).fetchone()
+            if last:
+                previous = json.loads(last[0])
+                terminal = {"filled", "canceled", "rejected", "expired", "replaced"}
+                if (
+                    previous["broker_id"] != latest["broker_id"]
+                    or previous["filled"] > latest["filled"]
+                    or (previous["status"] in terminal and latest != previous)
+                ):
+                    raise Uncertain("Conflicting or stale broker execution receipt.")
+            self.db.execute(
+                "INSERT OR REPLACE INTO receipts VALUES(?,?)",
+                (ref, json.dumps(latest, sort_keys=True)),
+            )
             self.db.execute("UPDATE reviews SET state=? WHERE id=?", (state, ref))
             self.audit(ref, state)
         return state
@@ -98,6 +117,65 @@ class Journal:
         if state == "review":
             raise Refused("Review has not been submitted.")
         return self.resolve(ref, ticket, adapter.lookup(ref))
+
+    def last_receipt(self, ref):
+        row = self.db.execute(
+            "SELECT content FROM receipts WHERE id=?", (ref,)
+        ).fetchone()
+        if not row:
+            raise Refused("No reconciled execution receipt.")
+        return json.loads(row[0])
+
+    def cancel_preview(self, adapter, ref):
+        self.reconcile(adapter, ref)
+        current = self.last_receipt(ref)
+        if current["status"] not in {"new", "accepted", "partially_filled"}:
+            raise Refused("Order lacks a cancellable reconciled state.")
+        if self.db.execute(
+            "SELECT 1 FROM cancel_reviews WHERE client=? AND used=1", (ref,)
+        ).fetchone():
+            raise Refused(
+                "Cancellation intent already committed; reconcile original order."
+            )
+        review_id = str(uuid4())
+        with self.db:
+            self.db.execute(
+                "INSERT INTO cancel_reviews VALUES(?,?,?,?,0)",
+                (review_id, ref, json.dumps(current, sort_keys=True), time.time() + 45),
+            )
+            self.audit(ref, "cancellation reviewed")
+        return review_id, current
+
+    def cancel_confirm(self, adapter, review_id, typed, authorized):
+        row = self.db.execute(
+            "SELECT client,review,expires,used FROM cancel_reviews WHERE id=?",
+            (review_id,),
+        ).fetchone()
+        if (
+            not row
+            or typed != review_id
+            or not authorized
+            or row[3]
+            or time.time() >= row[2]
+        ):
+            raise Refused(
+                "Cancellation review expired, used, unauthorized or mismatched."
+            )
+        ref, review, expires, _ = row
+        self.reconcile(adapter, ref)
+        current = self.last_receipt(ref)
+        if current != json.loads(review) or time.time() >= expires:
+            raise Refused("Order changed; review the new receipt.")
+        with self.db:
+            if self.db.execute(
+                "SELECT 1 FROM cancel_reviews WHERE client=? AND used=1", (ref,)
+            ).fetchone():
+                raise Refused("Cancellation intent already committed.")
+            self.db.execute("UPDATE cancel_reviews SET used=1 WHERE id=?", (review_id,))
+            self.audit(ref, "cancellation intent committed")
+        adapter.cancel(current["broker_id"])
+        # A 204 only accepts the request. A new lookup reports the actual state.
+        return self.reconcile(adapter, ref)
 
 
 def run(mode):
@@ -110,7 +188,13 @@ def run(mode):
     preview.add_argument("side", choices=["buy", "sell"])
     preview.add_argument("quantity", type=int)
     preview.add_argument("limit_cents", type=int)
-    for command in ("confirm", "reconcile"):
+    for command in (
+        "confirm",
+        "reconcile",
+        "receipt",
+        "preview-cancel",
+        "confirm-cancel",
+    ):
         subs.add_parser(command).add_argument("ref")
     subs.add_parser("halt")
     args = parser.parse_args()
@@ -178,5 +262,36 @@ def run(mode):
                 "Enter the exact review ID to authorize this order: "
             )
             print(journal.submit(adapter, args.ref, entered, enabled))
+        elif args.action == "receipt":
+            print(json.dumps(journal.last_receipt(args.ref), indent=2))
+        elif args.action == "preview-cancel":
+            if os.environ.get(prefix + "CANCEL_AUTHORIZED") != "yes":
+                raise Refused("Separate cancellation authorization required.")
+            review, current = journal.cancel_preview(adapter, args.ref)
+            print(mode.upper(), "Cancel review", review, json.dumps(current))
+        elif args.action == "confirm-cancel":
+            if not sys.stdin.isatty():
+                raise Refused("Interactive cancellation confirmation required.")
+            row = db.execute(
+                "SELECT review FROM cancel_reviews WHERE id=?", (args.ref,)
+            ).fetchone()
+            if not row:
+                raise Refused("Unknown cancellation review.")
+            print(
+                mode.upper(),
+                "Account ends",
+                account[-4:],
+                "Review cancellation",
+                row[0],
+            )
+            typed = getpass.getpass("Enter the exact cancellation review ID: ")
+            print(
+                journal.cancel_confirm(
+                    adapter,
+                    args.ref,
+                    typed,
+                    os.environ.get(prefix + "CANCEL_AUTHORIZED") == "yes",
+                )
+            )
         else:
             print(journal.reconcile(adapter, args.ref))

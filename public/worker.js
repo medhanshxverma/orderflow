@@ -20,7 +20,11 @@ function apply(session,commands){
 }
 async function receive({request,mode,commands=[]}){
     try{
-        if(!Array.isArray(commands)||!['submit','restore'].includes(mode))throw Error('Unknown matching request');
+        if(!Array.isArray(commands)||!['submit','restore','inspect'].includes(mode))throw Error('Unknown matching request');
+        if(mode==='inspect'){
+            const view=await fresh();apply(view,commands);
+            postMessage({request,frame:view.frame,lastSequence:view.events.at(-1)?.seq??0});return;
+        }
         if(mode==='restore'){
             const candidate=await fresh();
             apply(candidate,commands);

@@ -25,3 +25,23 @@ jobs:
       - run: npx playwright install --with-deps chromium && npm run test:browser
         working-directory: build/portfolio
 
+      - name: Exercise the embedded live matching engine
+        working-directory: build/portfolio
+        run: |
+          npm run preview > /tmp/portfolio-card-preview.log 2>&1 &
+          node --input-type=module <<'JS'
+          import {chromium} from '@playwright/test';
+          const browser = await chromium.launch();
+          try {
+            const page = await browser.newPage({viewport:{width:320,height:844}});
+            await page.goto('http://127.0.0.1:4173/portfolio/');
+            const card = page.getByRole('region',{name:'OrderFlow electronic markets laboratory'});
+            await card.scrollIntoViewIfNeeded();
+            const mini = card.frameLocator('iframe');
+            await mini.getByRole('button',{name:'Buy 12 shares'}).click();
+            await mini.getByText('Filled 12 against #41.').waitFor();
+            if (await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)) throw Error('320px overflow');
+            await mini.getByRole('button',{name:'Reset'}).click();
+            await mini.getByText('Three FIFO asks at $100.01. Front of queue on the left.').waitFor();
+          } finally { await browser.close(); }
+          JS

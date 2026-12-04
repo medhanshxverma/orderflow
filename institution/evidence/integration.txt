@@ -1,0 +1,3 @@
+Loopback HTTP check passed: registration, CSRF, private record, preview, fill, evidence and account deletion
+WASM desk verified: fills, accounting, reserves, FIFO counterparty, cancellation, quote revision and pause
+DOM interactions passed: recorded network seek and step, collateral recovery, ticket preview/confirm, WASM fill and halt

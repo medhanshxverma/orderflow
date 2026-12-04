@@ -87,3 +87,5 @@ Use the Index for all destinations and Cmd/Ctrl+K for search. The Analyst offers
 
 Medhansh supplied the product direction, learning goals and specification. Codex assisted with software implementation, performed the documented experiments and prepared these initial reports. Contributions should include a reproducible issue or command, the observed and expected evidence, and a regression check for changed matching or accounting behavior. See [the project license](LICENSE).
 
+
+[Seven illustrated research reports](perf/JOURNAL.md) · [Extended performance and liquidity studies](perf/README.md) · [Public performance and accessibility measurements](docs/PERFORMANCE.md)

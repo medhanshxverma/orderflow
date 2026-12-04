@@ -19,6 +19,32 @@ function desk(action,...args){
     return new Promise((resolve,reject)=>{pending.set(++nextID,{resolve,reject});worker.postMessage({id:nextID,action,args});});
 }
 
+async function collateralFrames(el){
+    const response=await fetch(new URL("./data/collateral.json",import.meta.url));
+    if(!response.ok)throw Error("Collateral recording unavailable.");
+    const data=await response.json();
+    const panel=document.createElement("section");
+    panel.innerHTML=`<h2>Collateral under failure</h2><p>Follow the same $100 of cash and ten ALPHA shares across two account-bound gateways.</p>
+    <label>Collateral event<select class="collateral-select"></select></label><p class="inst-event" aria-live="polite"></p>
+    <div class="inst-tbl"><table><thead><tr><th>Simulated account</th><th>Cash</th><th>Buy reserves</th><th>Available cash</th><th>ALPHA shares</th><th>Available ALPHA</th></tr></thead><tbody></tbody></table></div>
+    <p class="inst-note"></p>`;
+    el.append(panel);
+    const select=panel.querySelector("select");
+    for(const event of data.events){
+        const option=document.createElement("option");option.value=event.step;option.textContent="Event "+event.step+" of "+data.events.length;select.append(option);
+    }
+    function draw(){
+        const event=data.events[Number(select.value)-1];
+        panel.querySelector(".inst-event").textContent=event.detail;
+        panel.querySelector("tbody").innerHTML=Object.entries(event.accounts).map(([name,row])=>{
+            const balance=row.ALPHA;
+            return '<tr><th scope="row">'+safe(name)+'</th>'+[money(balance.cash),money(balance.reserved_cash),money(balance.available_cash),balance.shares,balance.available_shares].map(v=>'<td>'+safe(v)+'</td>').join('')+'</tr>';
+        }).join('');
+    }
+    select.onchange=draw;draw();
+    panel.querySelector(".inst-note").textContent=data.id+" · "+data.checks.length+" recorded checks. Buy reserves span both instruments.";
+}
+
 async function network(el){
     el.innerHTML=`<header class="pagehead"><p class="inst-kicker">Engine Room</p><h1>Market Network</h1><p>Trace a command through a crash, a leadership change, and recovery.</p></header><p role="status">Loading the recorded experiment…</p>`;
     dataPromise ??=fetch(reportSource).then(r=>{if(!r.ok)throw Error("Recovery recording unavailable.");return r.json();}).catch(e=>{dataPromise=null;throw e;});
@@ -47,6 +73,7 @@ async function network(el){
     el.querySelector('[data-action="prev"]').onclick=()=>{if(i>0)i--;show();};
     el.querySelector('[data-action="next"]').onclick=()=>{if(i<report.events.length-1)i++;show();};
     show();
+    await collateralFrames(el);
 }
 
 async function trading(el){

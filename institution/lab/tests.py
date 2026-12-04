@@ -356,7 +356,9 @@ class BrokerContracts(SimpleTestCase):
             journal.reconcile(adapter, ref)
         adapter.lookup.return_value = {
             "client_order_id": ref,
-            "id": "broker",
+            "id": str(uuid4()),
+            "filled_qty": "0",
+            "filled_avg_price": None,
             "type": "limit",
             "time_in_force": "day",
             "limit_price": "10.00",
@@ -422,3 +424,56 @@ class ConcurrentConfirmation(TransactionTestCase):
         state = FakeAccount.objects.get(owner=user).state
         self.assertEqual(len(state["orders"]), 1)
         self.assertEqual(len(state["events"]), 1)
+
+
+class ReconciledCancellation(SimpleTestCase):
+    def test_explicit_cancel_and_receipt_after_fill_race(self):
+        adapter = Mock()
+        adapter.account.side_effect = FakeBroker().account
+        db = sqlite3.connect(":memory:")
+        journal = Journal(db, "paper", "acct")
+        t = Ticket.parse(TICKET)
+        ref = journal.preview(adapter, t)
+        broker_id = str(uuid4())
+        ack = {
+            "client_order_id": ref,
+            "id": broker_id,
+            "type": "limit",
+            "time_in_force": "day",
+            "limit_price": "10.00",
+            "side": "buy",
+            "qty": "7",
+            "symbol": "SIM",
+            "status": "new",
+            "filled_qty": "0",
+            "filled_avg_price": None,
+        }
+        adapter.submit.return_value = ack
+        journal.submit(adapter, ref, ref, lambda: True)
+        adapter.lookup.return_value = ack
+        cancel, _ = journal.cancel_preview(adapter, ref)
+        with self.assertRaises(Refused):
+            journal.cancel_confirm(adapter, cancel, cancel, False)
+        partial = dict(
+            ack, status="partially_filled", filled_qty="2", filled_avg_price="9.99"
+        )
+        adapter.lookup.return_value = partial
+        with self.assertRaises(Refused):
+            journal.cancel_confirm(adapter, cancel, cancel, True)
+        adapter.cancel.assert_not_called()
+        current, _ = journal.cancel_preview(adapter, ref)
+        terminal = dict(partial, status="canceled")
+        adapter.lookup.side_effect = [partial, terminal]
+        self.assertEqual(
+            journal.cancel_confirm(adapter, current, current, True), "canceled"
+        )
+        adapter.cancel.assert_called_once_with(broker_id)
+        with self.assertRaises(Refused):
+            journal.cancel_confirm(adapter, current, current, True)
+        self.assertEqual(journal.last_receipt(ref)["filled"], 2)
+        adapter.lookup.side_effect = None
+        adapter.lookup.return_value = ack
+        with self.assertRaises(Uncertain):
+            journal.reconcile(adapter, ref)
+        self.assertEqual(journal.last_receipt(ref)["status"], "canceled")
+        db.close()

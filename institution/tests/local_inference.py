@@ -1,6 +1,7 @@
 """Check grounded responses from a real loopback model through an authenticated private API."""
 
 import argparse
+import hashlib
 from http.cookiejar import CookieJar
 import json
 from pathlib import Path
@@ -19,7 +20,15 @@ QUESTIONS = [
 ]
 
 
-def run(port, output):
+def checksum(path):
+    h = hashlib.sha256()
+    with path.open("rb") as source:
+        for block in iter(lambda: source.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def run(port, output, model, runtime, weights):
     report = json.loads(
         (
             Path(__file__).resolve().parents[2] / "public/data/institution.json"
@@ -111,9 +120,9 @@ def run(port, output):
             raise ValueError("Research inference changed account state.")
         evidence = {
             "experiment": "local-model-citation-selection-01",
-            "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
-            "runtime": "llama.cpp b13000 CPU, four threads, one slot, 2048-token context",
-            "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+            "model": model,
+            "runtime": runtime,
+            "model_sha256": checksum(weights),
             "public_corpus": report["id"],
             "retrieval": "Up to three cited events ranked by term overlap and inverse document frequency.",
             "out_of_scope_abstained": abstained,
@@ -140,5 +149,19 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument(
+        "--model", required=True, help="Operator-supplied model name and quantization."
+    )
+    parser.add_argument(
+        "--runtime",
+        required=True,
+        help="Actual inference server build and hardware configuration.",
+    )
+    parser.add_argument(
+        "--weights",
+        type=Path,
+        required=True,
+        help="Local model file to hash for reproduction.",
+    )
     args = parser.parse_args()
-    run(args.port, args.output)
+    run(args.port, args.output, args.model, args.runtime, args.weights)

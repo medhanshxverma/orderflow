@@ -170,7 +170,9 @@ def main():
         execute([*manage, "test", "lab", "--verbosity", "2"], env=env, cwd=HERE)
     else:
         execute([*manage, "migrate", "--no-input"], env=env, cwd=HERE)
+        execute([manage[0], HERE / "lab/db_access.py"], env=env, cwd=HERE)
         if args.action == "start":
+            env["PGUSER"] = "orderflow_app"
             execute(
                 [*manage, "runserver", f"127.0.0.1:{args.port}", "--noreload"],
                 env=env,
@@ -181,4 +183,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        print("Private listener stopped.")

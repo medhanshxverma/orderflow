@@ -15,3 +15,5 @@ assert.ok((await send('submit',[[2,1,2,0,0,4,0,0],bad])).error);
 const next=await send('submit',[[2,1,2,0,0,3,0,0]]);assert.equal(next.frame.book[0].shown,17);assert.equal(next.tapeLength,2);
 console.log('Invalid restore and failed multi-command submission preserved the original worker session.');
 
+const base=await send('inspect',[seed]);assert.equal(base.frame.book[0].shown,20);
+const afterInspect=await send('submit',[[3,1,3,0,0,3,0,0]]);assert.equal(afterInspect.frame.book[0].shown,14);

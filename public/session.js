@@ -31,7 +31,13 @@ function update(mode,source){
 }
 export const restore=commands=>update('restore',commands);
 export function submit(op,side,price,quantity,tif=0,peak=0,target=null){
-    return update('submit',()=>{const n=tape.length+1;return [[n,op,target??(1000+n),side,price,quantity,tif,peak]];});
+    return update('submit',()=>{
+        const usedCommands=new Set(tape.map(c=>String(c[0]))),usedOrders=new Set(tape.map(c=>String(c[2])));
+        let command=tape.length+1,order=1000+command;
+        while(usedCommands.has(String(command)))command++;
+        while(usedOrders.has(String(order)))order++;
+        return [[command,op,target??order,side,price,quantity,tif,peak]];
+    });
 }
 export function fork(origin="Synthetic exchange session"){branch={origin,tape:tape.slice(),book:state.book.slice(),seq:history.at(-1)?.seq??0};}
 export async function original(){if(branch){await restore(branch.tape);branch=null;}}
@@ -44,10 +50,21 @@ export function depth(book=state.book){
     return result.map((m,s)=>Array.from(m,([price,orders])=>({price,orders:orders.sort((a,b)=>a.priority-b.priority),qty:orders.reduce((x,o)=>x+o.shown,0)})).sort((a,b)=>s?a.price-b.price:b.price-a.price));
 }
 export function stats(book=state.book){const [b,a]=depth(book);return {bid:b[0]?.price,ask:a[0]?.price,spread:b.length&&a.length?a[0].price-b[0].price:null,buy:b.reduce((s,x)=>s+x.qty,0),sell:a.reduce((s,x)=>s+x.qty,0)};}
-export function snapshot(){return {version:1,instrument:'OFX',commands:tape};}
+export function snapshot(){return {version:1,instrument:'OFX',commands:tape,...(branch?{fork:{at:branch.tape.length,origin:branch.origin}}:{})};}
 export function safeTape(value){
     if(value?.version!==1 || value.instrument!=='OFX'||!Array.isArray(value.commands)||value.commands.length>4096)throw Error('Invalid version or size');
     for(const c of value.commands)if(!Array.isArray(c)||c.length!==8||!c.every((n,i)=>i===0||i===2?(/^(0|[1-9][0-9]{0,18})$/.test(String(n))&&BigInt(n)<=9223372036854775807n&&(typeof n==='string'||Number.isSafeInteger(n))):Number.isInteger(n)&&Math.abs(n)<=2147483647))throw Error('Invalid command field');
     return value.commands;
 }
 
+
+export async function restoreSnapshot(value){
+    const commands=safeTape(value);let savedBranch=null;
+    if(value.fork!==undefined){
+        const f=value.fork;
+        if(!f||!Number.isInteger(f.at)||f.at<0||f.at>commands.length||typeof f.origin!=='string'||f.origin.length>300)throw Error('Invalid fork metadata');
+        const original=commands.slice(0,f.at),view=await ask('inspect',original);
+        savedBranch={origin:f.origin,tape:original,book:view.frame.book,seq:view.lastSequence};
+    }
+    await restore(commands);branch=savedBranch;
+}
