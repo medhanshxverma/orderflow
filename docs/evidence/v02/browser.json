@@ -1,0 +1,242 @@
+{
+  "runs": [
+    {
+      "browser": "chromium",
+      "version": "159.0.8154.6",
+      "status": "passed"
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "status": "passed"
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "status": "passed"
+    }
+  ],
+  "accessibility": [
+    {
+      "route": "overview-light",
+      "violations": []
+    },
+    {
+      "route": "overview-dark",
+      "violations": []
+    },
+    {
+      "route": "quant",
+      "violations": []
+    },
+    {
+      "route": "strategy",
+      "violations": []
+    },
+    {
+      "route": "derivatives",
+      "violations": []
+    },
+    {
+      "route": "risk",
+      "violations": []
+    },
+    {
+      "route": "trading",
+      "violations": []
+    },
+    {
+      "route": "network",
+      "violations": []
+    },
+    {
+      "route": "engine",
+      "violations": []
+    },
+    {
+      "route": "journal",
+      "violations": []
+    },
+    {
+      "route": "settings",
+      "violations": []
+    },
+    {
+      "route": "about",
+      "violations": []
+    }
+  ],
+  "timing": {
+    "navigation": {
+      "name": "http://127.0.0.1:8080/",
+      "entryType": "navigation",
+      "startTime": 0,
+      "duration": 81.79999999998836,
+      "navigationId": 6647,
+      "initiatorType": "navigation",
+      "deliveryType": "",
+      "nextHopProtocol": "http/1.0",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/html",
+      "contentEncoding": "",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedRouterSource": "",
+      "workerFinalRouterSource": "",
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 0.29999999998835847,
+      "domainLookupStart": 1.5,
+      "domainLookupEnd": 1.599999999976717,
+      "connectStart": 1.599999999976717,
+      "secureConnectionStart": 0,
+      "connectEnd": 1.7999999999883585,
+      "requestStart": 2,
+      "responseStart": 7.7000000000116415,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 7.7000000000116415,
+      "responseEnd": 8.700000000011642,
+      "transferSize": 32758,
+      "encodedBodySize": 32458,
+      "decodedBodySize": 32458,
+      "responseStatus": 200,
+      "serverTiming": [],
+      "unloadEventStart": 0,
+      "unloadEventEnd": 0,
+      "domInteractive": 32.09999999997672,
+      "domContentLoadedEventStart": 81,
+      "domContentLoadedEventEnd": 81,
+      "domComplete": 81.70000000001164,
+      "loadEventStart": 81.79999999998836,
+      "loadEventEnd": 81.79999999998836,
+      "type": "navigate",
+      "redirectCount": 0,
+      "activationStart": 0,
+      "criticalCHRestart": 0,
+      "notRestoredReasons": null,
+      "confidence": {
+        "randomizedTriggerRate": 0.4994798,
+        "value": "high"
+      }
+    },
+    "resources": [
+      {
+        "name": "/assets/serif.woff2",
+        "bytes": 21332,
+        "duration": 12.299999999988358
+      },
+      {
+        "name": "/session.js",
+        "bytes": 4591,
+        "duration": 12.700000000011642
+      },
+      {
+        "name": "/assets/italic.woff2",
+        "bytes": 22428,
+        "duration": 10.599999999976717
+      },
+      {
+        "name": "/style.css",
+        "bytes": 12998,
+        "duration": 9.600000000034925
+      },
+      {
+        "name": "/assets/mark.svg",
+        "bytes": 535,
+        "duration": 12.899999999965075
+      },
+      {
+        "name": "/app.js",
+        "bytes": 15263,
+        "duration": 11.099999999976717
+      },
+      {
+        "name": "/ui.js",
+        "bytes": 1266,
+        "duration": 2
+      },
+      {
+        "name": "/assets/body.woff2",
+        "bytes": 14500,
+        "duration": 34.20000000001164
+      },
+      {
+        "name": "/assets/body-semibold.woff2",
+        "bytes": 14444,
+        "duration": 31.900000000023283
+      },
+      {
+        "name": "/assets/mono.woff2",
+        "bytes": 15008,
+        "duration": 31.899999999965075
+      }
+    ]
+  },
+  "viewports": [
+    {
+      "theme": "light",
+      "width": 320,
+      "actual": 320
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "actual": 390
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "actual": 768
+    },
+    {
+      "theme": "light",
+      "width": 1280,
+      "actual": 1280
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "actual": 1440
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "actual": 1920
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "actual": 320
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "actual": 390
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "actual": 768
+    },
+    {
+      "theme": "dark",
+      "width": 1280,
+      "actual": 1280
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "actual": 1440
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "actual": 1920
+    }
+  ],
+  "overflows": [],
+  "errors": []
+}

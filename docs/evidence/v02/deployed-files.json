@@ -1,0 +1,418 @@
+{
+  "orderflowUrl": "https://medhanshxverma.github.io/orderflow/",
+  "testedGitRevision": "c8d9665413f310fcf20dc41dcf9e4098b6218c19",
+  "verifiedPublicAssets": 78,
+  "publicAssets": [
+    {
+      "path": "NOTICE.txt",
+      "bytes": 1470,
+      "sha256": "aec78aeddb7ca06f4973ae092b7b9e51b56277ee204f690c4ded41c25cfb8453"
+    },
+    {
+      "path": "analyst.js",
+      "bytes": 3954,
+      "sha256": "bf6160c1829a5e057aa388509ecdc21c46d34bbfa4f0431ec6966de6c0492039"
+    },
+    {
+      "path": "app.js",
+      "bytes": 14963,
+      "sha256": "687b8d627bf59f59bfef77de9e390207cae9afc837ffaf738b3ff580e00ff982"
+    },
+    {
+      "path": "assets/body-semibold.woff2",
+      "bytes": 14144,
+      "sha256": "6bb2b2645ba5eeaecf56322c543fa3a75b87b927977b9c03b1dabc4205089120"
+    },
+    {
+      "path": "assets/body.woff2",
+      "bytes": 14200,
+      "sha256": "4ab51eb2cd7305d177187908d6397474d4520663f6c6e572feb0a64f4fa80006"
+    },
+    {
+      "path": "assets/dm-sans-LICENSE.txt",
+      "bytes": 4502,
+      "sha256": "6fbd040a29c2037a765dfb9f2561e9965b5c95c6dcb5dce516089d63d5f17af7"
+    },
+    {
+      "path": "assets/figures/forecast.png",
+      "bytes": 35695,
+      "sha256": "2e6e598eaf62dfa8d57b757f081c08125757306b4422fdffcb7e7ebb57643c0f"
+    },
+    {
+      "path": "assets/figures/liquidity.png",
+      "bytes": 52001,
+      "sha256": "5adc4d555691a03fbcefae6f661309c7f57004ecfb688d8aa04102a008c58905"
+    },
+    {
+      "path": "assets/figures/matching.png",
+      "bytes": 47147,
+      "sha256": "b567d4b510f7a593cb9b86dbc3e4e9a77d81b4cf5fb6da2023af6774a794263b"
+    },
+    {
+      "path": "assets/figures/pricing.png",
+      "bytes": 44888,
+      "sha256": "be6890df48d7608c177136dce1eb415a59f52b412440dec08644231870a6dacf"
+    },
+    {
+      "path": "assets/figures/recovery.png",
+      "bytes": 45357,
+      "sha256": "98ab31199d77a6640747699abf528c40a9612b8746f0ce0499a2aa6d866099f3"
+    },
+    {
+      "path": "assets/figures/runtimes.png",
+      "bytes": 38881,
+      "sha256": "3154c7a2fab525232c263fd014548b461028b1d0063dec9bb3c574a25da5dcf9"
+    },
+    {
+      "path": "assets/figures/strategy.png",
+      "bytes": 53764,
+      "sha256": "0df333df35c288a40073412e9ee65538bf4e373df0a32b4061192b5e14cf73fb"
+    },
+    {
+      "path": "assets/ibm-plex-mono-LICENSE.txt",
+      "bytes": 5299,
+      "sha256": "23b0a9d0c6d3f140a0b77e483c5cfa6bba574325ef5cb189ed9f2fec4884533f"
+    },
+    {
+      "path": "assets/instrument-serif-LICENSE.txt",
+      "bytes": 4532,
+      "sha256": "b6106a757902d2d412e09d94dc4a226fe3da80485208a98003969f1b8b6b1d74"
+    },
+    {
+      "path": "assets/italic.woff2",
+      "bytes": 22128,
+      "sha256": "5a51946dfffa82972bc98745359c46761515641fda557c25116459a9f83da4a7"
+    },
+    {
+      "path": "assets/mark.svg",
+      "bytes": 235,
+      "sha256": "e8be119802907a69f4050b5a6ef600cf2f84a26da903294a5388d77792c50859"
+    },
+    {
+      "path": "assets/matcher.wasm",
+      "bytes": 47995,
+      "sha256": "3e5dbb2b0e34cefba92347d5d8ecb06687a82b717a042ad3c16def08273d0b12"
+    },
+    {
+      "path": "assets/mono.woff2",
+      "bytes": 14708,
+      "sha256": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7"
+    },
+    {
+      "path": "assets/serif.woff2",
+      "bytes": 21032,
+      "sha256": "5eb09b5ac0e28b67c2f041c8ba6d244604ca0c0980d65912ab2d47fed84ddc31"
+    },
+    {
+      "path": "assets/social.png",
+      "bytes": 179079,
+      "sha256": "724f33f69856e65dccc6bfea0fdfeb36e084f8200eff6964876c5a76634df6dd"
+    },
+    {
+      "path": "assets/trials.wasm",
+      "bytes": 48813,
+      "sha256": "6f07fb84cdde909853bb6af4b9f7bcdb98f219a1d598f8a3447ade4e40662b32"
+    },
+    {
+      "path": "data/benchmark.json",
+      "bytes": 38151,
+      "sha256": "297c5ba88a8782868c1dd4412c253b95dcc2287ebd085f1e518811e434fd00bf"
+    },
+    {
+      "path": "data/collateral.json",
+      "bytes": 7493,
+      "sha256": "7575d8ab4005154dcabd5ff12992657a7047df429d1ba464874926708e3b6b4c"
+    },
+    {
+      "path": "data/history.json",
+      "bytes": 36971,
+      "sha256": "a7cc67b9c143630bdf1f58f691c6f0ff7b2b2a9a4d9cdc817eaf019175bd2383"
+    },
+    {
+      "path": "data/institution.json",
+      "bytes": 5006,
+      "sha256": "92b82633ae7eaefdc558dc6ffe9f5e6f02cde361e3aac25dacd52728a8ea202a"
+    },
+    {
+      "path": "data/journal.json",
+      "bytes": 12419,
+      "sha256": "163fdd8648d2a23fa6c84de8b3fe6ae3265e5bed6d33b3fcd615da5184ef0455"
+    },
+    {
+      "path": "data/performance.json",
+      "bytes": 17990,
+      "sha256": "a159476fbd69bef2cac751cd271da88ff63f37b4b0d3adff7758321a44665ce5"
+    },
+    {
+      "path": "data/runtimes.json",
+      "bytes": 2712,
+      "sha256": "03cfb4a915d42b2d45cc265764520ecf07528b34cd424c45ce1a2383d87da8d7"
+    },
+    {
+      "path": "desk-ledger.js",
+      "bytes": 6031,
+      "sha256": "1edbebc0b47d4a836dbbfc148ae90f7aa5b9ccada08c8c0af091aa785835c134"
+    },
+    {
+      "path": "desk-worker.js",
+      "bytes": 857,
+      "sha256": "57141c91df9a829e872d6d2b1a486b37405654771d45c02ebba7bb1686be29ed"
+    },
+    {
+      "path": "engine-api.js",
+      "bytes": 1202,
+      "sha256": "1ca32ef73c2a21c0dffe9791cde9e568252b57f616a1f5c46a80325d78e4837a"
+    },
+    {
+      "path": "exchange.js",
+      "bytes": 11282,
+      "sha256": "de2faacb1c653d124bd5fbfe37ddc35d5978bba16d50646dd24ee6cf16369f71"
+    },
+    {
+      "path": "floor-art.js",
+      "bytes": 4963,
+      "sha256": "c364a4ef209fa7fe74088a61abfee179aea1bdfff60b90d275f4ac56b9203c6f"
+    },
+    {
+      "path": "history-view.css",
+      "bytes": 2710,
+      "sha256": "c33881d55e6840523963d1c57c58627a7033a0e6794fa09a4add7a0c29511459"
+    },
+    {
+      "path": "history-view.js",
+      "bytes": 15165,
+      "sha256": "c0cef93ad9cc54749ffdbe543953c2a10db36fdd28ac612a6b9194dc661a8a68"
+    },
+    {
+      "path": "index.html",
+      "bytes": 32458,
+      "sha256": "8d8133ea24302646e3cee94e84d0b3b55e845e73bbf70568b6dcf70bebcb2eea"
+    },
+    {
+      "path": "institution-view.css",
+      "bytes": 2848,
+      "sha256": "26707838dff84c3cc8dbb1cf797524e3b8cb1f67a0fbe3bdacc83eb5c0e3f84f"
+    },
+    {
+      "path": "institution-view.js",
+      "bytes": 13201,
+      "sha256": "880db61b221d117a798f93e0df1ced6e480d09a8d298d7554193842cbd7eea40"
+    },
+    {
+      "path": "landing.js",
+      "bytes": 2729,
+      "sha256": "0b23a07a8a3ae9b98b529a9980c9400f0d84f04dba9bdaf41971bc18dccc1f17"
+    },
+    {
+      "path": "licenses/LICENSE-APACHE.txt",
+      "bytes": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "path": "licenses/LICENSE-MIT.txt",
+      "bytes": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "path": "licenses/LLVM.txt",
+      "bytes": 16703,
+      "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b"
+    },
+    {
+      "path": "licenses/OrderFlow-MIT.txt",
+      "bytes": 1079,
+      "sha256": "4f929502bc3c8385c94555672081c8214221b0d30262cf68d90fa473977c6ebb"
+    },
+    {
+      "path": "licenses/WASI-libc.txt",
+      "bytes": 910,
+      "sha256": "2711a8b5a5cdfef0e639f96c1aca12ae23d7d64a02d0507f1bdf14d2b27bbc3a"
+    },
+    {
+      "path": "licenses/fts-musl-fts-COPYING.txt",
+      "bytes": 1514,
+      "sha256": "55af87e4017668f54467a3380e7ebbac5e672d8c763bfe95e6fc882a6fdc4046"
+    },
+    {
+      "path": "licenses/libc-bottom-half-cloudlibc-LICENSE.txt",
+      "bytes": 1292,
+      "sha256": "c8b789cf5a746611e6300a0cc7750dbf92b61912a709d04e639245f7290656d0"
+    },
+    {
+      "path": "licenses/libc-top-half-musl-COPYRIGHT.txt",
+      "bytes": 6196,
+      "sha256": "b870108ec5e7790e9f9919064f1b9421d62d5f9b0e6c230c6adf7ea2da62e97b"
+    },
+    {
+      "path": "mini.css",
+      "bytes": 1136,
+      "sha256": "ba0461fff1131937189e78255ded59cebf92ecf8b71858794982823a2afae502"
+    },
+    {
+      "path": "mini.html",
+      "bytes": 759,
+      "sha256": "f219829c9f7c9273c287f70e97e0619b2506e06a42204ffea927cccd49a9e8ca"
+    },
+    {
+      "path": "mini.js",
+      "bytes": 1703,
+      "sha256": "1916c281e225fe2c749b4bfe3450315d3165aeb3860421555945cc42fe2d8faf"
+    },
+    {
+      "path": "performance-view.css",
+      "bytes": 1942,
+      "sha256": "f180b83fb22d83c3e5476057a8f1a6d4cfa50631fa6d92a132abb8a3331b166a"
+    },
+    {
+      "path": "performance-view.js",
+      "bytes": 9114,
+      "sha256": "edabbcb734b9215c5a5fb11ccf441cbb74da4d7d991d45d6548d57bef87d7208"
+    },
+    {
+      "path": "quant/equity-v02.json",
+      "bytes": 2641,
+      "sha256": "4211b3466e5defb0af5e20077acea0af65cd0813b21b1fbfde291c2230f78076"
+    },
+    {
+      "path": "quant/exchange-run.mjs",
+      "bytes": 2956,
+      "sha256": "2572d5327d960fad58fbfc6e370e53f808b52129a3870b91cdd3d32b82a88714"
+    },
+    {
+      "path": "quant/execution-v02.json",
+      "bytes": 15630,
+      "sha256": "97bfe08a14e3dc518b34f66e1cd04fc67cf66cb1cd6ed63d0496fce4ca7fa6b9"
+    },
+    {
+      "path": "quant/fi-study.json",
+      "bytes": 4666,
+      "sha256": "d93684487dd236bd51873e25ef38f15067c5a6095ba6462dba92222b7302b64f"
+    },
+    {
+      "path": "quant/fi-v02.json",
+      "bytes": 32525,
+      "sha256": "21b4ae26bf9bae7e4e978ebb54c01f2350f5449cbafa21ad2b4131892f119cd5"
+    },
+    {
+      "path": "quant/fx-intervals-v02.json",
+      "bytes": 1127,
+      "sha256": "959b73a17baec7bdfc69b90a89a80f7dbcde6efd42c1ce037efd82bf8c5b0cca"
+    },
+    {
+      "path": "quant/fx.json",
+      "bytes": 54619,
+      "sha256": "8b169f468bbb5af875552d8974823c24f9e72f6afa5614eef27fd6804978ca1e"
+    },
+    {
+      "path": "quant/gbp.json",
+      "bytes": 54695,
+      "sha256": "fe65e3c6e26f229780c8794063cec9f1926f7405a1c9840629ce46cd27fb43cc"
+    },
+    {
+      "path": "quant/index.js",
+      "bytes": 32934,
+      "sha256": "b24690947c37664b32f952fed47ca41f3ebbfea4b90ad8fe4ae1f1b911b710ba"
+    },
+    {
+      "path": "quant/multi-risk.mjs",
+      "bytes": 1987,
+      "sha256": "55763db21303ca3f55a7e3c3e1c7286815a241ab26d4dea3520f54e8d56463db"
+    },
+    {
+      "path": "quant/portfolio.mjs",
+      "bytes": 8701,
+      "sha256": "1c694564f7ac73c0c83c50c436f2886758c82a353beb9d5e7a76487986d08d5f"
+    },
+    {
+      "path": "quant/pricing.mjs",
+      "bytes": 7800,
+      "sha256": "57c907a57eb4634d4536457b7550f6b34e6c515c425432aa8fa624719559ceb2"
+    },
+    {
+      "path": "quant/quant.css",
+      "bytes": 3270,
+      "sha256": "4ca22ca54a17d6e24c30fc2c88f4bb91d574a413b98cc8d92eb8230a32f70915"
+    },
+    {
+      "path": "quant/signals.json",
+      "bytes": 127112,
+      "sha256": "c76c730648957bd3360f25e4957c6817ca98fea57667b014b820812b4a9a3b6d"
+    },
+    {
+      "path": "quant/strategy-worker.js",
+      "bytes": 466,
+      "sha256": "b206b98e5b3c1bd011cefba1a42477cdf28c951a022c44fa52be1453fae9a0c5"
+    },
+    {
+      "path": "quant/studies.json",
+      "bytes": 90357,
+      "sha256": "0f1bba5161bfd8838b63a3504fc80b3a1d59fe57dc7080f892871fbacab54480"
+    },
+    {
+      "path": "quant/surface.mjs",
+      "bytes": 1023,
+      "sha256": "0112a4a184e2361a2674b20735c1eb455bada882aede49b582f4a1acc9706fc8"
+    },
+    {
+      "path": "quant/v02-view.js",
+      "bytes": 6852,
+      "sha256": "58254c67d7c4112d4f28c626b1ef0f1e9c59f176d23db9811d4a7f768ed40fea"
+    },
+    {
+      "path": "quant/verification.json",
+      "bytes": 4359,
+      "sha256": "3d0e9692d797ffa5e8ab78413bbee90b778dcc175ee4d70c4ddfe2feb4666b14"
+    },
+    {
+      "path": "research-view.js",
+      "bytes": 10757,
+      "sha256": "8b66059710af95b94068aa9e8a286ed05873440d92feb0ec73ff7fbac6b22a38"
+    },
+    {
+      "path": "session.js",
+      "bytes": 4291,
+      "sha256": "01194fbdfbc0ba6252c8527e51ee45c9ad73955b5801cddedd12d7f6e22aa547"
+    },
+    {
+      "path": "style.css",
+      "bytes": 12698,
+      "sha256": "4587664f3729e83348ac305a324a177208c6a8a1c3f4d5ccf70de9d8780b845f"
+    },
+    {
+      "path": "trial-worker.js",
+      "bytes": 1056,
+      "sha256": "d88d9e915947dbf0aa122dedba4a4f103bac5eb664e676d3000ffb865fa645dd"
+    },
+    {
+      "path": "ui.js",
+      "bytes": 966,
+      "sha256": "5aacbb1e764e4aa6dd6827944e1435ffebf812d833a48e8d2c6c9cd72c68d0f1"
+    },
+    {
+      "path": "worker.js",
+      "bytes": 2151,
+      "sha256": "f3ae25ed72b0f63874cbc1049dec4d8af6fc50404a191e80977caeec0c8f531d"
+    }
+  ],
+  "portfolio": [
+    {
+      "url": "https://medhanshxverma.github.io/portfolio/",
+      "orderflowLinks": 3,
+      "iframe": "https://medhanshxverma.github.io/orderflow/mini.html",
+      "existingProjectNames": [
+        "pitchvision",
+        "faultline",
+        "playground"
+      ]
+    },
+    {
+      "url": "https://medhanshxverma.github.io/portfolio/projects/",
+      "orderflowLinks": 3,
+      "iframe": "https://medhanshxverma.github.io/orderflow/mini.html",
+      "existingProjectNames": [
+        "pitchvision",
+        "faultline"
+      ]
+    }
+  ]
+}

@@ -50,3 +50,18 @@ The measurements establish a change in startup work. They did not establish an i
 | Portfolio click to visible fill, first / second job | 61 / 44 ms | 52 / 70 ms |
 
 Resource Timing transfer sizes include response headers on the local test server. The portfolio rows in the resource table isolate the embedded document. Its host's original scripts also contribute to the whole-page Lighthouse result. The generated initial homepage grows from 4,413 to 32,458 bytes, or 1,774 to 5,532 bytes in a local gzip comparison, and includes the opening queue and accessible inspection controls. Startup font choices preserve the original typography. In v0.2 the 47,995-byte matcher is fetched on demand. Separate post-interaction probes timed compile calls at 0.4–0.6 ms and instantiation/reset at 0–0.2 ms. They can benefit from compilation caches and timer granularity. The first-fill measurement includes the click, actual worker execution and visible update. [First resource and module timings](evidence/v02/probes-initial.json) · [Second resource and module timings](evidence/v02/probes-final.json)
+
+## Version 0.2 deployed sites
+
+Three mobile Lighthouse samples per public URL were taken by one Linux job, with the site order reversed for the middle pair. Each sample used a fresh Lighthouse invocation. The same job exercised the frontend, executed actual synthetic fills, reset the portfolio miniature at 320px, navigated through replay and captured the deployed research views.
+
+| Production URL | Trial | Performance | Automated accessibility | CLS | LCP | Total blocking |
+|---|---:|---:|---:|---:|---:|---:|
+| OrderFlow | 1 | 90 | 100 | 0.00011 | 0.90 s | 399 ms |
+| OrderFlow | 2 | 100 | 100 | 0.00011 | 0.91 s | 0 ms |
+| OrderFlow | 3 | 100 | 100 | 0.00011 | 0.90 s | 0 ms |
+| Portfolio | 1 | 88 | 100 | 0.00547 | 1.06 s | 490 ms |
+| Portfolio | 2 | 100 | 100 | 0.00547 | 1.08 s | 59 ms |
+| Portfolio | 3 | 100 | 100 | 0.00547 | 1.05 s | 73 ms |
+
+[Production scores, dates, runner and throttle settings](evidence/v02/production.json) · [Raw production reports and screenshots](https://github.com/medhanshxverma/orderflow/actions/runs/47444191570)

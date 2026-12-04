@@ -6,6 +6,10 @@ The [clean native, sanitizer, numerical, historical and WASM test run](docs/evid
 
 [Twenty native trials](perf/continuous.json) · [Historical decoder evidence](history/v02_evidence.json) · [Quantitative verification](quant/v02/verification.txt) · [Private recovery and brokerage](institution/evidence/RELIABILITY_V2.md) · [Remote performance comparisons](docs/PERFORMANCE.md#version-02-matched-comparisons)
 
+The [final CI and deployment](https://github.com/medhanshxverma/orderflow/actions/runs/47443610100) passed. The [deployed-site workflow](https://github.com/medhanshxverma/orderflow/actions/runs/47444191570) verified both URLs and measured three fresh mobile Lighthouse loads per site. The [browser report](docs/evidence/v02/browser.json) records twelve theme/viewport width checks and the cross-browser results. [CMake Release tests](docs/evidence/v02/cmake-tests.txt) · [Deployed files](docs/evidence/v02/deployed-files.json) · [Actual screenshots](docs/media/v02/README.md).
+
+The release dependency checks returned zero known advisories for the installed frontend development tree and the nine pinned private runtime packages at the time of verification. [npm audit](docs/evidence/v02/npm-audit.json) · [Private package scan](docs/evidence/v02/private-dependencies.json)
+
 ## Original release
 
 | Question | Reproduce | Artifacts and interpretation |

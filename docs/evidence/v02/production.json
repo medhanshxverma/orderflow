@@ -1,0 +1,230 @@
+{
+  "sites": [
+    {
+      "url": "https://medhanshxverma.github.io/orderflow/",
+      "status": 200,
+      "browser": "159.0.8154.6",
+      "interactions": "passed"
+    },
+    {
+      "url": "https://medhanshxverma.github.io/portfolio/",
+      "status": 200,
+      "browser": "159.0.8154.6",
+      "interactions": "passed"
+    }
+  ],
+  "errors": [],
+  "workflow": "https://github.com/medhanshxverma/orderflow/actions/runs/47444191570",
+  "measurements": [
+    {
+      "lighthouseVersion": "13.7.0",
+      "fetchTime": "2026-12-04T23:08:48.763Z",
+      "requestedUrl": "https://medhanshxverma.github.io/orderflow/",
+      "finalDisplayedUrl": "https://medhanshxverma.github.io/orderflow/",
+      "environment": {
+        "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+        "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "benchmarkIndex": 2465,
+        "credits": {
+          "axe-core": "4.14.1"
+        }
+      },
+      "trial": 1,
+      "site": "orderflow",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "scores": {
+        "performance": 0.9,
+        "accessibility": 1
+      },
+      "metrics": {
+        "first-contentful-paint": 903.5315,
+        "largest-contentful-paint": 903.5315,
+        "cumulative-layout-shift": 0.0001095057496473835,
+        "total-blocking-time": 399,
+        "speed-index": 1092.7692515868139
+      }
+    },
+    {
+      "lighthouseVersion": "13.7.0",
+      "fetchTime": "2026-12-04T23:09:23.165Z",
+      "requestedUrl": "https://medhanshxverma.github.io/orderflow/",
+      "finalDisplayedUrl": "https://medhanshxverma.github.io/orderflow/",
+      "environment": {
+        "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+        "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "benchmarkIndex": 2912,
+        "credits": {
+          "axe-core": "4.14.1"
+        }
+      },
+      "trial": 2,
+      "site": "orderflow",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "scores": {
+        "performance": 1,
+        "accessibility": 1
+      },
+      "metrics": {
+        "first-contentful-paint": 913.2284999999999,
+        "largest-contentful-paint": 913.2284999999999,
+        "cumulative-layout-shift": 0.00010575251845530833,
+        "total-blocking-time": 0,
+        "speed-index": 913.2284999999999
+      }
+    },
+    {
+      "lighthouseVersion": "13.7.0",
+      "fetchTime": "2026-12-04T23:09:33.800Z",
+      "requestedUrl": "https://medhanshxverma.github.io/orderflow/",
+      "finalDisplayedUrl": "https://medhanshxverma.github.io/orderflow/",
+      "environment": {
+        "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+        "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "benchmarkIndex": 2913,
+        "credits": {
+          "axe-core": "4.14.1"
+        }
+      },
+      "trial": 3,
+      "site": "orderflow",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "scores": {
+        "performance": 1,
+        "accessibility": 1
+      },
+      "metrics": {
+        "first-contentful-paint": 904.814,
+        "largest-contentful-paint": 904.814,
+        "cumulative-layout-shift": 0.0001095057496473835,
+        "total-blocking-time": 0,
+        "speed-index": 904.814
+      }
+    },
+    {
+      "lighthouseVersion": "13.7.0",
+      "fetchTime": "2026-12-04T23:09:00.033Z",
+      "requestedUrl": "https://medhanshxverma.github.io/portfolio/",
+      "finalDisplayedUrl": "https://medhanshxverma.github.io/portfolio/",
+      "environment": {
+        "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+        "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "benchmarkIndex": 2934,
+        "credits": {
+          "axe-core": "4.14.1"
+        }
+      },
+      "trial": 1,
+      "site": "portfolio",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "scores": {
+        "performance": 0.88,
+        "accessibility": 1
+      },
+      "metrics": {
+        "first-contentful-paint": 1059.279,
+        "largest-contentful-paint": 1059.279,
+        "cumulative-layout-shift": 0.005469545092397269,
+        "total-blocking-time": 490,
+        "speed-index": 1059.279
+      }
+    },
+    {
+      "lighthouseVersion": "13.7.0",
+      "fetchTime": "2026-12-04T23:09:11.810Z",
+      "requestedUrl": "https://medhanshxverma.github.io/portfolio/",
+      "finalDisplayedUrl": "https://medhanshxverma.github.io/portfolio/",
+      "environment": {
+        "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+        "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "benchmarkIndex": 2919,
+        "credits": {
+          "axe-core": "4.14.1"
+        }
+      },
+      "trial": 2,
+      "site": "portfolio",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "scores": {
+        "performance": 1,
+        "accessibility": 1
+      },
+      "metrics": {
+        "first-contentful-paint": 1079.033,
+        "largest-contentful-paint": 1079.033,
+        "cumulative-layout-shift": 0.005469545092397269,
+        "total-blocking-time": 59,
+        "speed-index": 1079.033
+      }
+    },
+    {
+      "lighthouseVersion": "13.7.0",
+      "fetchTime": "2026-12-04T23:09:44.370Z",
+      "requestedUrl": "https://medhanshxverma.github.io/portfolio/",
+      "finalDisplayedUrl": "https://medhanshxverma.github.io/portfolio/",
+      "environment": {
+        "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+        "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "benchmarkIndex": 2962.5,
+        "credits": {
+          "axe-core": "4.14.1"
+        }
+      },
+      "trial": 3,
+      "site": "portfolio",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "scores": {
+        "performance": 1,
+        "accessibility": 1
+      },
+      "metrics": {
+        "first-contentful-paint": 1052.287,
+        "largest-contentful-paint": 1052.287,
+        "cumulative-layout-shift": 0.005469545092397269,
+        "total-blocking-time": 73,
+        "speed-index": 1052.287
+      }
+    }
+  ]
+}

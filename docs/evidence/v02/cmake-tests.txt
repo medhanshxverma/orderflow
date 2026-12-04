@@ -1,0 +1,15 @@
+Test project build/v02-cmake
+    Start 1: typed-library
+1/5 Test #1: typed-library ....................   Passed    0.34 sec
+    Start 2: exchange-contract
+2/5 Test #2: exchange-contract ................   Passed    0.04 sec
+    Start 3: million-commands
+3/5 Test #3: million-commands .................   Passed    1.01 sec
+    Start 4: stream-contract
+4/5 Test #4: stream-contract ..................   Passed    0.10 sec
+    Start 5: allocation-recovery
+5/5 Test #5: allocation-recovery ..............   Passed    0.22 sec
+
+100% tests passed out of 5
+
+Total Test time (real) =   1.71 sec

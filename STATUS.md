@@ -6,6 +6,8 @@ The working public application is on [GitHub Pages](https://medhanshxverma.githu
 
 Use the [current acceptance matrix](ACCEPTANCE.md#version-02-acceptance) for the eleven v0.2 requests and the [native stream instructions](docs/CONTINUOUS.md) for durable operation. The portfolio stays on its existing repository revision. The interaction-triggered miniature ships through its existing OrderFlow iframe URL. No portfolio rebuild or external brokerage account is needed.
 
+Public application revision `c8d9665413` passed native, PostgreSQL, browser and deployment gates. The public verification exercised OrderFlow and the existing portfolio directly. All 78 files served by the guest site matched the release public tree. The tagged source adds evidence captured after publication. [Deployment](https://github.com/medhanshxverma/orderflow/actions/runs/47443610100) · [Live checks](https://github.com/medhanshxverma/orderflow/actions/runs/47444191570) · [File digests](docs/evidence/v02/deployed-files.json) · [v0.2.0 release and SHA-256 downloads](https://github.com/medhanshxverma/orderflow/releases/tag/v0.2.0)
+
 ## Reproduce from a clean checkout
 
 1. Run `make test`, `make sanitize`, `node quant/verify.mjs`, `node institution/tests/desk.mjs`, and `HISTORY_SANITIZE=1 python3 history/test_history.py`.
@@ -29,3 +31,5 @@ The [portfolio card](https://medhanshxverma.github.io/portfolio/) appears immedi
 The [v0.1.0 release](https://github.com/medhanshxverma/orderflow/releases/tag/v0.1.0) includes the source, the self-contained guest site and SHA-256 checksums. The documentation checkpoint follows deployed application revision `d17b13a`. The [final deployment workflow](https://github.com/medhanshxverma/orderflow/actions/runs/47438960362) passed native, sanitizer, private PostgreSQL and browser tests before publishing. All 73 files served by Pages matched the Git public tree byte for byte. [Published asset digests and portfolio link checks](docs/evidence/deployed-bytes.json)
 
 A fresh export of the application revision passed the native and WASM tests, historical parser checks under sanitizers, quantitative checks, trading desk checks and 1,536 liquidity sweeps. It reproduced the FIFO snapshot digest, liquidity evidence, static homepage and journal. [Reproduction commands](README.md) · [Durable portfolio patch](portfolio/orderflow-card.patch)
+
+During v0.2 publication, the first Pages deployment attempt could not find its newly uploaded artifact. The native, private and browser jobs had already passed. A retry of only the failed deployment job published the same source revision. The subsequent live checks and file digests identify the deployed content. [Publication run and attempts](https://github.com/medhanshxverma/orderflow/actions/runs/47443610100)
