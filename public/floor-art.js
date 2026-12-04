@@ -3,7 +3,7 @@ const svgNS='http://www.w3.org/2000/svg';
 function node(name,attrs={},content){const el=document.createElementNS(svgNS,name);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);if(content!=null)el.textContent=content;return el;}
 export function drawing(book,inspect,aggregate=false,recent=[]){
     const svg=node('svg',{viewBox:'0 0 620 324',role:'group','aria-label':'Matching Floor. Each column is a price level. Select a block to inspect its resting order.'});
-    const id='hatch'+Math.random().toString(36).slice(2,9);
+    const id='floor-order-hatch';
     const defs=node('defs'),pat=node('pattern',{id,width:5,height:5,patternUnits:'userSpaceOnUse'});pat.append(node('path',{d:'M-1 1L1 -1M0 5L5 0M4 6L6 4',stroke:'currentColor','stroke-opacity':'.28','stroke-width':'.65'}));defs.append(pat);svg.append(defs);
     // Orthographic projection of the queue, with price left-to-right and time receding.
     const point=(x,y,z=0)=>[51+x+y*.58,232-y*.44-z];

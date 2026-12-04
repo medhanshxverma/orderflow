@@ -12,15 +12,18 @@ export function inspect(id){
     const c=S.tape.find(cmd=>String(cmd[0])===entries[0].commandId),o=S.state.book.find(o=>o.id===id);
     if(!c)return;
     const rows=entries.map((e,i)=>'<option value="'+i+'">#'+e.seq+' · '+e.kind+'</option>').join('');
-    modal('Order DNA','<p class="meta">OFX · synthetic order '+esc(id)+'</p><div class="stats"><div><small>Instruction</small><b>'+(c[3]?'Sell':'Buy')+' '+(c[1]?'market':'limit')+'</b></div><div><small>Original quantity</small><b>'+c[5]+'</b></div><div><small>Limit</small><b>'+(c[1]?'Market':cash(c[4]))+'</b></div></div><label>Lifecycle event<select id="dnastep">'+rows+'</select></label><p class="notice" id="dnadetail"></p><div id="dnastatus"></div><h3>Execution record</h3><div class="scroll"><ol>'+entries.filter(e=>e.kind==='trade').map(e=>'<li>#'+e.seq+' · '+e.qty+' at '+cash(e.price)+' with order '+(e.id===id?e.other:e.id)+'</li>').join('')+'</ol></div>');
+    modal('Order DNA','<p class="meta">OFX · synthetic order '+esc(id)+'</p><div class="stats"><div><small>Instruction</small><b>'+(c[3]?'Sell':'Buy')+' '+(c[1]?'market':'limit')+'</b></div><div><small>Original quantity</small><b>'+c[5]+'</b></div><div><small>Limit</small><b>'+(c[1]?'Market':cash(c[4]))+'</b></div></div><label>Lifecycle event<select id="dnastep">'+rows+'</select></label><div class="toolbar"><button id="dna-prev">Earlier event</button><button id="dna-next">Later event</button></div><p class="notice" aria-live="polite" id="dnadetail"></p><div id="dnastatus"></div><h3>Execution record</h3><div class="scroll"><ol>'+entries.filter(e=>e.kind==='trade').map(e=>'<li>#'+e.seq+' · '+e.qty+' at '+cash(e.price)+' with order '+(e.id===id?e.other:e.id)+'</li>').join('')+'</ol></div>');
     function display(){
         const pos=Number($('dnastep').value),e=entries[pos];let rem=0;
+        $('dna-prev').disabled=pos===0;$('dna-next').disabled=pos===entries.length-1;
         for(const a of entries.slice(0,pos+1)){if(a.kind==='trade'&&a.other===id)rem-=a.qty;else rem=a.remaining;}
         const reason={accepted:'The exchange admitted the instruction.',trade:'The incoming order met a resting order at its price.',rested:'The remainder joined the end of its price queue.',refresh:'A new displayed slice joined the tail.',reduced:'The quantity reduction retained priority.',replaced:'The amendment lost time priority.',expired:'The unmatched remainder expired.',cancelled:'The order was removed at its owner’s request.'};
         $('dnadetail').textContent='#'+e.seq+' · '+reason[e.kind]+' Remaining after this event: '+rem+'.';
         const level=o?S.depth()[o.side].find(l=>l.price===o.price):null;
         $('dnastatus').textContent='Arrival event #'+entries[0].seq+' · Current status: '+(o?'resting, position '+(level.orders.findIndex(a=>a.id===id)+1)+' at '+cash(o.price):entries.at(-1).kind==='trade'?'filled':entries.at(-1).kind)+'.';
     }
+    for(const [button,offset] of [['dna-prev',-1],['dna-next',1]]) $(button).onclick=()=>{$('dnastep').selectedIndex+=offset;display();};
+    if(!entries.some(e=>e.kind==='trade')) $('dialogbody').querySelector('ol').textContent='No fills recorded for this order.';
     $('dnastep').selectedIndex=entries.length-1;$('dnastep').onchange=display;display();
 }
 
@@ -29,6 +32,13 @@ function repaint(){
     $('diagram').replaceChildren(drawing(S.state.book,inspect,aggregate && !$('quick'),S.state.events));
     const stat=S.stats();$('caption').textContent='Spread '+cash(stat.spread)+' · '+S.state.book.length+' resting';
     if($('quick'))$('quick').disabled=false;
+    if($('floororder')){
+        const select=$('floororder'), prior=select.value;
+        select.replaceChildren(...S.depth().flat().flatMap(level=>level.orders).slice(0,2048).map(o=>new Option((o.side?'Ask ':'Bid ')+cash(o.price)+' · #'+o.id+' · '+o.shown+' shares',o.id)));
+        if([...select.options].some(option=>option.value===prior)) select.value=prior;
+        $('floorinspect').disabled=!select.length;
+        $('floorinspect').onclick=()=>inspect(select.value);
+    }
     if($('levels')){
         const d=S.depth().flat(),total=d.length;
         $('levels').innerHTML=visible(d.slice(0,100),l=>'<tr><td>'+(l.orders[0].side?'Ask':'Bid')+'</td><td>'+cash(l.price)+'</td><td>'+l.qty+'</td><td>'+l.orders.slice(0,12).map(o=>'<button type="button" data-inspect="'+o.id+'">'+o.id+'</button>').join(' · ')+(l.orders.length>12?' +'+(l.orders.length-12):'')+'</td></tr>')||'<tr><td colspan="4">Empty book</td></tr>';

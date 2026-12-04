@@ -37,3 +37,17 @@ build/bench: tests/benchmark.cpp $(HEADERS) | build
 runtime-bench: | build
 	$(CXX) $(FLAGS) engine/trials.cpp -o build/runtime-trials
 	node scripts/runtime-bench.mjs
+build/orderflow-stream: engine/stream.cpp $(HEADERS) | build
+	$(CXX) $(FLAGS) $< -o $@
+native: build/orderflow-stream
+build/stream-contract: tests/stream.cpp $(HEADERS) | build
+	$(CXX) $(FLAGS) $< -o $@
+.PHONY: stream-test stream-sanitize
+test: stream-test
+stream-test: build/stream-contract build/orderflow-stream
+	build/stream-contract
+	python3 tests/stream_journal.py
+sanitize: stream-sanitize
+stream-sanitize: | build
+	$(CXX) -std=c++20 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all tests/stream.cpp -o build/san-stream
+	build/san-stream

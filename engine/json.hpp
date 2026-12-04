@@ -13,7 +13,8 @@ inline std::string encode(const Output &out, const std::vector<Order> &orders) {
                            "post-only would cross",
                            "insufficient liquidity",
                            "capacity reached",
-                           "command conflict"};
+                           "command conflict",
+                           "outside retained identity window"};
   const char *actions[] = {"accepted", "trade",     "rested",  "reduced",
                            "replaced", "cancelled", "expired", "refresh",
                            "halted",   "resumed"};

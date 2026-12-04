@@ -1,6 +1,8 @@
 import {$,main,dialog,head,modal,notice,esc,repo,download} from './ui.js';
 import * as S from './session.js';
-import {overview,exchange,ready,inspect,stop} from './exchange.js';
+let floorModule;
+const floor = async () => floorModule ??= await import('./exchange.js');
+const inspect = async id => (await floor()).inspect(id);
 const routes={overview:'Overview',exchange:'Exchange',replay:'Market Replay',lab:'Market Laboratory',quant:'Quant Studio',strategy:'Strategy Lab',derivatives:'Derivatives Studio',trading:'Trading Desk',risk:'Risk Office',engine:'Engine Room',network:'Market Network',journal:'Research Journal',workspace:'Workspace',settings:'Settings',about:'About'};
 const aliases={exchange:'FIFO priority limit market order iceberg cancel book Order DNA Fork the Market',replay:'historical Nasdaq ITCH LOBSTER liquidity landscape',lab:'First Come First Served Better Price partial fill all or nothing FOK spread anatomy',quant:'forecast features logistic regression model FI-2010 volatility chronological',strategy:'backtesting autopsy portfolio accounting',derivatives:'Black Scholes Merton implied volatility binomial Greeks Monte Carlo payoff surface',engine:'benchmark intrusive allocation throughput latency',journal:'Cost of a Match Anatomy of Liquidity Can the Book Predict the Market When Alpha Disappears The Mathematics of Uncertainty One Market Many Machines From C++ to the Browser',network:'shard infrastructure recovery replication',workspace:'save restore export snapshot',settings:'theme after hours trading floor motion'};
 const tour=['exchange','exchange','exchange','quant','derivatives','engine'],instructions=['Submit a market buy from the ticket.','Select a queue block to inspect its Order DNA.','Fork this state and submit a second instruction.','Compare forecasts against a baseline.','Change a pricing input and inspect the Greeks.','Compare five native benchmark trials.'];
@@ -25,6 +27,7 @@ function palette(menu=false){
 $('menu').onclick=()=>palette(true);$('search').onclick=()=>palette(false);
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();palette();}});
 async function analyst(){
+    if(!S.initialized) await S.restore(S.seeded());
     const {explain,topics}=await import('./analyst.js');
     const recommended={engine:'benchmark',quant:'forecast',strategy:'cost',derivatives:'price',risk:'risk',network:'recovery'}[current];
     const topicOrder=Object.keys(topics).sort((a,b)=>Number(b===recommended)-Number(a===recommended));
@@ -63,11 +66,36 @@ function workspace(){
     summary();
 }
 async function render(){
-    const version=++serial;stop();if(dialog.open)dialog.close();$('dialogbody').onclick=null;
+    const version=++serial;floorModule?.stop();if(dialog.open)dialog.close();$('dialogbody').onclick=null;
     const r=location.hash.slice(1)||'overview';current=r;document.title=(routes[r]??'Page unavailable')+' · OrderFlow';
     guidebar();main.removeAttribute('class');
-    if(r==='overview'){overview();$('tour').onclick=startTour;}
-    else if(r==='exchange')exchange();
+    if(r==='overview'){
+        if($('diagram')?.dataset.opening && !S.initialized){
+            const diagram=$('diagram'), quick=$('quick'), picker=$('floorinspect');
+            let busy=false;
+            const activate=async (action,id)=>{
+                if(busy)return;busy=true;quick.disabled=true;
+                $('caption').textContent='Opening the exchange…';
+                try{
+                    const m=await floor();
+                    if(version!==serial)return;
+                    await m.ready();
+                    if(version!==serial)return;
+                    delete diagram.dataset.opening;diagram.onclick=null;diagram.onkeydown=null;
+                    m.overview();
+                    if(action==='buy') quick.click();else m.inspect(id);
+                }catch(error){
+                    if(version===serial){quick.disabled=false;$('caption').textContent='Could not open the engine. Select an order or buy to retry.';}
+                }finally{busy=false;}
+            };
+            quick.onclick=()=>activate('buy');
+            picker.onclick=()=>activate('inspect',$('floororder').value);
+            const openBlock=e=>{const block=e.target.closest('[data-order]');if(block){e.preventDefault();activate('inspect',block.dataset.order);}};
+            diagram.onclick=openBlock;diagram.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')openBlock(e);};
+        }else{const m=await floor();if(version!==serial)return;m.overview();await m.ready();}
+        $('tour').onclick=startTour;
+    }
+    else if(r==='exchange'){const m=await floor();if(version!==serial)return;m.exchange();}
     else if(r==='workspace')workspace();
     else if(r==='settings'){
         main.innerHTML=head('Preferences','Settings.','Appearance preferences apply to this browser.')+'<section class="panel stack"><label>Theme<select id="pref"><option value="light">Trading Floor</option><option value="dark">After Hours</option></select></label><p>Animations respect the system’s reduced-motion setting. The market stream starts paused.</p><p>Press Ctrl+K or Cmd+K to search. Use Tab to move between controls, Enter to activate them, and Escape to close a panel.</p></section>';
@@ -83,7 +111,7 @@ async function render(){
         else if(['network','trading'].includes(r)){const m=await import('./institution-view.js');if(version!==serial)return;await m.renderInstitution(main,r);}
         else main.innerHTML=head('Index','Page unavailable.','Select a destination from the index.')+'<a href="#overview">Back to overview</a>';
     }
-    if(r==='overview'||r==='exchange'||r==='workspace')await ready();
+    if(r==='exchange'||r==='workspace')await (await floor()).ready();
 }
 window.addEventListener('fork-depth',async({detail})=>{
     try{

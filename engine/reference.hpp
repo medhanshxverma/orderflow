@@ -72,7 +72,7 @@ public:
              (market ||
               (c.side == 0 ? o.price <= c.price : o.price >= c.price));
     };
-    int liquidity = 0;
+    std::int64_t liquidity = 0;
     for (const auto &o : orders)
       if (eligible(o))
         liquidity += o.remaining;

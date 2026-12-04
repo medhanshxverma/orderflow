@@ -3,6 +3,9 @@
 #include <algorithm>
 #include <array>
 #include <list>
+#include <deque>
+#include <limits>
+#include <stdexcept>
 #include <map>
 #include <unordered_map>
 #include <utility>
@@ -34,12 +37,39 @@ public:
       m.erase(i);
   }
 };
-template <class Index = ListIndex> class Book {
+struct StreamLimits {
+  unsigned live, receipts, terminals;
+};
+// In continuous mode slot numbers are owned only by the price index and ID map.
+// External callers address logical IDs; a recycled slot has no external identity.
+template <class Index = ListIndex, bool continuous = false> class Book {
   Index index;
   std::vector<Order> orders;
   std::unordered_map<Id, int> slots;
   std::unordered_map<Id, std::pair<Command, Result>> receipts;
-  int event_seq = 0, priority = 0;
+  std::int64_t event_seq = 0, priority = 0;
+  struct StreamState {
+    StreamLimits limit;
+    Id newest_command = 0, newest_order = 0;
+    std::vector<int> free;
+    std::deque<Id> receipt_fifo, terminal_fifo;
+    std::unordered_map<Id, Order> archive;
+  };
+  struct Empty {};
+  [[no_unique_address]] std::conditional_t<continuous, StreamState, Empty> stream{};
+  void retire(int slot) {
+    if constexpr (continuous) {
+      const auto &o = orders[slot];
+      slots.erase(o.id);
+      stream.free.push_back(slot);
+      if (stream.archive.size() == stream.limit.terminals) {
+        stream.archive.erase(stream.terminal_fifo.front());
+        stream.terminal_fifo.pop_front();
+      }
+      stream.archive.emplace(o.id, o);
+      stream.terminal_fifo.push_back(o.id);
+    }
+  }
   bool halted = false;
   void emit(Output &out, Action a, Id id = 0, Id other = 0, int p = 0,
             int q = 0, int left = 0) {
@@ -65,8 +95,13 @@ template <class Index = ListIndex> class Book {
       return Invalid;
     auto found = slots.find(c.id);
     if (c.op == Replace || c.op == Cancel) {
-      if (found == slots.end())
+      if (found == slots.end()) {
+        if constexpr (continuous) {
+          if (stream.archive.contains(c.id)) return Terminal;
+          if (c.id <= stream.newest_order) return OutsideWindow;
+        }
         return UnknownOrder;
+      }
       auto &o = orders[found->second];
       if (!o.remaining)
         return Terminal;
@@ -74,10 +109,15 @@ template <class Index = ListIndex> class Book {
         index.remove(found->second, o);
         emit(out, Cancelled, o.id, 0, o.price, o.remaining);
         o.remaining = o.shown = 0;
+        retire(found->second);
         return Ok;
       }
     } else if (found != slots.end())
       return DuplicateOrder;
+    if constexpr (continuous) {
+      if (c.op != Replace && c.id <= stream.newest_order)
+        return stream.archive.contains(c.id) ? DuplicateOrder : OutsideWindow;
+    }
     if (halted)
       return Closed;
     if (c.side < 0 || c.side > 1 || c.qty < 1 || c.qty > 1000000 ||
@@ -91,8 +131,11 @@ template <class Index = ListIndex> class Book {
     if (c.peak < 0 || c.peak > c.qty ||
         (c.peak && (c.tif != GTC || c.peak < (c.qty + 31) / 32)))
       return Invalid;
-    if (c.op != Replace && orders.size() >= max_orders)
-      return Capacity;
+    if (c.op != Replace) {
+      if constexpr (continuous) {
+        if (slots.size() >= stream.limit.live) return Capacity;
+      } else if (orders.size() >= max_orders) return Capacity;
+    }
     int slot;
     if (c.op == Replace) {
       slot = found->second;
@@ -124,8 +167,17 @@ template <class Index = ListIndex> class Book {
           return Insufficient;
       }
       slot = static_cast<int>(orders.size());
+      if constexpr (continuous) {
+        stream.newest_order = c.id;
+        if (!stream.free.empty()) {
+          slot = stream.free.back();
+          stream.free.pop_back();
+        }
+      }
+      Order order{c.id, c.side, c.price, 0, 0, c.peak, 0};
+      if (size_t(slot) == orders.size()) orders.push_back(order);
+      else orders[slot] = order;
       slots.emplace(c.id, slot);
-      orders.push_back({c.id, c.side, c.price, 0, 0, c.peak, 0});
       emit(out, Accepted, c.id, 0, c.price, c.qty, c.qty);
     }
     auto &incoming = orders[slot];
@@ -148,6 +200,7 @@ template <class Index = ListIndex> class Book {
         index.remove(opposite, maker);
         if (maker.remaining)
           enqueue(opposite, out, Refresh);
+        else retire(opposite);
       }
     }
     if (incoming.remaining) {
@@ -157,11 +210,26 @@ template <class Index = ListIndex> class Book {
       } else
         enqueue(slot, out, Rested);
     }
+    if (!incoming.remaining) retire(slot);
     return Ok;
   }
 
 public:
-  Book() = default;
+  Book() requires (!continuous) = default;
+#ifdef __cpp_exceptions
+  explicit Book(StreamLimits limit) requires continuous {
+    stream.limit = limit;
+    // Keep slot indexes representable and reject unreasonable resource requests.
+    if (!limit.live || !limit.receipts || !limit.terminals ||
+        std::max({limit.live, limit.receipts, limit.terminals}) > 1000000)
+      throw std::invalid_argument("stream limits must be in [1, 1000000]");
+  }
+#endif
+  const Order *archived(Id id) const requires continuous {
+    auto found = stream.archive.find(id);
+    return found == stream.archive.end() ? nullptr : &found->second;
+  }
+  size_t active() const requires continuous { return slots.size(); }
   // A list index holds iterators into its own level queues. Fork by command replay.
   Book(const Book &) = delete;
   Book &operator=(const Book &) = delete;
@@ -175,8 +243,19 @@ public:
     if (previous != receipts.end())
       return {previous->second.first == c ? previous->second.second : Conflict,
               {}};
-    if (receipts.size() == max_commands)
-      return {Capacity, {}};
+    if constexpr (continuous) {
+      if (c.cmd <= stream.newest_command) return {OutsideWindow, {}};
+      // A valid command can execute at most one million shares. Each unit
+      // can generate one trade and one refresh, plus admission and resting.
+      constexpr auto safe = std::numeric_limits<std::int64_t>::max() - 2000004;
+      if (event_seq > safe || priority > safe) return {Capacity, {}};
+      stream.newest_command = c.cmd;
+      if (receipts.size() == stream.limit.receipts) {
+        receipts.erase(stream.receipt_fifo.front());
+        stream.receipt_fifo.pop_front();
+      }
+      stream.receipt_fifo.push_back(c.cmd);
+    } else if (receipts.size() == max_commands) return {Capacity, {}};
     Output out{Ok, {}};
     out.result = handle(c, out);
     receipts.emplace(c.cmd, std::make_pair(c, out.result));

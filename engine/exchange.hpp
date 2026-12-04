@@ -15,10 +15,10 @@ using Price = Value<struct PriceTag, int>;
 using Quantity = Value<struct QuantityTag, int>;
 using OrderId = Value<struct OrderIdTag, std::int64_t>;
 using CommandId = Value<struct CommandIdTag, std::int64_t>;
-using TradeId = Value<struct TradeIdTag, int>;
+using TradeId = Value<struct TradeIdTag, std::int64_t>;
 using InstrumentId = Value<struct InstrumentIdTag, std::uint32_t>;
-using Sequence = Value<struct SequenceTag, int>;
-using LogicalTimestamp = Value<struct TimeTag, int>;
+using Sequence = Value<struct SequenceTag, std::int64_t>;
+using LogicalTimestamp = Value<struct TimeTag, std::int64_t>;
 enum class Side { Buy, Sell };
 enum class OrderType { Limit, Market };
 enum class TimeInForce {

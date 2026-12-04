@@ -46,7 +46,7 @@ export async function renderHistory(root) {
     <div class="replay-chart"><svg tabindex="0" role="img" aria-label="Depth heatmap. Use left and right arrows for time, up and down for price."></svg></div>
     <p class="replay-legend"><span>▧ Bids</span><span>▨ Asks</span><span>━ Mid-price</span><span>◇ Trade</span></p>
     <p class="replay-cell" aria-live="polite"></p>
-    <div class="replay-controls"><button data-c="play">Play</button><button data-c="step">Step</button>
+    <div class="replay-controls"><button data-c="play">Play</button><button data-c="previous">Previous frame</button><button data-c="step">Next matching event</button>
       <label>Speed<select data-c="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="4">4×</option></select></label>
       <label>Step through<select data-c="filter"><option value="">All events</option></select></label>
       <label>Chart window<select data-c="zoom"><option value="128">128 events</option><option value="64">64 events</option><option value="24">24 events</option></select></label><button data-c="backwin">Earlier window</button><button data-c="forwardwin">Later window</button></div>
@@ -156,6 +156,7 @@ export async function renderHistory(root) {
     }
     get('fork').disabled = !(f.bids.length || f.asks.length);
     get('backwin').disabled = start===0; get('forwardwin').disabled = end===tape.frames.length;
+    get('previous').disabled=index===0;
     get('step').disabled = next()<0;
   }
 
@@ -180,6 +181,7 @@ export async function renderHistory(root) {
     show(0,true);
   }
 
+  get('previous').onclick=()=>{stop();show(index-1);};
   get('seek').oninput = ()=>{stop();show(+get('seek').value);};
   get('step').onclick = ()=>{ stop(); const n=next(); if(n>=0)show(n); };
   get('play').onclick = ()=>{ if(timer !== undefined) return stop(); if(next()<0)show(0);get('play').textContent='Pause';tick(); };

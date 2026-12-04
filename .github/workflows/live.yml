@@ -1,9 +1,16 @@
 name: Verify deployed websites
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      paired:
+        description: Compare v0.1 and the selected revision on the same runner
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   public-pages:
+    if: ${{ !inputs.paired }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -23,3 +30,21 @@ jobs:
           name: deployed-websites
           path: build/live/
 
+
+  paired-pages:
+    if: ${{ inputs.paired }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.13.1'
+      - run: npm ci && npx playwright install --with-deps chromium
+      - run: bash scripts/paired-pages.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paired-pages
+          path: build/paired/

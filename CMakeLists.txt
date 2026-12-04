@@ -19,3 +19,7 @@ add_test(NAME typed-library COMMAND typed-library)
 add_test(NAME exchange-contract COMMAND contract)
 add_test(NAME million-commands COMMAND differential 1000)
 
+add_executable(orderflow-stream engine/stream.cpp)
+add_executable(stream-contract tests/stream.cpp)
+target_compile_options(stream-contract PRIVATE -UNDEBUG)
+add_test(NAME stream-contract COMMAND stream-contract)

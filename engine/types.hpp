@@ -29,7 +29,8 @@ enum Result {
   WouldCross,
   Insufficient,
   Capacity,
-  Conflict
+  Conflict,
+  OutsideWindow
 };
 struct Command {
   Id cmd;
@@ -42,14 +43,16 @@ struct Command {
   bool operator==(const Command &) const = default;
 };
 struct Event {
-  int seq, action;
+  std::int64_t seq;
+  int action;
   Id id, other;
   int price, qty, remaining;
   bool operator==(const Event &) const = default;
 };
 struct Order {
   Id id;
-  int side, price, remaining, shown, peak, priority;
+  int side, price, remaining, shown, peak;
+  std::int64_t priority;
   bool operator==(const Order &) const = default;
 };
 struct Output {
