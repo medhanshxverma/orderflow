@@ -1,0 +1,114 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {performance} from 'node:perf_hooks';
+import {bsm,bounds,impliedVol,tree,monteCarlo,payoff,payoffLimits,futures} from '../public/quant/pricing.mjs';
+import {account,fill,mark,backtest,risk,fxBars,eventBars} from '../public/quant/portfolio.mjs';
+const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
+const close=(a,b,tol)=>assert.ok(Math.abs(a-b)<=tol,`${a} vs ${b}; tolerance ${tol}`);
+const tests=[];
+function check(name,fn){fn();tests.push(name);}
+const base={s:100,k:100,t:1,r:.05,q:0,v:.2,kind:'call'};
+const ref=read('./quantlib.json');
+let maxPriceError=0;
+check('Eight QuantLib European prices and all five Greeks',()=>{
+  for(const {inputs,expected} of ref.cases){
+    const val=bsm(inputs);
+    for(const k in expected)close(val[k],expected[k],3e-5);
+    maxPriceError=Math.max(maxPriceError,Math.abs(val.price-expected.price));
+  }
+});
+check('Put-call parity, bounds, IV round trips',()=>{
+  for(const k of [75,90,100,110,130])for(const t of [.15,.5,1,5]){
+    const o={...base,k,t,q:.02},p={...o,kind:'put'};
+    close(bsm(o).price-bsm(p).price,o.s*Math.exp(-o.q*t)-k*Math.exp(-o.r*t),2e-5);
+    for(const contract of [o,p]){
+      const v=bsm(contract).price,[lo,hi]=bounds(contract);
+      assert.ok(v>=lo&&v<=hi);close(impliedVol(contract,v),contract.v,1e-7);
+    }
+  }
+});
+check('Finite-difference sensitivities',()=>{
+  const analytic=bsm(base);
+  for(const [key,greek,sign] of [['s','delta',1],['r','rho',1],['v','vega',1],['t','theta',-1]]){
+    const h=.0001, deriv=(bsm({...base,[key]:base[key]+h}).price-bsm({...base,[key]:base[key]-h}).price)/(2*h);
+    close(deriv*sign,analytic[greek],.001);
+  }
+  const h=.1;close((bsm({...base,s:100+h}).price-2*analytic.price+bsm({...base,s:100-h}).price)/(h*h),analytic.gamma,.0001);
+});
+check('Expiration, deterministic carry, rate and volatility domains',()=>{
+  assert.equal(bsm({...base,s:89,t:0}).price,0);
+  close(bsm({...base,v:0}).price,100-100*Math.exp(-.05),1e-12);
+  for(const o of [{...base,r:Infinity},{...base,v:-1},{...base,t:-1},{...base,s:0}])assert.throws(()=>bsm(o));
+  for(const v of [-1,100,NaN])assert.throws(()=>impliedVol(base,v));
+  close(futures(base),100*Math.exp(.05),1e-12);
+  close(tree({...base,v:0},16,true),bsm({...base,v:0}).price,1e-10);
+});
+const trees=[16,64,256,1024].map(n=>({steps:n,price:tree(base,n)}));
+check('European tree convergence and American exercise',()=>{
+  close(trees.at(-1).price,bsm(base).price,.003);
+  assert.ok(Math.abs(trees[0].price-bsm(base).price)>Math.abs(trees.at(-1).price-bsm(base).price));
+  const put={...base,s:80,kind:'put'};
+  assert.ok(tree(put,512,true)>tree(put,512,false));
+  close(tree(base,256,true),tree(base,256),1e-8);
+});
+const mcRuns=[500,2000,8000].map(n=>{
+  const start=performance.now(), result=monteCarlo(base,'european',n);
+  return {...result,elapsedMs:performance.now()-start};
+});
+check('Seeded antithetic pair means, barrier monitoring and convergence',()=>{
+  const x=mcRuns.at(-1);assert.ok(x.se>0 && x.se<mcRuns[0].se);
+  close(x.price,bsm(base).price,4*x.se);
+  assert.deepEqual(monteCarlo(base,'asian',100),monteCarlo(base,'asian',100));
+  assert.equal(monteCarlo(base,'up-and-out',64,32,42,80).price,0);
+  assert.ok(monteCarlo(base,'up-and-out',500).price<=monteCarlo(base,'european',500).price);
+});
+check('Multi-leg tails and exact linear break-evens',()=>{
+  const legs=[{kind:'put',k:95,units:1,premium:3},{kind:'call',k:105,units:1,premium:2}];
+  assert.equal(payoff(legs,100),-500);const limits=payoffLimits(legs);
+  assert.deepEqual(limits.roots,[90,110]);assert.equal(limits.max,Infinity);assert.equal(limits.min,-500);
+});
+check('Cash conservation, weighted average cost, partial sale, fees and closed positions',()=>{
+  const a=account(10000);
+  fill(a,10,100,10);fill(a,10,120,10); fill(a,-5,130,10);
+  const m=mark(a,115);close(m.basis,110,1e-9);close(m.realized,100,1e-9);close(m.equity,10172.15,1e-9);
+  fill(a,-15,115,10);assert.equal(a.cost,0);
+  const before={...a};assert.throws(()=>fill(a,-1,10,1));assert.deepEqual(before,a);
+});
+const bars=fxBars(read('../public/quant/fx.json')).filter(b=>b.date>='2023');
+const baseRun=backtest(bars);
+check('Signal chronology, lagged releases, fills, risk metrics and cost sensitivity',()=>{
+  assert.ok(baseRun.trades.length>0);
+  for(const tr of baseRun.trades){
+    assert.ok(tr.fillDate>tr.decision&&Date.parse(tr.decision)-Date.parse(tr.available)>=14*86400000);
+    assert.ok(tr.cash>=0&&tr.shares<=2000&&Math.abs(tr.quantity)<=600);
+  }
+  assert.ok(baseRun.fillRate<=1&&baseRun.fillRate>0);assert.ok(baseRun.gross>=baseRun.net);
+  const costly=backtest(bars,{fee:10});assert.ok(costly.net<baseRun.net);
+  close(baseRun.end.equity,10000+baseRun.end.realized+baseRun.end.unrealized-baseRun.end.fees,1e-8);
+  const r=risk([-.1,-.01,0,.01,.2]);close(r.expectedShortfall,.1,1e-10);
+});
+check('Aggressive event fills respect observed opposite depth and execution delay',()=>{
+  const events=eventBars(Array.from({length:50},(_,i)=>({seq:i+1,time:String(i).padStart(4,'0'),bid:99,ask:101,bidSize:5,askSize:1})));
+  const res=backtest(events,{method:'Book imbalance',mode:'event',fee:0,slippage:0,limit:8});
+  assert.equal(res.executed,8);assert.ok(res.trades.every(t=>t.quantity===1&&t.price===101&&t.decision<t.fillDate));
+});
+const scenarios=[0,2,5,10,25].map(fee=>{const run=backtest(bars,{fee});return {feeBps:fee,net:run.net,gross:run.gross,fills:run.trades.length,maxDrawdown:run.maxDD};});
+const evidence={tests,maxPriceError,quantLibVersion:ref.version,reference:bsm(base).price,trees,mcRuns,scenarios};
+if(process.argv.includes('--record'))writeFileSync(new URL('../public/quant/verification.json',import.meta.url),JSON.stringify(evidence,null,2)+'\n');
+console.log(JSON.stringify(evidence,null,2));
+const {matcher}=await import('../public/engine-api.js');
+const {runExchange}=await import('../public/quant/exchange-run.mjs');
+const wasm=readFileSync(new URL('../public/assets/matcher.wasm',import.meta.url));
+const engine=await matcher(wasm), simulation=runExchange(engine);
+check('Seeded C++/WASM exchange strategy ledger',()=>{
+  assert.ok(simulation.trades.length>0);
+  assert.ok(simulation.requests>=simulation.executions);
+  assert.ok(simulation.trades.every(t=>t.event===t.decision+1 && t.sequence>0 && Number(t.resting)>0 && t.equity>0 && t.shares<=40 && t.cash>=0));
+  assert.deepEqual(runExchange(engine),simulation);
+  close(simulation.end.equity,10000+simulation.end.realized+simulation.end.unrealized-simulation.end.fees,1e-8);
+});
+if(process.argv.includes('--record')){
+  evidence.exchangeRun={commands:simulation.commands,fills:simulation.trades.length,sharesFilled:simulation.executions,sharesRequested:simulation.requests,end:simulation.end};
+  writeFileSync(new URL('../public/quant/verification.json',import.meta.url),JSON.stringify(evidence,null,2)+'\n');
+}
+console.log('Verified actual C++/WASM exchange fills',simulation.trades.length);

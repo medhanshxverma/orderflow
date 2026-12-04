@@ -1,0 +1,54 @@
+name: Verify and publish OrderFlow
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: orderflow-pages
+  cancel-in-progress: false
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: make test
+      - run: make sanitize CXX=clang++
+      - run: node quant/verify.mjs
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci && npx playwright install --with-deps chromium firefox webkit
+      - run: python3 -m http.server 8080 --bind 127.0.0.1 -d public > /tmp/orderflow-qa.log 2>&1 & node tests/browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-verification
+          path: build/qa/
+  deploy:
+    needs: [engine, browser]
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+      - id: pages
+        uses: actions/deploy-pages@v4
+

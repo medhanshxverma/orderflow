@@ -1,0 +1,86 @@
+import {$,main,dialog,head,modal,notice,esc,repo,download} from './ui.js';
+import * as S from './session.js';
+import {overview,exchange,ready,inspect,stop} from './exchange.js';
+const routes={overview:'Overview',exchange:'Exchange',replay:'Market Replay',lab:'Market Laboratory',quant:'Quant Studio',strategy:'Strategy Lab',derivatives:'Derivatives Studio',trading:'Trading Desk',risk:'Risk Office',engine:'Engine Room',network:'Market Network',journal:'Research Journal',workspace:'Workspace',settings:'Settings',about:'About'};
+const aliases={exchange:'FIFO priority limit market order iceberg cancel book Order DNA Fork the Market',replay:'historical Nasdaq ITCH LOBSTER liquidity landscape',lab:'First Come First Served Better Price partial fill all or nothing FOK spread anatomy',quant:'forecast features logistic regression model FI-2010 volatility chronological',strategy:'backtesting autopsy portfolio accounting',derivatives:'Black Scholes Merton implied volatility binomial Greeks Monte Carlo payoff surface',engine:'benchmark intrusive allocation throughput latency',network:'shard infrastructure recovery replication',workspace:'save restore export snapshot',settings:'theme after hours trading floor motion'};
+const tour=['exchange','exchange','exchange','quant','derivatives','engine'],instructions=['Submit a market buy from the ticket.','Select a queue block to inspect its Order DNA.','Fork this state and submit a second instruction.','Compare forecasts against a baseline.','Change a pricing input and inspect the Greeks.','Compare five native benchmark trials.'];
+let guide=-1,serial=0,current='overview';
+function theme(value){document.documentElement.dataset.theme=value;try{localStorage.setItem('orderflow-theme',value)}catch{}$('theme').title=value==='dark'?'Switch to Trading Floor':'Switch to After Hours';}
+try{theme(localStorage.getItem('orderflow-theme')??'light')}catch{theme('light')}
+$('theme').onclick=()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+$('dismiss').onclick=()=>dialog.close();
+dialog.onclick=e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}};
+function palette(menu=false){
+    modal(menu?'Destination index':'Search OrderFlow',(menu?'':'<label>Search destinations, concepts and session orders<input id="query" autocomplete="off" placeholder="Try FIFO, Greeks, or an order ID"></label>')+'<div class="results" id="matches"></div>');
+    function update(){
+        const q=($('query')?.value??'').toLowerCase();
+        const nav=Object.entries(routes).filter(([r,t])=>(t+' '+(aliases[r]??'')).toLowerCase().includes(q)).map(([r,t])=>'<button data-route="'+r+'">'+t+'</button>');
+        const ids=q?Array.from(new Set(S.history.map(e=>e.id))).filter(id=>id!=='0' && ('order '+id).includes(q)).slice(-12).reverse().map(id=>'<button data-id="'+id+'">Order '+id+' · inspect lifecycle</button>'):[];
+        $('matches').innerHTML=nav.concat(ids).join('')||'<p>No matching destinations or orders.</p>';
+    }
+    update();if(!menu){$('query').oninput=update;$('query').focus();$('query').onkeydown=e=>{if(e.key==='Enter')$('matches').querySelector('button')?.click();}}
+    $('matches').onclick=e=>{if(e.target.dataset.route){dialog.close();location.hash=e.target.dataset.route;}else if(e.target.dataset.id)inspect(e.target.dataset.id);};
+}
+$('menu').onclick=()=>palette(true);$('search').onclick=()=>palette(false);
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();palette();}});
+function analyst(){
+    modal('The Analyst','<p class="meta">Deterministic · read only</p><p>Choose a question about the current synthetic exchange or its evidence.</p><div class="toolbar"><button data-q="spread">Explain the spread</button><button data-q="fill">Trace the last fill</button><button data-q="study">Inspect the evidence</button></div><div id="answer" role="status"></div>');
+    $('dialogbody').onclick=e=>{const q=e.target.dataset.q;if(!q||!$('answer'))return;const s=S.stats(),trade=S.history.filter(a=>a.kind==='trade').at(-1);
+        if(q==='spread')$('answer').textContent=s.spread===null?'Both sides need a quote to calculate the spread.':'Best ask '+S.px(s.ask)+' less best bid '+S.px(s.bid)+' gives '+S.px(s.spread)+'. Source: current WASM book at event #'+S.history.at(-1).seq+'.';
+        if(q==='fill')$('answer').textContent=trade?'Event #'+trade.seq+': incoming order '+trade.id+' traded '+trade.qty+' shares with resting order '+trade.other+' at '+S.px(trade.price)+'.':'This session has no executions yet.';
+        if(q==='study')$('answer').innerHTML='<p>Each benchmark configuration has five seeded native trials. The study records event creation and timing overhead.</p><a href="data/benchmark.json">Inspect raw evidence</a>';
+    };
+}
+$('analyst').onclick=analyst;
+function guidebar(){
+    const el=$('guide');if(guide<0){el.replaceChildren();return;}
+    el.innerHTML='<div class="guidebar"><b>Exhibition '+(guide+1)+'/6</b><span>'+instructions[guide]+'</span><button id="advance">'+(guide===5?'Finish':'Next')+'</button><button id="leave">Exit</button></div>';
+    $('leave').onclick=()=>{guide=-1;guidebar();};$('advance').onclick=()=>{guide++;if(guide>=tour.length)guide=-1;else location.hash=tour[guide];guidebar();};
+}
+function startTour(){guide=0;guidebar();location.hash=tour[0];}
+function workspace(){
+    main.innerHTML=head('Guest workspace','Your experiments.','Save a command snapshot in this browser or transfer it as a versioned JSON file.')+'<section class="panel stack"><h3>Exchange snapshot</h3><p id="stored"></p><div class="toolbar"><button id="save" class="primary">Save current state</button><button id="load">Restore saved state</button><button id="export">Export JSON</button></div><label>Import snapshot<input id="import" type="file" accept=".json,application/json"></label><p role="status" id="notice"></p></section><section class="report"><div><h3>Private research workspace</h3><p>Authenticated storage and broker configuration run in a separate local environment.</p></div><a href="'+repo+'/tree/main/institution">Private setup</a></section>';
+    function summary(){try{const data=JSON.parse(localStorage.getItem('orderflow-snapshot')||'null');$('stored').textContent=data?data.commands.length+' saved commands for '+data.instrument+'.':'No snapshot saved on this device.';$('load').disabled=!data;}catch{notice('Browser storage is unavailable. Use JSON export.');}}
+    $('save').onclick=()=>{try{localStorage.setItem('orderflow-snapshot',JSON.stringify(S.snapshot()));summary();notice('Saved.');}catch{notice('Storage unavailable. Export the snapshot instead.');}};
+    async function load(d){const validated=S.safeTape(d);await S.restore(validated);S.forgetBranch();location.hash='exchange';}
+    $('load').onclick=async()=>{try{await load(JSON.parse(localStorage.getItem('orderflow-snapshot')));}catch(e){notice(e.message);}};
+    $('export').onclick=()=>download('orderflow-snapshot.json',S.snapshot());
+    $('import').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>1024*1024)throw Error('Snapshot exceeds 1 MiB');await load(JSON.parse(await f.text()));}catch(e){notice(e.message);}};
+    summary();
+}
+async function render(){
+    const version=++serial;stop();if(dialog.open)dialog.close();$('dialogbody').onclick=null;
+    const r=location.hash.slice(1)||'overview';current=r;document.title=(routes[r]??'Page unavailable')+' · OrderFlow';
+    guidebar();main.removeAttribute('class');
+    if(r==='overview'){overview();$('tour').onclick=startTour;}
+    else if(r==='exchange')exchange();
+    else if(r==='workspace')workspace();
+    else if(r==='settings'){
+        main.innerHTML=head('Preferences','Settings.','Appearance preferences apply to this browser.')+'<section class="panel stack"><label>Theme<select id="pref"><option value="light">Trading Floor</option><option value="dark">After Hours</option></select></label><p>Animations respect the system’s reduced-motion setting. The market stream starts paused.</p><p>Press Ctrl+K or Cmd+K to search. Use Tab to move between controls, Enter to activate them, and Escape to close a panel.</p></section>';
+        $('pref').value=document.documentElement.dataset.theme;$('pref').onchange=()=>theme($('pref').value);
+    }else if(r==='about'){
+        main.innerHTML=head('Project notes','About OrderFlow.','An independent laboratory for the mechanics of electronic markets, directed by Medhansh Verma.')+'<section class="panel stack"><h3>From instruction to evidence</h3><p>A single C++20 matcher drives the native CLI and worker-hosted WebAssembly exchange. The public laboratory pairs simulated interactions with recorded, reproducible engineering studies.</p><p>Medhansh studies Computer Science and Economics at the University of Virginia. The specification and project direction are his. Codex assisted with implementation, experiments, and documentation.</p><div class="indexlinks"><a href="'+repo+'">Source repository</a><a href="'+repo+'/blob/main/docs/CASE_STUDY.md">Engineering case study</a><a href="'+repo+'/blob/main/ACCEPTANCE.md">Acceptance matrix</a></div></section>';
+    }else if(r==='main'){history.replaceState(null,'','#overview');return render();}
+    else {
+        main.innerHTML='<div class="pagehead" role="status">Opening '+esc(routes[r]??'destination')+'…</div>';
+        if(['engine','lab','journal'].includes(r)){const m=await import('./research-view.js');if(version!==serial)return;await m[r]();}
+        else if(r==='replay'){const m=await import('./history-view.js');if(version!==serial)return;await m.renderHistory(main);}
+        else if(['quant','derivatives','strategy','risk'].includes(r)){const m=await import('./quant/index.js');if(version!==serial)return;await m.renderQuant(main,r);}
+        else if(['network','trading'].includes(r)){const m=await import('./institution-view.js');if(version!==serial)return;await m.renderInstitution(main,r);}
+        else main.innerHTML=head('Index','Page unavailable.','Select a destination from the index.')+'<a href="#overview">Back to overview</a>';
+    }
+    if(r==='overview'||r==='exchange'||r==='workspace')await ready();
+}
+window.addEventListener('fork-depth',async({detail})=>{
+    try{
+        const commands=[];for(const [side,levels] of [detail.bids,detail.asks].entries())for(const [p,q] of levels){
+            const price=p*10000/detail.priceScale;if(!Number.isSafeInteger(price)||price<100||price%100||price>100000000||!Number.isSafeInteger(q)||q>1000000||q<1)throw Error('This snapshot exceeds the synthetic venue’s price or quantity limits.');
+            const n=commands.length+1;commands.push([n,0,1000+n,side,price,q,0,0]);
+        }
+        if(commands.some(c=>c[3]===0)&&commands.some(c=>c[3]===1)&&Math.max(...commands.filter(c=>!c[3]).map(c=>c[4]))>=Math.min(...commands.filter(c=>c[3]).map(c=>c[4])))throw Error('Locked or crossed historical depth cannot seed this continuous venue.');
+        await S.restore(commands);S.fork();location.hash='exchange';
+    }catch(e){modal('Fork unavailable','<p>'+esc(e.message)+'</p>');}
+});
+function run(){render().catch(e=>{const n=$('notice');if(n){n.className='notice';n.textContent='Could not initialize: '+e.message;}else main.innerHTML=head('Module error','Unable to open this view.',esc(e.message));});}
+window.addEventListener('hashchange',()=>{window.scrollTo(0,0);run();main.focus({preventScroll:true});});run();
+

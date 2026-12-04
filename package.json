@@ -1,2 +1,1 @@
-{"name":"orderflow","private":true,"type":"module","scripts":{"test":"make test","start":"python3 -m http.server 8080 --bind 127.0.0.1 -d public"}}
-
+{"name":"orderflow","private":true,"type":"module","scripts":{"test":"make test","start":"python3 -m http.server 8080 --bind 127.0.0.1 -d public"},"devDependencies":{"@axe-core/playwright":"4.14.1","playwright":"1.65.2"}}

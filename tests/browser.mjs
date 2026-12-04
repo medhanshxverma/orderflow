@@ -1,0 +1,52 @@
+// Executed on remote Linux. QA never requires opening a local browser window.
+import {chromium,firefox,webkit} from 'playwright';
+import AxeBuilder from '@axe-core/playwright';
+import {mkdirSync,writeFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const out='build/qa';mkdirSync(out,{recursive:true});
+const report={runs:[],accessibility:[],timing:{},overflows:[]},errors=[];
+for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
+ const browser=await engine.launch();
+ try{
+  const page=await browser.newPage({viewport:{width:1440,height:1000}});
+  page.setDefaultTimeout(12000);
+  page.on('pageerror',error=>errors.push(name+' '+error.message));
+  const origin='http://127.0.0.1:8080/';
+  await page.goto(origin);await page.waitForSelector('#diagram [data-order]');
+  await page.screenshot({path:out+'/'+name+'-desktop.png'});
+  if(name==='chromium'){
+   report.timing=await page.evaluate(()=>({navigation:performance.getEntriesByType('navigation')[0].toJSON(),resources:performance.getEntriesByType('resource').map(r=>({name:new URL(r.name).pathname,bytes:r.transferSize,duration:r.duration}))}));
+   async function audit(route){const data=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();report.accessibility.push({route,violations:data.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}))});}
+   await audit('overview-light');await page.click('#theme');await page.screenshot({path:out+'/desktop-dark.png'});await audit('overview-dark');await page.click('#theme');
+   for(const width of [320,390,768,1280,1440,1920]){
+    await page.setViewportSize({width,height:870});if(width===390)await page.screenshot({path:out+'/mobile.png',fullPage:true});
+    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);if(overflow)report.overflows.push('overview '+width);
+   }
+   await page.setViewportSize({width:1280,height:900});
+  }
+  await page.click('#quick');await page.waitForFunction(()=>document.querySelector('#caption')?.textContent.includes('Bought'));
+  await page.click('a[href="#exchange"].primary');await page.waitForSelector('#levels button');
+  await page.click('#ticket button');await page.waitForFunction(()=>document.querySelector('#notice')?.textContent.includes('Order '));
+  await page.locator('#levels button').first().click();await page.waitForSelector('#dnastep');await page.selectOption('#dnastep',{index:0});await page.click('#dismiss');
+  await page.click('#fork');await page.waitForFunction(()=>document.querySelector('#branchstats')?.textContent.includes('Hypothetical'));
+  await page.click('#step');await page.click('#returnbook');await page.click('#toggledepth');await page.click('#reset');
+  await page.keyboard.press('Control+k');await page.fill('#query','liquidity');await page.click('[data-route="replay"]');await page.waitForSelector('[data-c="step"]');
+  await page.locator('[data-c="step"]').click();await page.locator('[data-c="fork"]').click();await page.waitForSelector('#ticket');
+  await page.goto(origin+'#workspace');await page.click('#save');await page.click('#load');await page.waitForSelector('#levels');
+  await page.goto(origin+'#lab');await page.selectOption('#scenario','5');await page.fill('#parameter','50');await page.click('#run');assert.match(await page.locator('#outcome').innerText(),/insufficient liquidity/);
+  for(const route of ['quant','strategy','derivatives','risk','trading','network','engine','journal','settings','about']){
+   await page.goto(origin+'#'+route);await page.waitForSelector('main h1');assert.doesNotMatch(await page.locator('main h1').innerText(),/unavailable|Unable to open/i);
+   if(name==='chromium'){
+    await page.setViewportSize({width:390,height:850});await page.waitForTimeout(150);
+    if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2))report.overflows.push(route+' 390');
+    await page.setViewportSize({width:1280,height:900});
+   }
+  }
+  await page.click('#analyst');await page.click('[data-q="spread"]');assert.ok((await page.locator('#answer').innerText()).length>0);await page.click('#dismiss');
+  report.runs.push({browser:name,version:browser.version(),status:'passed'});
+ }catch(e){report.runs.push({browser:name,status:'failed',error:e.message});console.error(name,e.message);}
+ finally{await browser.close();writeFileSync(out+'/report.json',JSON.stringify({...report,errors},null,2));}
+}
+console.log(JSON.stringify({runs:report.runs,errors,overflows:report.overflows}));
+if(errors.length||report.runs.some(r=>r.status!=='passed'))process.exitCode=1;
+

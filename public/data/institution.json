@@ -1,0 +1,169 @@
+{
+  "id": "cluster-recovery-01",
+  "title": "Recovering a lost acknowledgment",
+  "environment": "Recorded local processes \u00b7 synthetic orders",
+  "contract": "One SQLite writer transaction compares the shard generation, persists the native output and advances the hash chain before acknowledgment.",
+  "events": [
+    {
+      "step": 1,
+      "kind": "started",
+      "component": "router",
+      "instrument": "ALPHA",
+      "sequence": 0,
+      "lag": 0,
+      "detail": "Gateway routes two symbols to independent native matching processes."
+    },
+    {
+      "step": 2,
+      "kind": "committed",
+      "component": "ALPHA leader",
+      "instrument": "ALPHA",
+      "sequence": 16,
+      "lag": 16,
+      "detail": "Sixteen alternating limit commands acknowledged after durable commits."
+    },
+    {
+      "step": 3,
+      "kind": "caught up",
+      "component": "consumer",
+      "instrument": "ALPHA",
+      "sequence": 16,
+      "lag": 0,
+      "detail": "A delayed consumer verifies the hash chain and copies 16 outcomes into its own local replica."
+    },
+    {
+      "step": 4,
+      "kind": "committed",
+      "component": "BETA leader",
+      "instrument": "BETA",
+      "sequence": 1,
+      "lag": 0,
+      "detail": "BETA accepts client ID 1 on its own sequence."
+    },
+    {
+      "step": 5,
+      "kind": "reconciled",
+      "component": "gateway",
+      "instrument": "ALPHA",
+      "sequence": 16,
+      "lag": 0,
+      "detail": "Duplicate and conflicting payloads leave the durable sequence unchanged."
+    },
+    {
+      "step": 6,
+      "kind": "restarted",
+      "component": "gateway",
+      "instrument": "ALPHA",
+      "sequence": 17,
+      "lag": 0,
+      "detail": "After gateway process exit, resending client ID 17 retrieves its durable outcome."
+    },
+    {
+      "step": 7,
+      "kind": "fenced",
+      "component": "coordinator",
+      "instrument": "ALPHA",
+      "sequence": 17,
+      "lag": 0,
+      "detail": "Promotion advances the writer generation. The previous process refuses a new command."
+    },
+    {
+      "step": 8,
+      "kind": "replayed",
+      "component": "ALPHA leader",
+      "instrument": "ALPHA",
+      "sequence": 17,
+      "lag": 0,
+      "detail": "Replacement verifies every native result and discards a corrupt derived snapshot."
+    },
+    {
+      "step": 9,
+      "kind": "rolled back",
+      "component": "ALPHA leader",
+      "instrument": "ALPHA",
+      "sequence": 18,
+      "lag": 0,
+      "detail": "A crash before commit rolls back command 18; the retried command commits once."
+    },
+    {
+      "step": 10,
+      "kind": "recovered",
+      "component": "ALPHA leader",
+      "instrument": "ALPHA",
+      "sequence": 19,
+      "lag": 0,
+      "detail": "After a crash before acknowledgment, client ID 19 resolves to its original commit."
+    },
+    {
+      "step": 11,
+      "kind": "halted",
+      "component": "recovery verifier",
+      "instrument": "ALPHA",
+      "sequence": 19,
+      "lag": 0,
+      "detail": "In a separate damaged database copy the durable head disagrees with the log. Startup fails closed."
+    }
+  ],
+  "checks": [
+    "ALPHA shard process opened",
+    "BETA shard process opened",
+    "sixteen ordered durable acknowledgments",
+    "native executions observed",
+    "independent replica lag observed",
+    "standby caught up",
+    "cross-instrument client IDs independent",
+    "disconnect before send",
+    "id conflict refused",
+    "duplicate returns original",
+    "gateway crash hides reply",
+    "gateway crash reconciled",
+    "corrupt derived snapshot discarded",
+    "old still-running process fenced",
+    "unknown outcome on crash before commit",
+    "uncommitted command rolled back",
+    "unknown outcome on crash after commit",
+    "committed command survived crash",
+    "acknowledged outcomes reconciled",
+    "truncated source log blocks recovery"
+  ],
+  "metrics": {
+    "acknowledged_outcomes_checked": 16,
+    "acknowledged_outcomes_lost": 0,
+    "duplicate_logical_outcomes": 0,
+    "recovery_ms": 92.266,
+    "last_replay_ms": 1.746,
+    "sequential_commands_per_second": 332.64,
+    "p95_gateway_ms": 40.726,
+    "latencies_ms": [
+      40.7263,
+      0.5139,
+      0.3272,
+      0.3145,
+      0.6127,
+      2.3144,
+      0.3618,
+      0.2488,
+      0.2629,
+      0.2998,
+      0.3925,
+      0.2512,
+      0.3025,
+      0.3996,
+      0.3928,
+      0.379
+    ],
+    "max_observed_consumer_lag": 16
+  },
+  "platform": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "python": "3.15.2",
+    "sqlite": "3.53.4"
+  },
+  "limitations": [
+    "Single-host filesystem and coordinator. SQLite serializes shard commits across symbols.",
+    "The asynchronous replica uses a second database on the same host. Host or disk loss is outside the contract.",
+    "Snapshots are verified derived books; recovery replays full commands to restore hidden engine state.",
+    "Network disconnection is a controlled route interruption on local IPC. Timing samples are illustrative."
+  ]
+}

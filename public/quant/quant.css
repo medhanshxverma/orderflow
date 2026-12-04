@@ -1,0 +1,39 @@
+.qstudio{max-width:1180px;margin:0 auto;color:inherit}
+.qstudio *{box-sizing:border-box}
+.qstudio .qhead{margin:2rem 0 2.8rem;max-width:780px}
+.qstudio h1,.qstudio h2,.qstudio h3{font-family:Instrument,Georgia,serif;font-weight:400;line-height:1.03;letter-spacing:-.025em;color:inherit}
+.qstudio h1{font-size:clamp(3.2rem,8vw,7rem);margin:.2em 0}
+.qstudio h2{font-size:clamp(2rem,4vw,3.25rem);margin:0 0 .5em}
+.qstudio h3{font-size:1.65rem;margin:0 0 .5em}
+.qstudio p{line-height:1.55;max-width:79ch}
+.qstudio .qk,.qstudio figcaption,.qstudio th,.qstudio .qmeta,.qstudio .qvalue{font-family:Plex,ui-monospace,monospace}
+.qstudio .qk{font-size:.8rem;letter-spacing:.07em;text-transform:uppercase}
+.qstudio .qsection{border-top:1px solid currentColor;padding:1.35rem 0 2rem}
+.qstudio .qtoolbar{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:end;margin:0 0 1.2rem}
+.qstudio label{display:flex;flex-direction:column;gap:.38rem;font-size:.86rem}
+.qstudio :is(input,select,button){font:inherit;color:inherit;max-width:100%}
+.qstudio select,.qstudio input[type=number]{background:transparent;border:1px solid currentColor;border-radius:3px;padding:.5rem .6rem;min-height:2.65rem}
+.qstudio input[type=number]{width:8rem}
+.qstudio input[type=range]{accent-color:#9c7143;width:9rem}
+.qstudio select option{color:#203c30;background:#f1eee5}
+.qstudio .qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:2rem}
+.qstudio .qmetrics{display:flex;flex-wrap:wrap;gap:.85rem 2.2rem;padding:.8rem 0 1.3rem}
+.qstudio .qmetrics div{display:grid;gap:.35rem}
+.qstudio .qmetrics dt{font-size:.85rem}
+.qstudio .qmetrics dd{font-family:Plex,monospace;margin:0;font-size:clamp(1.4rem,2.3vw,2.15rem);font-variant-numeric:tabular-nums}
+.qstudio .qscroll{overflow:auto;max-width:100%;margin-bottom:1rem}
+.qstudio table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.91rem}
+.qstudio td,.qstudio th{padding:.55rem .6rem .55rem 0;text-align:left;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.qstudio th{font-size:.8rem;font-weight:500}
+.qstudio figure{margin:1.2rem 0}
+.qstudio figure svg{width:100%;max-height:340px;display:block}
+.qstudio figcaption,.qstudio .qmeta{font-size:.82rem;line-height:1.6}
+.qstudio .qnegative{font-style:italic}
+.qstudio a{text-decoration:underline;text-underline-offset:.2em}
+.qstudio details{margin:.7rem 0}
+.qstudio summary{cursor:pointer}
+.qstudio .qnotice{border-inline-start:3px solid #a87846;padding-left:1rem}
+.qstudio .qerrors{color:inherit;font-weight:600}
+.qstudio .qchart-frame{border-bottom:1px solid currentColor}
+.qstudio [hidden]{display:none!important}
+@media(max-width:600px){.qstudio .qhead{margin:1.4rem 0}.qstudio .qgrid{gap:1rem}.qstudio .qtoolbar{gap:.6rem .9rem}.qstudio select{max-width:calc(100vw - 4rem)}}

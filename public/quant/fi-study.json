@@ -1,0 +1,236 @@
+{
+  "attribution": "Adamantios Ntakaris, Martin Magris, Juho Kanniainen, Moncef Gabbouj and Alexandros Iosifidis. FI-2010. BigDataFinance, CC BY 4.0.",
+  "source": "https://etsin.fairdata.fi/dataset/73eb48d7-4dbc-4a10-a52a-da745b47a649",
+  "fold": "Auction-inclusive z-score CF1",
+  "target": "sign of next snapshot mid-price change when independently normalized best bid and ask move in compatible directions",
+  "audit": {
+    "train": {
+      "sourceRows": 47342,
+      "opposingQuotesOmitted": 166,
+      "publishedLabelAgreesWithContemporaneousQuoteSign": 0.9013545783056148
+    },
+    "test": {
+      "sourceRows": 45114,
+      "opposingQuotesOmitted": 245,
+      "publishedLabelAgreesWithContemporaneousQuoteSign": 0.8918235646330916
+    }
+  },
+  "nTrain": 47155,
+  "nTest": 44848,
+  "sha256": {
+    "Train": "0e8d275fa7217aa11e58a1b4045d1bd070fe0b4a05ed548520ef7c29ce57649f",
+    "Test": "5f7535c3b5021722c602de770296ae1ef5e8ce84f1f8bddfafc13807d0de2131"
+  },
+  "models": {
+    "Training prior": {
+      "accuracy": 0.747993221548341,
+      "macroF1": 0.2852769344592698,
+      "precision": [
+        0.0,
+        0.747993221548341,
+        0.0
+      ],
+      "recall": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "confusion": [
+        [
+          0,
+          5566,
+          0
+        ],
+        [
+          0,
+          33546,
+          0
+        ],
+        [
+          0,
+          5736,
+          0
+        ]
+      ],
+      "brier": 0.4099196581608382,
+      "calibration": [
+        [
+          44848,
+          0.775909235499947,
+          0.747993221548341
+        ]
+      ],
+      "batchMicrosecondsPerRow": 0.006007334831111928
+    },
+    "Logistic regression": {
+      "accuracy": 0.747993221548341,
+      "macroF1": 0.2852769344592698,
+      "precision": [
+        0.0,
+        0.747993221548341,
+        0.0
+      ],
+      "recall": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "confusion": [
+        [
+          0,
+          5566,
+          0
+        ],
+        [
+          0,
+          33546,
+          0
+        ],
+        [
+          0,
+          5736,
+          0
+        ]
+      ],
+      "brier": 0.4066310892718533,
+      "calibration": [
+        [
+          487,
+          0.6803022327694838,
+          0.6468172484599589
+        ],
+        [
+          41151,
+          0.7732338635238385,
+          0.7538820441787563
+        ],
+        [
+          3210,
+          0.8117239549994753,
+          0.6878504672897197
+        ]
+      ],
+      "batchMicrosecondsPerRow": 0.068221169675405
+    },
+    "Random forest": {
+      "accuracy": 0.747993221548341,
+      "macroF1": 0.2852769344592698,
+      "precision": [
+        0.0,
+        0.747993221548341,
+        0.0
+      ],
+      "recall": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "confusion": [
+        [
+          0,
+          5566,
+          0
+        ],
+        [
+          0,
+          33546,
+          0
+        ],
+        [
+          0,
+          5736,
+          0
+        ]
+      ],
+      "brier": 0.3980662306314261,
+      "calibration": [
+        [
+          141,
+          0.5889630262772483,
+          0.5035460992907801
+        ],
+        [
+          8398,
+          0.6667220060139395,
+          0.6409859490354847
+        ],
+        [
+          23114,
+          0.7506959466241439,
+          0.7351388768711603
+        ],
+        [
+          10056,
+          0.8374656236710679,
+          0.8195107398568019
+        ],
+        [
+          3139,
+          0.9216148237388313,
+          0.9107996177126474
+        ]
+      ],
+      "batchMicrosecondsPerRow": 2.6287896453316217
+    },
+    "Gradient boosting": {
+      "accuracy": 0.747993221548341,
+      "macroF1": 0.2852769344592698,
+      "precision": [
+        0.0,
+        0.747993221548341,
+        0.0
+      ],
+      "recall": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "confusion": [
+        [
+          0,
+          5566,
+          0
+        ],
+        [
+          0,
+          33546,
+          0
+        ],
+        [
+          0,
+          5736,
+          0
+        ]
+      ],
+      "brier": 0.39868092070043476,
+      "calibration": [
+        [
+          1,
+          0.46220625887621025,
+          1.0
+        ],
+        [
+          139,
+          0.5827087738317784,
+          0.6330935251798561
+        ],
+        [
+          8735,
+          0.6682363666252303,
+          0.6416714367487121
+        ],
+        [
+          19852,
+          0.7489822809364071,
+          0.730707233528108
+        ],
+        [
+          16121,
+          0.8470403870751452,
+          0.827864276409652
+        ]
+      ],
+      "batchMicrosecondsPerRow": 2.1005591122482383
+    }
+  }
+}

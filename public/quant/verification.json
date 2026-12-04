@@ -1,0 +1,121 @@
+{
+  "tests": [
+    "Eight QuantLib European prices and all five Greeks",
+    "Put-call parity, bounds, IV round trips",
+    "Finite-difference sensitivities",
+    "Expiration, deterministic carry, rate and volatility domains",
+    "European tree convergence and American exercise",
+    "Seeded antithetic pair means, barrier monitoring and convergence",
+    "Multi-leg tails and exact linear break-evens",
+    "Cash conservation, weighted average cost, partial sale, fees and closed positions",
+    "Signal chronology, lagged releases, fills, risk metrics and cost sensitivity",
+    "Aggressive event fills respect observed opposite depth and execution delay",
+    "Seeded C++/WASM exchange strategy ledger"
+  ],
+  "maxPriceError": 0.000007952863290583423,
+  "quantLibVersion": "1.44",
+  "reference": 10.450575619322287,
+  "trees": [
+    {
+      "steps": 16,
+      "price": 10.326651045820462
+    },
+    {
+      "steps": 64,
+      "price": 10.41940010276358
+    },
+    {
+      "steps": 256,
+      "price": 10.442775999825667
+    },
+    {
+      "steps": 1024,
+      "price": 10.448630960576683
+    }
+  ],
+  "mcRuns": [
+    {
+      "price": 10.938092353568278,
+      "se": 0.3360205823791754,
+      "low": 10.279492012105095,
+      "high": 11.59669269503146,
+      "paths": 1000,
+      "steps": 32,
+      "seed": 42,
+      "elapsedMs": 1.3988329999999998
+    },
+    {
+      "price": 10.72532140326933,
+      "se": 0.16644786572054493,
+      "low": 10.399083586457062,
+      "high": 11.051559220081598,
+      "paths": 4000,
+      "steps": 32,
+      "seed": 42,
+      "elapsedMs": 4.1015000000000015
+    },
+    {
+      "price": 10.420901130036484,
+      "se": 0.0810516749574266,
+      "low": 10.262039847119928,
+      "high": 10.57976241295304,
+      "paths": 16000,
+      "steps": 32,
+      "seed": 42,
+      "elapsedMs": 8.411834000000002
+    }
+  ],
+  "scenarios": [
+    {
+      "feeBps": 0,
+      "net": -0.01018405999999994,
+      "gross": -0.008793999999999857,
+      "fills": 121,
+      "maxDrawdown": 0.012285560749526914
+    },
+    {
+      "feeBps": 2,
+      "net": -0.011574299699999901,
+      "gross": -0.008793999999999857,
+      "fills": 121,
+      "maxDrawdown": 0.013444050428273568
+    },
+    {
+      "feeBps": 5,
+      "net": -0.01365965959999993,
+      "gross": -0.008793999999999857,
+      "fills": 121,
+      "maxDrawdown": 0.015182793648418569
+    },
+    {
+      "feeBps": 10,
+      "net": -0.017135259500000055,
+      "gross": -0.008793999999999857,
+      "fills": 121,
+      "maxDrawdown": 0.01808339081345589
+    },
+    {
+      "feeBps": 25,
+      "net": -0.02756206029999997,
+      "gross": -0.008793999999999857,
+      "fills": 121,
+      "maxDrawdown": 0.027710619019701177
+    }
+  ],
+  "exchangeRun": {
+    "commands": 511,
+    "fills": 74,
+    "sharesFilled": 1360,
+    "sharesRequested": 2025,
+    "end": {
+      "cash": 9970.027126,
+      "shares": 0,
+      "basis": 0,
+      "realized": -2.75,
+      "unrealized": 0,
+      "fees": 27.222874,
+      "equity": 9970.027126,
+      "value": 0
+    }
+  }
+}
