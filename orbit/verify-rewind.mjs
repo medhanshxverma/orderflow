@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {engineFactory} from './headless.mjs';
+import {createKernel} from '../public/orbit/kernel.mjs';
+import {replayUntil} from '../public/orbit/rewind.mjs';
+let k=await createKernel({engineFactory,config:{seed:41}});k.step(185);const before=k.snapshot();k.step(16);
+k.manual({side:'buy',venueId:'LUX',quantity:4,orderType:'market'});k.step(16);
+assert.equal(k.ledger().events.filter(e=>e.eventType==='trade'&&e.buyerId==='human').at(-1).quantity,4);
+k=await k.branch('copy');k.step(1);const final=k.snapshot(),old=await replayUntil(engineFactory,final.state,185),same=await replayUntil(engineFactory,final.state,final.state.steps);
+assert.equal(old.snapshot().digest,before.digest);assert.equal(same.snapshot().digest,final.digest);assert.deepEqual(same.ledger(),k.ledger());
+console.log('Back/forward replay restored the exact pre-input and post-branch hashes, including the measured four-share fill.');

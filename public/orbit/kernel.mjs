@@ -489,7 +489,7 @@ export async function createKernel({engineFactory,config={}}){
    throw error;
   }
  }
- const api={view(){usable();return view();},snapshot(){usable();return snapshot();},manual(input){return protectedCall(()=>manual(input));},
+ const api={ledger(){usable();return clone({events:s.events,orders:Object.values(s.orders)});},view(){usable();return view();},snapshot(){usable();return snapshot();},manual(input){return protectedCall(()=>manual(input));},
   step(n=1){return protectedCall(()=>{advance(n);return view();});},audit(){usable();return audit();},
   get failed(){return failedBoundary!==null;},
   async recover(){
