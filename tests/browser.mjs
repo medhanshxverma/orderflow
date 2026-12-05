@@ -77,7 +77,7 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
    }
   }
   await page.goto(origin+'mini.html');await page.click('#consume');await page.getByText('Filled 12 against #41.').waitFor();await page.goto(origin);
-  await page.click('#analyst');await page.click('[data-q="spread"]');assert.ok((await page.locator('#answer').innerText()).length>0);await page.click('#dismiss');
+  await page.click('#analyst');await page.click('[data-q="spread"]');await page.waitForFunction(()=>document.querySelector('#answer')?.textContent.includes('orbit-41'));await page.click('#dismiss');
   report.runs.push({browser:name,version:browser.version(),status:'passed'});
  }catch(e){report.runs.push({browser:name,status:'failed',error:e.message});console.error(name,e.message);}
  finally{await browser.close();writeFileSync(out+'/report.json',JSON.stringify({...report,errors},null,2));}

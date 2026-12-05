@@ -34,7 +34,8 @@ function palette(menu=false){
 $('menu').onclick=()=>palette(true);$('search').onclick=()=>palette(false);
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();palette();}});
 async function analyst(){
-    if(!S.initialized) await S.restore(S.seeded());
+    const legacy=['exchange','floor-preview','workspace'].includes(current);
+    if(legacy&&!S.initialized)await S.restore(S.seeded());
     const {explain,topics}=await import('./analyst.js');
     const recommended={engine:'benchmark',quant:'forecast',strategy:'cost',derivatives:'price',risk:'risk',network:'recovery'}[current];
     const topicOrder=Object.keys(topics).sort((a,b)=>Number(b===recommended)-Number(a===recommended));
@@ -50,7 +51,15 @@ async function analyst(){
             const p=document.createElement('p'),a=document.createElement('a');p.textContent=result.text;a.href=result.url;a.textContent=result.source;answer.append(p,a);
         }catch(e){answer.textContent=e.message;}
     };
-    $('dialogbody').onclick=e=>{const q=e.target.dataset.q;if(!q||!$('answer'))return;const s=S.stats(),trade=S.history.filter(a=>a.kind==='trade').at(-1);
+    $('dialogbody').onclick=async e=>{const q=e.target.dataset.q;if(!q||!$('answer'))return;
+        if(!legacy&&(q==='spread'||q==='fill')){
+            const answer=$('answer');answer.textContent='Reading the current session…';
+            try{const {open,execute,context}=await import('./orbit/session.mjs'),v=await open(),vn=v.venues.find(n=>n.id===context.venue)??v.venues[0],source=v.sessionId+' / '+v.branchId+' / step '+v.steps;
+                if(q==='spread'){answer.textContent=vn.ask==null||vn.bid==null?vn.id+' has a one-sided or empty book. A spread is unavailable. Evidence · '+source:vn.id+' best ask '+S.px(vn.ask)+' less best bid '+S.px(vn.bid)+' gives '+S.px(vn.ask-vn.bid)+'. Evidence · '+source;}
+                else{const ledger=await execute('ledger'),trade=ledger.events.filter(x=>x.eventType==='trade').at(-1);answer.textContent=trade?trade.venueId+' filled '+trade.quantity+' shares at '+S.px(trade.price)+' between '+trade.buyerId+' and '+trade.sellerId+'. Evidence · '+source+' / '+trade.eventId:'No trades recorded at '+source+'.';}
+            }catch(err){answer.textContent=err.message;}return;
+        }
+        const s=S.stats(),trade=S.history.filter(a=>a.kind==='trade').at(-1);
         if(q==='spread')$('answer').textContent=s.spread===null?'Both sides need a quote to calculate the spread.':'Best ask '+S.px(s.ask)+' less best bid '+S.px(s.bid)+' gives '+S.px(s.spread)+'. Source: current WASM book at event #'+S.history.at(-1).seq+'.';
         if(q==='fill')$('answer').textContent=trade?'Event #'+trade.seq+': incoming order '+trade.id+' traded '+trade.qty+' shares with resting order '+trade.other+' at '+S.px(trade.price)+'.':'This session has no executions yet.';
         if(q==='study')$('answer').innerHTML='<p>Each benchmark configuration has five seeded native trials. The study records event creation and timing overhead.</p><a href="data/benchmark.json">Inspect raw evidence</a>';
