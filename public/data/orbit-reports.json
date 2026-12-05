@@ -1,0 +1,92 @@
+[
+  {
+    "title": "An Artificial Economy",
+    "path": "orbit/ARTIFICIAL_ECONOMY.md",
+    "figure": "assets/orbit-figures/artificial-economy.svg",
+    "alt": "An Artificial Economy study figure. Ten participants produced 55 trades for 330 shares across three venues at seed 1579. Cash, inventory and fee accounts reconciled.",
+    "question": "How does one bounded trading day distribute activity?",
+    "result": "Ten participants produced 55 trades for 330 shares across three venues at seed 1579. Cash, inventory and fee accounts reconciled.",
+    "limit": "The default session lasts 420 simulated milliseconds."
+  },
+  {
+    "title": "Anatomy of a Market Event",
+    "path": "orbit/ANATOMY_OF_AN_EVENT.md",
+    "figure": "assets/orbit-figures/market-event.svg",
+    "alt": "Anatomy of a Market Event study figure. The report traces execution e260 through decision, order, venue and account records. The graph retains both incoming and resting dependencies.",
+    "question": "Which recorded dependencies explain a fill?",
+    "result": "The report traces execution e260 through decision, order, venue and account records. The graph retains both incoming and resting dependencies.",
+    "limit": "Recorded dependencies explain the simulator’s execution rules."
+  },
+  {
+    "title": "Liquidity Under Pressure",
+    "path": "orbit/research/LIQUIDITY.md",
+    "figure": "assets/orbit-figures/liquidity.svg",
+    "alt": "Liquidity Under Pressure study figure. At four shares per maker quote, raising base delay from 1 to 12 ms reduced average completion from 93.4% to 70.6%.",
+    "question": "What happens to parent orders when liquidity and latency change together?",
+    "result": "At four shares per maker quote, raising base delay from 1 to 12 ms reduced average completion from 93.4% to 70.6%.",
+    "limit": "Each cell used eight matched seeds in a synthetic opening session."
+  },
+  {
+    "title": "The Opening Cross",
+    "path": "orbit/OPENING_CROSS.md",
+    "figure": "assets/orbit-figures/opening-cross.svg",
+    "alt": "The Opening Cross study figure. An exhaustive small-book exercise checked 12,960 allocations, including tied prices and partial fills. All agreed.",
+    "question": "Can an independent allocation oracle reproduce the simulated auction?",
+    "result": "An exhaustive small-book exercise checked 12,960 allocations, including tied prices and partial fills. All agreed.",
+    "limit": "The model uses its own documented price and allocation rules."
+  },
+  {
+    "title": "One Order, Five Execution Policies",
+    "path": "orbit/research/EXECUTION.md",
+    "figure": "assets/orbit-figures/execution.svg",
+    "alt": "One Order, Five Execution Policies study figure. In the thinner regime, immediate execution filled 38.625 of 40 shares on average. POV filled 27.375 and recorded lower mean shortfall.",
+    "question": "How much of the same parent order do different policies complete?",
+    "result": "In the thinner regime, immediate execution filled 38.625 of 40 shares on average. POV filled 27.375 and recorded lower mean shortfall.",
+    "limit": "Completion and marked residuals both affect the comparison."
+  },
+  {
+    "title": "A Fragmented Market",
+    "path": "orbit/FRAGMENTED_MARKET.md",
+    "figure": "assets/orbit-figures/fragmented-market.svg",
+    "alt": "A Fragmented Market study figure. Across eight paired seeds, fee-adjusted routing filled more shares on average yet had higher mean shortfall than nominal-price routing.",
+    "question": "Does a fee-aware routing rule lower implementation shortfall?",
+    "result": "Across eight paired seeds, fee-adjusted routing filled more shares on average yet had higher mean shortfall than nominal-price routing.",
+    "limit": "Each policy sees the venue observations delivered to that participant."
+  },
+  {
+    "title": "The Cost of an Acknowledgment",
+    "path": "protocols/ACKNOWLEDGMENT.md",
+    "figure": "assets/orbit-figures/acknowledgment.svg",
+    "alt": "The Cost of an Acknowledgment study figure. Five runs of each wire protocol produced 500 client-to-acknowledgment traces. The SQLite FULL commit accounted for most of the observed median round trip.",
+    "question": "Where does a local order spend its time?",
+    "result": "Five runs of each wire protocol produced 500 client-to-acknowledgment traces. The SQLite FULL commit accounted for most of the observed median round trip.",
+    "limit": "The measurements include loopback transport, Python and native-process IPC."
+  },
+  {
+    "title": "A Market in Parallel",
+    "path": "orbit/research/PARALLEL.md",
+    "figure": "assets/orbit-figures/parallel.svg",
+    "alt": "A Market in Parallel study figure. Across eight shared seeds, mean completion fell from 38.125 to 31.5 shares of a 40-share parent.",
+    "question": "What changes when a restored branch reduces maker size?",
+    "result": "Across eight shared seeds, mean completion fell from 38.125 to 31.5 shares of a 40-share parent.",
+    "limit": "A matched seed controls common exogenous inputs. Participant reaction paths can diverge."
+  },
+  {
+    "title": "When Simulated Markets Fail to Resemble Real Ones",
+    "path": "orbit/research/REALISM.md",
+    "figure": "assets/orbit-figures/realism.svg",
+    "alt": "When Simulated Markets Fail to Resemble Real Ones study figure. Mean simulated two-sided quote persistence was 79.44%, against 79.40% on the historical evaluation days. There were only 92 eligible simulated transitions versus 200,269 historical transitions.",
+    "question": "Does similar quote persistence establish realistic book dynamics?",
+    "result": "Mean simulated two-sided quote persistence was 79.44%, against 79.40% on the historical evaluation days. There were only 92 eligible simulated transitions versus 200,269 historical transitions.",
+    "limit": "The difference in sampling support precludes a calibration claim."
+  },
+  {
+    "title": "Financial Messages, Byte by Byte",
+    "path": "protocols/README.md",
+    "figure": "assets/orbit-figures/wire.svg",
+    "alt": "Financial Messages, Byte by Byte study figure. The Packet Inspector provides 44 synthetic capture examples. An independent ITCH consumer checked the reconstructed displayed book.",
+    "question": "How do bytes on a local socket become a book update?",
+    "result": "The Packet Inspector provides 44 synthetic capture examples. An independent ITCH consumer checked the reconstructed displayed book.",
+    "limit": "These are bounded protocol subsets and local fixtures."
+  }
+]

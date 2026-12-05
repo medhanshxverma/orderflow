@@ -6,7 +6,7 @@ import {scenarios} from './kernel-rules.mjs';
 import {exportView,file} from './exports.mjs';
 import {notebook,saveEvidence} from './notebook.mjs';
 const saved='orderflow.orbit.layout',prefs=()=>{try{return JSON.parse(localStorage.getItem(saved))||{};}catch{return {};}};
-let unsub,teardown,gen=0,checkpoint,fullEvents=[],eventKey='',depth={},options={},windowIndex,latestRoute;
+let knownStep=0,unsub,teardown,gen=0,checkpoint,fullEvents=[],eventKey='',depth={},options={},windowIndex,latestRoute;
 const externalResearch=['parallel','matrix','arena','workbench','observatory'],protocol=['protocol','latency','packets'];
 const info={theatre:'Inspect a participant, venue, or recorded message. The simulation starts paused.',causal:'Follow the dependencies that produced a recorded event.',pulse:'Read event activity and published book observations on the same clock.',sculpture:'Inspect how displayed liquidity changes through price and time.',capital:'Inspect cash, inventory and transfers in the simulated economy.',time:'Capture the scheduler, pending messages, random streams and all three venue books.',atlas:'Compare the three venues available to the simulated router.','orbit-floor':'Submit a human instruction and follow it through the same gateway as the agents.',scenarios:'Start a reproducible session with a specified intervention.',reports:'Read the evidence and reproduce the experiment.'};
 export function leave(){gen++;stop();unsub?.();unsub=null;if(typeof teardown==='function')teardown();teardown=null;document.body.classList.remove('exhibit');}
@@ -24,7 +24,7 @@ async function all(v){
 }
 function theatre(v){
  const category=v.participants.find(p=>p.id===c.participant)?.role??'';
- return '<div class="orbit-stage">'+orbitScene(v,{...c,category,detail:c.zoom})+'</div><div class="orbit-tools">'+select('Focus','zoom',[['1','Ecosystem'],['2','Venue'],['3','Role'],['4','Participant'],['5','Order or execution']],c.zoom)+select('Participant','actor',[['','All participants'],...v.participants.map(p=>[p.id,p.id])],c.participant)+select('Venue','hub',v.venues.map(x=>x.id),c.venue)+'<button data-action="turn">Rotate orbit</button><button data-action="center">Recenter</button></div>'+(c.zoom>=4?eventButtons(v.events.filter(e=>!c.participant||e.participantId===c.participant),c.zoom===5?16:5):'')+'<p>Large labeled circles are venues. Outer nodes are participants, with size increasing by recent event count. Hollow nodes are routing or publication services. Lines connect recorded endpoints and dots mark sampled messages. Orbit distance is schematic.</p><details><summary>Accessible participant table</summary>'+rows(['Participant','Role','Inventory','Delivered time ms'],v.participants.map(p=>[p.id,p.role,p.inventory,p.observed.time]))+'</details>';
+ return '<div class="orbit-stage">'+orbitScene(v,{...c,category,detail:c.zoom,animated:playing()&&!matchMedia('(prefers-reduced-motion: reduce)').matches})+'</div><div class="orbit-tools">'+select('Focus','zoom',[['1','Ecosystem'],['2','Venue'],['3','Role'],['4','Participant'],['5','Order or execution']],c.zoom)+select('Participant','actor',[['','All participants'],...v.participants.map(p=>[p.id,p.id])],c.participant)+select('Venue','hub',v.venues.map(x=>x.id),c.venue)+'<button data-action="turn">Rotate orbit</button><button data-action="panleft">Pan left</button><button data-action="panright">Pan right</button><button data-action="center">Recenter</button></div>'+(c.zoom>=4?eventButtons(v.events.filter(e=>!c.participant||e.participantId===c.participant),c.zoom===5?16:5):'')+'<p>Large labeled circles are venues. Outer nodes are participants, with size increasing by recent event count. Hollow nodes are routing or publication services. Lines connect recorded endpoints and dots mark sampled messages. Orbit distance is schematic.</p><details><summary>Accessible participant table</summary>'+rows(['Participant','Role','Inventory','Delivered time ms'],v.participants.map(p=>[p.id,p.role,p.inventory,p.observed.time]))+'</details>';
 }
 function floor(v){
  const venue=v.venues.find(x=>x.id===c.venue)??v.venues[0],human=v.participants.find(p=>p.id==='human');
@@ -41,12 +41,13 @@ export async function workspace(root,route){
  const p=prefs();const ext=externalResearch.includes(route)||protocol.includes(route)||route==='reports';
  const view=active()??(await recording()).view;if(!present())return;
  const query=new URLSearchParams(location.hash.split('?')[1]);if(route==='causal'&&query.has('event'))Object.assign(c,{event:query.get('event'),order:''});
- root.innerHTML='<div class="orbit-shell"><div class="orbit-top"><a href="#overview">← Overview</a><div class="orbit-tools">'+select('Layout','preset',['Explorer','Trader','Researcher'],p.preset??'Explorer')+'<button data-action="layout">Reset layout</button><button data-action="inspector">Inspector</button><button data-action="exhibit">Exhibition</button></div></div><div class="workspace-panes '+(p.hide?'hide-inspector':'')+'"><nav class="rail" aria-label="Orbit workspaces"><details '+(matchMedia('(min-width:891px)').matches?'open':'')+'><summary>Workspaces</summary>'+groups.map(([name,links])=>'<h3>'+name+'</h3><div>'+links.map(r=>'<a href="#'+r+'" '+(r===route?'aria-current="page"':'')+'>'+library[r]+'</a>').join('')+'</div>').join('')+'</details></nav><section class="orbit-center"><div class="shell-meta">Orbit / '+(externalResearch.includes(route)?'Research':protocol.includes(route)?'Local engineering evidence':'Synthetic market')+'</div><h1>'+safe(library[route])+'</h1><p>'+safe(info[route]??'')+'</p><div id="orbit-content"></div></section><aside class="context-pane" aria-label="Context inspector"><span class="shell-meta">Context inspector</span><div id="orbit-inspector"></div><label>Panel width<input type="range" min="18" max="32" value="'+Number(p.width??22)+'" id="panel-size"></label></aside></div><div class="orb-timeline"><button data-action="play">Play</button><button data-action="step">Step</button>'+select('Playback','speed',[[700,'1×'],[300,'2×'],[120,'5×']],p.speed??700)+'<output id="orbit-clock"></output><a href="#time">Time Machine</a></div><div class="orbit-tools">'+select('Evidence export','format',['json','csv','md','svg','png'],'json')+'<button data-action="export">Download</button><a href="#notebook">Research Notebook</a></div><p role="status" id="orbit-feedback"></p></div>';
+ root.innerHTML='<div class="orbit-shell"><div class="orbit-top"><a href="#overview">← Overview</a><div class="orbit-tools">'+select('Layout','preset',['Explorer','Trader','Researcher'],p.preset??'Explorer')+'<button data-action="layout">Reset layout</button><button data-action="inspector">Inspector</button><button data-action="exhibit">Exhibition</button></div></div><div class="workspace-panes '+(p.hide?'hide-inspector':'')+'"><nav class="rail" aria-label="Orbit workspaces"><details '+(matchMedia('(min-width:891px)').matches?'open':'')+'><summary>Workspaces</summary>'+groups.map(([name,links])=>'<h3>'+name+'</h3><div>'+links.map(r=>'<a href="#'+r+'" '+(r===route?'aria-current="page"':'')+'>'+library[r]+'</a>').join('')+'</div>').join('')+'</details></nav><section class="orbit-center"><div class="shell-meta">Orbit / '+(externalResearch.includes(route)?'Research':protocol.includes(route)?'Local engineering evidence':'Synthetic market')+'</div><h1>'+safe(library[route])+'</h1><p>'+safe(info[route]??'')+'</p><div id="orbit-content"></div></section><aside class="context-pane" aria-label="Context inspector"><span class="shell-meta">Context inspector</span><div id="orbit-inspector"></div><label>Panel width<input type="range" min="18" max="32" value="'+Number(p.width??22)+'" id="panel-size"></label></aside></div><div class="orb-timeline"><button data-action="back">Back one step</button><button data-action="play">Play</button><button data-action="step">Step</button>'+select('Playback','speed',[[700,'1×'],[300,'2×'],[120,'5×']],p.speed??700)+'<label>Recorded step<input type="range" id="seek-step" min="0" max="200" value="200"></label><output id="orbit-clock"></output><a href="#time">Time Machine</a></div><div class="orbit-tools">'+select('Evidence export','format',['json','csv','md','svg','png'],'json')+'<button data-action="export">Download</button><a href="#notebook">Research Notebook</a></div><p role="status" id="orbit-feedback"></p></div>';
  const $=sel=>root.querySelector(sel),slot=$('#orbit-content'),tell=text=>{if(present())$('#orbit-feedback').textContent=text;};
  const panes=$('.workspace-panes');panes.style.setProperty('--inspect-width',Number(p.width??22)+'%');
  let v=view,revision=0;
  async function paint(next=v,force=false){
   v=next;const current=++revision;if(!present())return;
+  knownStep=Math.max(knownStep,v.steps);$('#seek-step').max=knownStep;$('#seek-step').value=v.steps;$('[data-action=back]').disabled=v.steps===0;
   $('#orbit-clock').textContent=v.phase+' · '+v.time+' ms · step '+v.steps+' · '+v.branchId;
   $('[data-action=play]').textContent=playing()?'Pause':'Play';$('[data-action=step]').disabled=v.done;$('[data-action=play]').disabled=v.done;
   if(!ext&&['causal','pulse','capital','orbit-floor'].includes(route)){await all(v);if(!present()||current!==revision)return;}
@@ -68,14 +69,17 @@ export async function workspace(root,route){
  }
  async function action(key){
   if(key==='play'){if(playing()){stop();paint();}else play(Number($('[data-opt=speed]').value),e=>tell(e.message));}
+  if(key==='back'){stop();await execute('seek',{step:v.steps-1});}
   if(key==='step')await execute('step',{count:1});
   if(key==='layout'){resetLayout();location.hash='theatre';if(route==='theatre'){leave();await workspace(root,route);}}
-  if(key==='center'){Object.assign(c,{zoom:1,pan:0,participant:'',event:'',order:''});await paint();}
+  if(key==='panleft'||key==='panright'){c.offsetX=Math.max(-90,Math.min(90,(c.offsetX??0)+(key==='panleft'?-30:30)));await paint();}
+  if(key==='center'){Object.assign(c,{offsetX:0,offsetY:0,zoom:1,pan:0,participant:'',event:'',order:''});await paint();}
   if(key==='turn'){c.pan=(c.pan+20)%360;await paint();}
   if(key==='exhibit'){document.body.classList.toggle('exhibit');$('[data-action=exhibit]').textContent=document.body.classList.contains('exhibit')?'Exit exhibition':'Exhibition';}
+  if(key==='inspector'&&matchMedia('(max-width:670px)').matches){const dlg=document.querySelector('#dialog');document.querySelector('#dialogtitle').textContent='Context inspector';document.querySelector('#dialogbody').innerHTML=$('#orbit-inspector').innerHTML;dlg.showModal();return;}
   if(key==='inspector'){panes.classList.toggle('hide-inspector');persist({hide:panes.classList.contains('hide-inspector')});}
   if(key==='capture'){stop();checkpoint=await execute('snapshot');await paint();tell('Captured '+checkpoint.digest);}
-  if(key==='restore'){stop();await execute('restore',{snapshot:checkpoint});tell('Restored '+checkpoint.digest);}
+  if(key==='restore'){stop();knownStep=0;await execute('restore',{snapshot:checkpoint});tell('Restored '+checkpoint.digest);}
   if(key==='download-cp')file('orbit-checkpoint.json',JSON.stringify(checkpoint));
   if(key==='export')await exportView($('[data-opt=format]').value,{...v,events:await all(v)},slot.querySelector('svg'));
  }
@@ -95,6 +99,7 @@ export async function workspace(root,route){
   if(['style','side','venue'].includes(key)&&route==='sculpture'){depth[key]=val;await paint();}
   if(['first','second'].includes(key)){options[key]=val;await paint();}
   if(key==='speed'){persist({speed:Number(val)});if(playing())play(Number(val),err=>tell(err.message));}
+  if(e.target.id==='seek-step'){stop();await execute('seek',{step:Number(val)});}
   if(e.target.id==='depth-frame'){depth.frame=Number(val);await paint();}
   if(e.target.id==='panel-size'){persist({width:Number(val)});panes.style.setProperty('--inspect-width',Number(val)+'%');}
   if(e.target.id==='import-cp'){const f=e.target.files[0];if(!f)return;if(f.size>10000000)throw Error('Checkpoint exceeds 10 MB');const s=JSON.parse(await f.text());stop();await execute('restore',{snapshot:s});checkpoint=s;await paint();tell('Validated and restored checkpoint.');}
@@ -103,8 +108,8 @@ export async function workspace(root,route){
   if(e.target.id==='human-ticket'){const args={venueId:c.venue,side:$('[data-opt=side]').value,orderType:$('[data-opt=type]').value,price:Math.round(+f.price.value*10000),quantity:+f.quantity.value,orderId:f.working.value};
    $('#confirm-ticket').innerHTML='<p>Review '+safe(args.orderType)+' · '+safe(args.side)+' '+args.quantity+' shares at '+safe(c.venue)+'</p><button id="send-human">Confirm simulated instruction</button>';
    $('#send-human').onclick=async()=>{try{await execute('manual',args);await execute('step',{count:16});tell('Instruction delivered through the simulation scheduler.');}catch(err){tell(err.message);}};}
-  if(e.target.id==='branch-form'){await execute('branch',{name:f.branch.value});tell('Created isolated branch.');}
-  if(e.target.id==='scene-form'){await execute('init',{config:{scenario:$('[data-opt=scenario]').value,seed:+f.seed.value},steps:1});Object.assign(c,{event:'',order:'',participant:''});location.hash='theatre';}
+  if(e.target.id==='branch-form'){knownStep=0;await execute('branch',{name:f.branch.value});tell('Created isolated branch.');}
+  if(e.target.id==='scene-form'){knownStep=0;await execute('init',{config:{scenario:$('[data-opt=scenario]').value,seed:+f.seed.value},steps:1});Object.assign(c,{event:'',order:'',participant:''});location.hash='theatre';}
  }catch(err){tell(err.message);}};
  unsub=subscribe(next=>{paint(next).catch(err=>tell(err.message));});await paint();
  if(!present())return;

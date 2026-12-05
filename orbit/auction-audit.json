@@ -1,0 +1,11 @@
+{
+  "books": 1296,
+  "cases": 6480,
+  "zeroVolume": 560,
+  "volumeTies": 2520,
+  "imbalanceDecisive": 1120,
+  "referenceDecisive": 1216,
+  "lowerPriceDecisive": 328,
+  "partialCases": 2060,
+  "permutations": 12960
+}

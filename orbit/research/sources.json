@@ -1,0 +1,30 @@
+{
+  "2019-01-30": {
+    "url": "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/01302019.NASDAQ_ITCH50.gz",
+    "classification": "Private validation only. No published raw rows or prices.",
+    "sha256": "4c2f69da25094ed5057d5fd44f0bede9fe84483d26b99037946c5c0bf2771767",
+    "compressedBytes": 8388608,
+    "remoteBytes": 4764426091
+  },
+  "2019-08-30": {
+    "url": "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/08302019.NASDAQ_ITCH50.gz",
+    "classification": "Private validation only. No published raw rows or prices.",
+    "sha256": "5359616a8b83aa62a7a7f5f551857b82b8d2ab06f1754acfb7692d39bdcae72d",
+    "compressedBytes": 8388608,
+    "remoteBytes": 4075649457
+  },
+  "2019-10-30": {
+    "url": "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/10302019.NASDAQ_ITCH50.gz",
+    "classification": "Private validation only. No published raw rows or prices.",
+    "sha256": "35a36a0b71024441c52cfae6d14946646d34ca89b37d605aea27f56bcd3e7125",
+    "compressedBytes": 8388608,
+    "remoteBytes": 3872931242
+  },
+  "2019-12-30": {
+    "url": "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/12302019.NASDAQ_ITCH50.gz",
+    "classification": "Private validation only. No published raw rows or prices.",
+    "sha256": "99b96f52d1038c7e639cfb3bef2e57ab8fd2a17e36e8f69716c4fd835a5cb31a",
+    "compressedBytes": 8388608,
+    "remoteBytes": 3524013057
+  }
+}

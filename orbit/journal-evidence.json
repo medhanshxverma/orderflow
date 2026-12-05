@@ -1,0 +1,1051 @@
+{
+  "schemaVersion": 1,
+  "scope": "Bounded synthetic kernel journal",
+  "seed": 1579,
+  "logicalSHA256": "4ef85134bd5ab4c98b231ad0ba19d931f06dcf4030f28b1dc03d9102ed49c100",
+  "timeline": {
+    "binWidth": 20,
+    "volume": {
+      "OFX": [
+        0,
+        16,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        6,
+        2,
+        0,
+        16,
+        0,
+        0,
+        10,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        16
+      ],
+      "LUX": [
+        0,
+        18,
+        0,
+        4,
+        9,
+        0,
+        13,
+        0,
+        10,
+        6,
+        12,
+        0,
+        0,
+        16,
+        0,
+        0,
+        4,
+        11,
+        4,
+        0,
+        0,
+        18
+      ],
+      "ARC": [
+        0,
+        20,
+        0,
+        1,
+        12,
+        0,
+        16,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        8,
+        4,
+        17,
+        4,
+        0,
+        19,
+        6,
+        0,
+        20
+      ]
+    },
+    "totals": [
+      {
+        "venue": "OFX",
+        "shares": 76,
+        "executions": 10
+      },
+      {
+        "venue": "LUX",
+        "shares": 125,
+        "executions": 20
+      },
+      {
+        "venue": "ARC",
+        "shares": 129,
+        "executions": 25
+      }
+    ],
+    "phaseHistory": [
+      {
+        "time": 0,
+        "phase": "Pre-open",
+        "eventId": "e1"
+      },
+      {
+        "time": 22,
+        "phase": "Opening auction",
+        "eventId": "e52"
+      },
+      {
+        "time": 22,
+        "phase": "Continuous",
+        "eventId": "e59"
+      },
+      {
+        "time": 402,
+        "phase": "Closing auction",
+        "eventId": "e1761"
+      },
+      {
+        "time": 420,
+        "phase": "Closed",
+        "eventId": "e1834"
+      }
+    ]
+  },
+  "trade": {
+    "schemaVersion": 1,
+    "sessionId": "orbit-1579",
+    "branchId": "main",
+    "eventId": "e260",
+    "parentEventIds": [
+      "e259",
+      "e258",
+      "e162"
+    ],
+    "correlationId": "parent-1",
+    "simTime": 74,
+    "schedulerSequence": 204,
+    "participantId": "institution",
+    "venueId": "LUX",
+    "instrumentId": "ORB",
+    "commandId": "6",
+    "orderId": "21",
+    "tradeId": "t5",
+    "messageType": "trade",
+    "eventType": "trade",
+    "quantity": 4,
+    "price": 1000000,
+    "source": "LUX",
+    "destination": "institution",
+    "status": "recorded",
+    "accountingRefs": [
+      "institution",
+      "maker-1",
+      "fees"
+    ],
+    "side": "buy",
+    "buyerId": "institution",
+    "sellerId": "maker-1",
+    "buyOrderId": "21",
+    "sellOrderId": "13",
+    "counterOrderId": "13",
+    "origin": "cpp-continuous",
+    "engineSequence": 10,
+    "feeEach": 800
+  },
+  "trace": [
+    {
+      "schemaVersion": 1,
+      "sessionId": "orbit-1579",
+      "branchId": "main",
+      "eventId": "e166",
+      "parentEventIds": [],
+      "correlationId": "e166",
+      "simTime": 50,
+      "schedulerSequence": 120,
+      "participantId": null,
+      "venueId": "LUX",
+      "instrumentId": "ORB",
+      "commandId": null,
+      "orderId": null,
+      "tradeId": null,
+      "messageType": "venue-quote",
+      "eventType": "venue-quote",
+      "quantity": null,
+      "price": null,
+      "source": "LUX",
+      "destination": "consolidator",
+      "status": "recorded",
+      "accountingRefs": []
+    },
+    {
+      "schemaVersion": 1,
+      "sessionId": "orbit-1579",
+      "branchId": "main",
+      "eventId": "e179",
+      "parentEventIds": [
+        "e166"
+      ],
+      "correlationId": "e179",
+      "simTime": 52,
+      "schedulerSequence": 146,
+      "participantId": null,
+      "venueId": "LUX",
+      "instrumentId": "ORB",
+      "commandId": null,
+      "orderId": null,
+      "tradeId": null,
+      "messageType": "venue-quote-delivered",
+      "eventType": "venue-quote-delivered",
+      "quantity": null,
+      "price": null,
+      "source": "LUX",
+      "destination": "consolidator",
+      "status": "recorded",
+      "accountingRefs": [],
+      "observationTime": 50,
+      "delay": 2
+    },
+    {
+      "schemaVersion": 1,
+      "sessionId": "orbit-1579",
+      "branchId": "main",
+      "eventId": "e188",
+      "parentEventIds": [
+        "e167",
+        "e179",
+        "e187"
+      ],
+      "correlationId": "e188",
+      "simTime": 55,
+      "schedulerSequence": 133,
+      "participantId": null,
+      "venueId": null,
+      "instrumentId": "ORB",
+      "commandId": null,
+      "orderId": null,
+      "tradeId": null,
+      "messageType": "market-data-published",
+      "eventType": "market-data-published",
+      "quantity": 54,
+      "price": 999900,
+      "source": "consolidator",
+      "destination": "subscribers",
+      "status": "recorded",
+      "accountingRefs": []
+    },
+    {
+      "schemaVersion": 1,
+      "sessionId": "orbit-1579",
+      "branchId": "main",
+      "eventId": "e209",
+      "parentEventIds": [
+        "e188"
+      ],
+      "correlationId": "e209",
+      "simTime": 59,
+      "schedulerSequence": 165,
+      "participantId": "institution",
+      "venueId": null,
+      "instrumentId": "ORB",
+      "commandId": null,
+      "orderId": null,
+      "tradeId": null,
+      "messageType": "market-data-delivered",
+      "eventType": "market-data-delivered",
+      "quantity": null,
+      "price": null,
+      "source": "consolidator",
+      "destination": "institution",
+      "status": "recorded",
+      "accountingRefs": [],
+      "observationTime": 55,
+      "delay": 4
+    },
+    {
+      "schemaVersion": 1,
+      "sessionId": "orbit-1579",
+      "branchId": "main",
+      "eventId": "e239",
+      "parentEventIds": [
+        "e209"
+      ],
+      "correlationId": "e239",
+      "simTime": 70,
+      "schedulerSequence": 153,
+      "participantId": "institution",
+      "venueId": null,
+      "instrumentId": "ORB",
+      "commandId": null,
+      "orderId": null,
+      "tradeId": null,
+      "messageType": "agent-decision",
+      "eventType": "agent-decision",
+      "quantity": null,
+      "price": null,
+      "source": "institution",
+      "destination": "router",
+      "status": "recorded",
+      "accountingRefs": [],
+      "action": "buy 4",
+      "observedTime": 55,
+      "observedInventory": 140,
+      "graph": null
+    },
+    {
+      "schemaVersion": 1,
+      "sessionId": "orbit-1579",
+      "branchId": "main",
+      "eventId": "e240",
+      "parentEventIds": [
+        "e239"
+      ],
+      "correlationId": "parent-1",
+      "simTime": 70,
+      "schedulerSequence": 153,
+      "participantId": "institution",
+      "venueId": "LUX",
+      "instrumentId": "ORB",
+      "commandId": null,
+      "orderId": "21",
+      "tradeId": null,
+      "messageType": "order-sent",
+      "eventType": "order-sent",
+      "quantity": 4,
+      "price": 1000500,
+      "source": "institution",
+      "destination": "LUX",
+      "status": "in flight",
+      "accountingRefs": [],
+      "side": "buy",
+      "orderType": "market"
+    },
+    {
+      "schemaVersion": 1,
+      "sessionId": "orbit-1579",
+      "branchId": "main",
+      "eventId": "e258",
+      "parentEventIds": [
+        "e240"
+      ],
+      "correlationId": "parent-1",
+      "simTime": 74,
+      "schedulerSequence": 204,
+      "participantId": "institution",
+      "venueId": "LUX",
+      "instrumentId": "ORB",
+      "commandId": null,
+      "orderId": "21",
+      "tradeId": null,
+      "messageType": "order-arrived",
+      "eventType": "order-arrived",
+      "quantity": 4,
+      "price": 1000500,
+      "source": "institution",
+      "destination": "LUX",
+      "status": "recorded",
+      "accountingRefs": [],
+      "side": "buy",
+      "delay": 4
+    },
+    {
+      "schemaVersion": 1,
+      "sessionId": "orbit-1579",
+      "branchId": "main",
+      "eventId": "e260",
+      "parentEventIds": [
+        "e259",
+        "e258",
+        "e162"
+      ],
+      "correlationId": "parent-1",
+      "simTime": 74,
+      "schedulerSequence": 204,
+      "participantId": "institution",
+      "venueId": "LUX",
+      "instrumentId": "ORB",
+      "commandId": "6",
+      "orderId": "21",
+      "tradeId": "t5",
+      "messageType": "trade",
+      "eventType": "trade",
+      "quantity": 4,
+      "price": 1000000,
+      "source": "LUX",
+      "destination": "institution",
+      "status": "recorded",
+      "accountingRefs": [
+        "institution",
+        "maker-1",
+        "fees"
+      ],
+      "side": "buy",
+      "buyerId": "institution",
+      "sellerId": "maker-1",
+      "buyOrderId": "21",
+      "sellOrderId": "13",
+      "counterOrderId": "13",
+      "origin": "cpp-continuous",
+      "engineSequence": 10,
+      "feeEach": 800
+    },
+    {
+      "schemaVersion": 1,
+      "sessionId": "orbit-1579",
+      "branchId": "main",
+      "eventId": "e275",
+      "parentEventIds": [
+        "e260"
+      ],
+      "correlationId": "e275",
+      "simTime": 77,
+      "schedulerSequence": 216,
+      "participantId": "institution",
+      "venueId": null,
+      "instrumentId": "ORB",
+      "commandId": null,
+      "orderId": null,
+      "tradeId": "t5",
+      "messageType": "fill-delivered",
+      "eventType": "fill-delivered",
+      "quantity": 4,
+      "price": null,
+      "source": "clearing",
+      "destination": "institution",
+      "status": "recorded",
+      "accountingRefs": []
+    }
+  ],
+  "auctionReference": 1000000,
+  "auction": [
+    {
+      "schemaVersion": 1,
+      "sessionId": "orbit-1579",
+      "branchId": "main",
+      "eventId": "e53",
+      "parentEventIds": [
+        "e52",
+        "e10",
+        "e14"
+      ],
+      "correlationId": "e53",
+      "simTime": 22,
+      "schedulerSequence": 7,
+      "participantId": null,
+      "venueId": "OFX",
+      "instrumentId": "ORB",
+      "commandId": null,
+      "orderId": null,
+      "tradeId": null,
+      "messageType": "auction-cross",
+      "eventType": "auction-cross",
+      "quantity": 16,
+      "price": 999900,
+      "source": "auction",
+      "destination": "OFX",
+      "status": "recorded",
+      "accountingRefs": [],
+      "imbalance": 0,
+      "candidates": [
+        {
+          "price": 999900,
+          "demand": 16,
+          "supply": 16,
+          "quantity": 16,
+          "imbalance": 0
+        },
+        {
+          "price": 1000100,
+          "demand": 16,
+          "supply": 16,
+          "quantity": 16,
+          "imbalance": 0
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "sessionId": "orbit-1579",
+      "branchId": "main",
+      "eventId": "e55",
+      "parentEventIds": [
+        "e52",
+        "e16",
+        "e19"
+      ],
+      "correlationId": "e55",
+      "simTime": 22,
+      "schedulerSequence": 7,
+      "participantId": null,
+      "venueId": "LUX",
+      "instrumentId": "ORB",
+      "commandId": null,
+      "orderId": null,
+      "tradeId": null,
+      "messageType": "auction-cross",
+      "eventType": "auction-cross",
+      "quantity": 18,
+      "price": 999900,
+      "source": "auction",
+      "destination": "LUX",
+      "status": "recorded",
+      "accountingRefs": [],
+      "imbalance": 0,
+      "candidates": [
+        {
+          "price": 999900,
+          "demand": 18,
+          "supply": 18,
+          "quantity": 18,
+          "imbalance": 0
+        },
+        {
+          "price": 1000100,
+          "demand": 18,
+          "supply": 18,
+          "quantity": 18,
+          "imbalance": 0
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "sessionId": "orbit-1579",
+      "branchId": "main",
+      "eventId": "e57",
+      "parentEventIds": [
+        "e52",
+        "e21",
+        "e24"
+      ],
+      "correlationId": "e57",
+      "simTime": 22,
+      "schedulerSequence": 7,
+      "participantId": null,
+      "venueId": "ARC",
+      "instrumentId": "ORB",
+      "commandId": null,
+      "orderId": null,
+      "tradeId": null,
+      "messageType": "auction-cross",
+      "eventType": "auction-cross",
+      "quantity": 20,
+      "price": 999900,
+      "source": "auction",
+      "destination": "ARC",
+      "status": "recorded",
+      "accountingRefs": [],
+      "imbalance": 0,
+      "candidates": [
+        {
+          "price": 999900,
+          "demand": 20,
+          "supply": 20,
+          "quantity": 20,
+          "imbalance": 0
+        },
+        {
+          "price": 1000100,
+          "demand": 20,
+          "supply": 20,
+          "quantity": 20,
+          "imbalance": 0
+        }
+      ]
+    }
+  ],
+  "routerTrials": [
+    {
+      "seed": 19,
+      "router": "price",
+      "filled": 39,
+      "quantity": 40,
+      "shortfall": 9125,
+      "allocation": {
+        "OFX": 10,
+        "LUX": 18,
+        "ARC": 11
+      }
+    },
+    {
+      "seed": 19,
+      "router": "fee",
+      "filled": 39,
+      "quantity": 40,
+      "shortfall": 9669,
+      "allocation": {
+        "OFX": 11,
+        "LUX": 16,
+        "ARC": 12
+      }
+    },
+    {
+      "seed": 19,
+      "router": "depth",
+      "filled": 39,
+      "quantity": 40,
+      "shortfall": 12270,
+      "allocation": {
+        "OFX": 9,
+        "LUX": 13,
+        "ARC": 17
+      }
+    },
+    {
+      "seed": 19,
+      "router": "latency",
+      "filled": 39,
+      "quantity": 40,
+      "shortfall": 10466,
+      "allocation": {
+        "OFX": 9,
+        "LUX": 21,
+        "ARC": 9
+      }
+    },
+    {
+      "seed": 19,
+      "router": "split",
+      "filled": 39,
+      "quantity": 40,
+      "shortfall": 8516,
+      "allocation": {
+        "OFX": 11,
+        "LUX": 16,
+        "ARC": 12
+      }
+    },
+    {
+      "seed": 37,
+      "router": "price",
+      "filled": 40,
+      "quantity": 40,
+      "shortfall": 14629,
+      "allocation": {
+        "OFX": 13,
+        "LUX": 8,
+        "ARC": 19
+      }
+    },
+    {
+      "seed": 37,
+      "router": "fee",
+      "filled": 40,
+      "quantity": 40,
+      "shortfall": 14529,
+      "allocation": {
+        "OFX": 16,
+        "LUX": 8,
+        "ARC": 16
+      }
+    },
+    {
+      "seed": 37,
+      "router": "depth",
+      "filled": 40,
+      "quantity": 40,
+      "shortfall": 16231,
+      "allocation": {
+        "OFX": 15,
+        "LUX": 15,
+        "ARC": 10
+      }
+    },
+    {
+      "seed": 37,
+      "router": "latency",
+      "filled": 40,
+      "quantity": 40,
+      "shortfall": 12127,
+      "allocation": {
+        "OFX": 21,
+        "LUX": 19,
+        "ARC": 0
+      }
+    },
+    {
+      "seed": 37,
+      "router": "split",
+      "filled": 40,
+      "quantity": 40,
+      "shortfall": 14629,
+      "allocation": {
+        "OFX": 13,
+        "LUX": 8,
+        "ARC": 19
+      }
+    },
+    {
+      "seed": 71,
+      "router": "price",
+      "filled": 32,
+      "quantity": 40,
+      "shortfall": 5915,
+      "allocation": {
+        "OFX": 16,
+        "LUX": 4,
+        "ARC": 12
+      }
+    },
+    {
+      "seed": 71,
+      "router": "fee",
+      "filled": 39,
+      "quantity": 40,
+      "shortfall": 9072,
+      "allocation": {
+        "OFX": 23,
+        "LUX": 4,
+        "ARC": 12
+      }
+    },
+    {
+      "seed": 71,
+      "router": "depth",
+      "filled": 39,
+      "quantity": 40,
+      "shortfall": 11272,
+      "allocation": {
+        "OFX": 15,
+        "LUX": 13,
+        "ARC": 11
+      }
+    },
+    {
+      "seed": 71,
+      "router": "latency",
+      "filled": 37,
+      "quantity": 40,
+      "shortfall": 9570,
+      "allocation": {
+        "OFX": 18,
+        "LUX": 11,
+        "ARC": 8
+      }
+    },
+    {
+      "seed": 71,
+      "router": "split",
+      "filled": 39,
+      "quantity": 40,
+      "shortfall": 7722,
+      "allocation": {
+        "OFX": 23,
+        "LUX": 4,
+        "ARC": 12
+      }
+    },
+    {
+      "seed": 97,
+      "router": "price",
+      "filled": 39,
+      "quantity": 40,
+      "shortfall": 23835,
+      "allocation": {
+        "OFX": 15,
+        "LUX": 14,
+        "ARC": 10
+      }
+    },
+    {
+      "seed": 97,
+      "router": "fee",
+      "filled": 39,
+      "quantity": 40,
+      "shortfall": 23835,
+      "allocation": {
+        "OFX": 15,
+        "LUX": 14,
+        "ARC": 10
+      }
+    },
+    {
+      "seed": 97,
+      "router": "depth",
+      "filled": 39,
+      "quantity": 40,
+      "shortfall": 23185,
+      "allocation": {
+        "OFX": 13,
+        "LUX": 16,
+        "ARC": 10
+      }
+    },
+    {
+      "seed": 97,
+      "router": "latency",
+      "filled": 39,
+      "quantity": 40,
+      "shortfall": 24235,
+      "allocation": {
+        "OFX": 15,
+        "LUX": 16,
+        "ARC": 8
+      }
+    },
+    {
+      "seed": 97,
+      "router": "split",
+      "filled": 39,
+      "quantity": 40,
+      "shortfall": 23835,
+      "allocation": {
+        "OFX": 15,
+        "LUX": 14,
+        "ARC": 10
+      }
+    },
+    {
+      "seed": 137,
+      "router": "price",
+      "filled": 38,
+      "quantity": 40,
+      "shortfall": 13226,
+      "allocation": {
+        "OFX": 16,
+        "LUX": 10,
+        "ARC": 12
+      }
+    },
+    {
+      "seed": 137,
+      "router": "fee",
+      "filled": 38,
+      "quantity": 40,
+      "shortfall": 14330,
+      "allocation": {
+        "OFX": 14,
+        "LUX": 12,
+        "ARC": 12
+      }
+    },
+    {
+      "seed": 137,
+      "router": "depth",
+      "filled": 38,
+      "quantity": 40,
+      "shortfall": 17430,
+      "allocation": {
+        "OFX": 11,
+        "LUX": 11,
+        "ARC": 16
+      }
+    },
+    {
+      "seed": 137,
+      "router": "latency",
+      "filled": 38,
+      "quantity": 40,
+      "shortfall": 13928,
+      "allocation": {
+        "OFX": 16,
+        "LUX": 14,
+        "ARC": 8
+      }
+    },
+    {
+      "seed": 137,
+      "router": "split",
+      "filled": 38,
+      "quantity": 40,
+      "shortfall": 14626,
+      "allocation": {
+        "OFX": 12,
+        "LUX": 14,
+        "ARC": 12
+      }
+    },
+    {
+      "seed": 173,
+      "router": "price",
+      "filled": 40,
+      "quantity": 40,
+      "shortfall": 13037,
+      "allocation": {
+        "OFX": 23,
+        "LUX": 7,
+        "ARC": 10
+      }
+    },
+    {
+      "seed": 173,
+      "router": "fee",
+      "filled": 40,
+      "quantity": 40,
+      "shortfall": 11837,
+      "allocation": {
+        "OFX": 25,
+        "LUX": 9,
+        "ARC": 6
+      }
+    },
+    {
+      "seed": 173,
+      "router": "depth",
+      "filled": 40,
+      "quantity": 40,
+      "shortfall": 13937,
+      "allocation": {
+        "OFX": 13,
+        "LUX": 10,
+        "ARC": 17
+      }
+    },
+    {
+      "seed": 173,
+      "router": "latency",
+      "filled": 40,
+      "quantity": 40,
+      "shortfall": 11640,
+      "allocation": {
+        "OFX": 19,
+        "LUX": 15,
+        "ARC": 6
+      }
+    },
+    {
+      "seed": 173,
+      "router": "split",
+      "filled": 40,
+      "quantity": 40,
+      "shortfall": 13037,
+      "allocation": {
+        "OFX": 23,
+        "LUX": 7,
+        "ARC": 10
+      }
+    },
+    {
+      "seed": 229,
+      "router": "price",
+      "filled": 38,
+      "quantity": 40,
+      "shortfall": 10725,
+      "allocation": {
+        "OFX": 15,
+        "LUX": 8,
+        "ARC": 15
+      }
+    },
+    {
+      "seed": 229,
+      "router": "fee",
+      "filled": 38,
+      "quantity": 40,
+      "shortfall": 11325,
+      "allocation": {
+        "OFX": 17,
+        "LUX": 12,
+        "ARC": 9
+      }
+    },
+    {
+      "seed": 229,
+      "router": "depth",
+      "filled": 38,
+      "quantity": 40,
+      "shortfall": 10725,
+      "allocation": {
+        "OFX": 17,
+        "LUX": 11,
+        "ARC": 10
+      }
+    },
+    {
+      "seed": 229,
+      "router": "latency",
+      "filled": 38,
+      "quantity": 40,
+      "shortfall": 10426,
+      "allocation": {
+        "OFX": 19,
+        "LUX": 19,
+        "ARC": 0
+      }
+    },
+    {
+      "seed": 229,
+      "router": "split",
+      "filled": 38,
+      "quantity": 40,
+      "shortfall": 11833,
+      "allocation": {
+        "OFX": 20,
+        "LUX": 5,
+        "ARC": 13
+      }
+    },
+    {
+      "seed": 311,
+      "router": "price",
+      "filled": 39,
+      "quantity": 40,
+      "shortfall": 9768,
+      "allocation": {
+        "OFX": 15,
+        "LUX": 16,
+        "ARC": 8
+      }
+    },
+    {
+      "seed": 311,
+      "router": "fee",
+      "filled": 39,
+      "quantity": 40,
+      "shortfall": 9866,
+      "allocation": {
+        "OFX": 13,
+        "LUX": 14,
+        "ARC": 12
+      }
+    },
+    {
+      "seed": 311,
+      "router": "depth",
+      "filled": 39,
+      "quantity": 40,
+      "shortfall": 11020,
+      "allocation": {
+        "OFX": 15,
+        "LUX": 16,
+        "ARC": 8
+      }
+    },
+    {
+      "seed": 311,
+      "router": "latency",
+      "filled": 38,
+      "quantity": 40,
+      "shortfall": 8718,
+      "allocation": {
+        "OFX": 15,
+        "LUX": 19,
+        "ARC": 4
+      }
+    },
+    {
+      "seed": 311,
+      "router": "split",
+      "filled": 39,
+      "quantity": 40,
+      "shortfall": 9768,
+      "allocation": {
+        "OFX": 15,
+        "LUX": 16,
+        "ARC": 8
+      }
+    }
+  ]
+}

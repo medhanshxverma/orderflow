@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import assert from 'node:assert/strict';
 import {writeFileSync} from 'node:fs';
 export async function orbitChecks(page,origin,out,deep){
@@ -21,6 +22,11 @@ export async function orbitChecks(page,origin,out,deep){
   await page.goto(origin+'#notebook');await page.locator('#nb-create [name=question]').fill('Which orders filled?');await page.locator('#nb-create button').click();await page.getByText('Checkpoint saved.').waitFor();
   await page.locator('#nb-list summary').first().click();await page.locator('[data-do=Duplicate]').click();assert.equal(await page.locator('#nb-list > details').count(),2);
   await page.goto(origin+'#theatre');await page.locator('[data-action=exhibit]').click();await page.getByRole('button',{name:'Exit exhibition'}).click();
+  const audits=[];for(const route of ['theatre','orbit-floor','causal','pulse','sculpture','capital','time','atlas','parallel','matrix','arena','workbench','observatory','protocol','packets','latency','notebook','reports']){
+   await page.goto(origin+'#'+route);await page.waitForFunction(()=>document.querySelector('#orbit-content')?.textContent.trim().length>55);await page.waitForTimeout(100);
+   const scan=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();audits.push({route,violations:scan.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))});writeFileSync(out+'/orbit-accessibility.json',JSON.stringify(audits,null,2));
+  }assert.ok(audits.every(a=>!a.violations.length),'Orbit accessibility checks; see orbit-accessibility.json');
+  await page.goto(origin+'#theatre');await page.locator('[data-action=back]').click();await page.waitForFunction(()=>document.querySelector('#orbit-clock')?.textContent.includes('step'));
   const metrics=await page.evaluate(async()=>{
    const {orbitScene}=await import('./orbit/scene.mjs'),{recording}=await import('./orbit/session.mjs'),v=(await recording()).view;
    const ns=[],frame=[],root=document.createElement('div');root.style.cssText='position:fixed;top:0;left:0;width:640px';document.body.append(root);

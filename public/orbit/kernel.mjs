@@ -151,7 +151,8 @@ export async function createKernel({engineFactory,config={}}){
     last=applyFill(buy,sell,ev.qty,ev.price,v,last,'cpp-continuous',ev.seq);
     if(!rest.remaining)receipt(rest,last,true);
    }else{
-    last=event('engine-'+ev.kind,{...orderFields(o),price:ev.price,quantity:ev.qty,engineSequence:ev.seq,commandId:cmd[0],source:v.id,destination:o.participantId,parentEventIds:[last]});
+    const affected=s.orders[ev.id]??o;
+    last=event('engine-'+ev.kind,{...orderFields(affected),price:ev.price,quantity:ev.qty,engineSequence:ev.seq,commandId:cmd[0],source:v.id,destination:affected.participantId,parentEventIds:[last]});
    }
   }
   o.lastEvent=last;
@@ -194,7 +195,10 @@ export async function createKernel({engineFactory,config={}}){
      const r=s.orders[ev.other];
      last=applyFill(o.side==='buy'?o:r,o.side==='sell'?o:r,ev.qty,ev.price,v,last,'cpp-continuous',ev.seq);
      if(!r.remaining)receipt(r,last,true);
-    }else last=event('engine-'+ev.kind,{...orderFields(o),engineSequence:ev.seq,commandId:String(v.commands.length),source:v.id,destination:a.id,parentEventIds:[last]});
+    }else{
+     const affected=s.orders[ev.id]??o;
+     last=event('engine-'+ev.kind,{...orderFields(affected),price:ev.price,quantity:ev.qty,engineSequence:ev.seq,commandId:String(v.commands.length),source:v.id,destination:affected.participantId,parentEventIds:[last]});
+    }
    }
    if(o.remaining)o.status=o.filled?'Partial':'Working';
   }
@@ -414,7 +418,7 @@ export async function createKernel({engineFactory,config={}}){
    if(!s.queue.length){s.done=true;audit();}
   }
  }
- function manual(input,record=true){
+ function manual(input){
   if(!input||typeof input!=='object'||s.done||s.phase==='Closed')throw Error('Manual session unavailable');
   if(s.inputs.length>=96)throw Error('External input budget');
   const {orderType='limit',venueId='OFX',side='buy',quantity=1,price,orderId,peak=0,tif=orderType==='market'?'IOC':'GTC'}=input;
@@ -436,7 +440,7 @@ export async function createKernel({engineFactory,config={}}){
    integer(peak,0,quantity,'displayed peak');if(!['GTC','IOC','FOK','POST'].includes(tif)||peak&&(tif!=='GTC'||Math.ceil(quantity/peak)>32))throw Error('Invalid duration or peak');
   }
   const normalized={orderType,venueId,side,quantity,price:px??null,orderId:target?.id??null,peak,tif};
-  if(record)s.inputs.push({at:s.steps,type:'manual',value:normalized});
+  s.inputs.push({at:s.steps,type:'manual',value:normalized});
   const e=event('human-instruction',{source:'human',destination:'gateway',participantId:'human',orderId:target?.id??null,action:orderType});
   if(orderType==='replace')schedule(s.config.latency,'replace',{id:target.id,quantity,price:px,parentId:e});
   else if(orderType==='cancel')schedule(s.config.latency,'cancel',{id:target.id,actor:'human',parentId:e});
@@ -475,8 +479,24 @@ export async function createKernel({engineFactory,config={}}){
    metrics:{trades:s.tradeSeq,volume:s.volume,fees:s.fees,rejections:s.rejections,mark:markPrice,orders:s.orderSeq,queued:s.queue.length,parent:parentMetrics()},history:s.history,phaseHistory:s.phaseHistory});
  }
  function snapshot(){const state=clone(s);return {version:1,digest:fnv(canonical(state)),state};}
- const api={view,snapshot,manual,step(n=1){advance(n);return view();},audit,
-  async branch(id,overrides={}){const copy=await restoreKernel({engineFactory,snapshot:snapshot()});copy[internal].change(id,overrides);return copy;},
+ let failedBoundary=null;
+ function usable(){if(failedBoundary)throw Error('Recover the prior simulation boundary');}
+ function protectedCall(fn){
+  usable();
+  const boundary={steps:s.steps,inputs:s.inputs.length,events:s.eventSeq};
+  try{return fn();}catch(error){
+   if(boundary.steps!==s.steps||boundary.inputs!==s.inputs.length||boundary.events!==s.eventSeq)failedBoundary=boundary;
+   throw error;
+  }
+ }
+ const api={view(){usable();return view();},snapshot(){usable();return snapshot();},manual(input){return protectedCall(()=>manual(input));},
+  step(n=1){return protectedCall(()=>{advance(n);return view();});},audit(){usable();return audit();},
+  get failed(){return failedBoundary!==null;},
+  async recover(){
+   if(!failedBoundary)throw Error('Session is healthy');
+   return replayInputs(engineFactory,s.initial,s.inputs.slice(0,failedBoundary.inputs),failedBoundary.steps);
+  },
+  async branch(id,overrides={}){usable();const copy=await restoreKernel({engineFactory,snapshot:snapshot()});copy[internal].change(id,overrides);return copy;},
   [internal]:{advance,change,state:s}};
  const initial=event('session-created',{phase:s.phase,source:'session',destination:'venues'});s.phaseHistory.push({time:0,phase:s.phase,eventId:initial});
  collectSeeds(s.phase,initial);
@@ -488,6 +508,14 @@ export async function createKernel({engineFactory,config={}}){
  return api;
 }
 const internal=Symbol('recovery');
+async function replayInputs(engineFactory,config,inputs,steps){
+ const api=await createKernel({engineFactory,config}),runtime=api[internal];
+ for(const row of inputs){
+  integer(row.at,runtime.state.steps,steps,'input position');runtime.advance(row.at-runtime.state.steps);
+  if(row.type==='manual')api.manual(row.value);else if(row.type==='branch')runtime.change(row.value.id,row.value.overrides);else throw Error('Unknown checkpoint input');
+ }
+ runtime.advance(steps-runtime.state.steps);return api;
+}
 export async function restoreKernel({engineFactory,snapshot}){
  if(snapshot?.version!==1||!snapshot.state||typeof snapshot.digest!=='string')throw Error('Unsupported checkpoint');
  const s=snapshot.state;
@@ -504,12 +532,7 @@ export async function restoreKernel({engineFactory,snapshot}){
   for(const key of keys){textBytes+=key.length;pending.push([node[key],depth+1]);}
  }
  const serialized=canonical(s);if(serialized.length>24_000_000||fnv(serialized)!==snapshot.digest)throw Error('Checkpoint digest mismatch');
- const api=await createKernel({engineFactory,config:s.initial}),runtime=api[internal];
- for(const row of s.inputs){
-  integer(row.at,runtime.state.steps,s.steps,'input position');runtime.advance(row.at-runtime.state.steps);
-  if(row.type==='manual')api.manual(row.value);else if(row.type==='branch')runtime.change(row.value.id,row.value.overrides);else throw Error('Unknown checkpoint input');
- }
- runtime.advance(s.steps-runtime.state.steps);
- if(canonical(runtime.state)!==serialized)throw Error('Checkpoint replay divergence');
+ const api=await replayInputs(engineFactory,s.initial,s.inputs,s.steps);
+ if(canonical(api[internal].state)!==serialized)throw Error('Checkpoint replay divergence');
  return api;
 }

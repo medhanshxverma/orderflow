@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "seed": 1579,
+  "checks": [
+    "Heap and independent stream invariants",
+    "Auction oracle, priority, residual and reference ties",
+    "Preflight self-cross including hidden reserve and sweeping FOK",
+    "Scenario days, reservation release, independent accounting and causal links",
+    "No information before delivery, and agent count independent exogenous inputs",
+    "Manual FOK and self-cross atomicity; iceberg replace and cancel; cross-venue reservations",
+    "Iceberg ownership and all 19 refresh links on a 40-share real fill sequence",
+    "Parent execution bounds, multiple routing policies and common random paths",
+    "Checkpoints, branch isolation, batching, mutation detection and manual replay",
+    "Injected mid-batch host failure recovers the last successful boundary",
+    "Native/WASM frame parity and two independent native transcript replays"
+  ],
+  "parity": {
+    "status": "passed",
+    "commands": 190,
+    "runs": 2,
+    "logicalSHA256": "4ef85134bd5ab4c98b231ad0ba19d931f06dcf4030f28b1dc03d9102ed49c100"
+  },
+  "defaultDay": {
+    "steps": 1324,
+    "events": 1852,
+    "trades": 55,
+    "volume": 330,
+    "ledger": {
+      "cash": 10000000000,
+      "shares": 1400,
+      "feeAccount": 143040,
+      "participants": 10
+    },
+    "phaseHistory": [
+      {
+        "time": 0,
+        "phase": "Pre-open",
+        "eventId": "e1"
+      },
+      {
+        "time": 22,
+        "phase": "Opening auction",
+        "eventId": "e52"
+      },
+      {
+        "time": 22,
+        "phase": "Continuous",
+        "eventId": "e59"
+      },
+      {
+        "time": 402,
+        "phase": "Closing auction",
+        "eventId": "e1761"
+      },
+      {
+        "time": 420,
+        "phase": "Closed",
+        "eventId": "e1834"
+      }
+    ],
+    "checkpointBytes": 995310,
+    "logicalSHA256": "4ef85134bd5ab4c98b231ad0ba19d931f06dcf4030f28b1dc03d9102ed49c100"
+  },
+  "scope": "Native parity replays the observed synthetic command sequence per venue and feeds native frames into two new schedulers."
+}

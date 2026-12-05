@@ -49,6 +49,7 @@ struct StreamLimits {
 // In continuous mode slot numbers are owned only by the price index and ID map.
 // External callers address logical IDs; a recycled slot has no external identity.
 template <class Index = ListIndex, bool continuous = false> class Book {
+  friend struct StreamCheckpoint;
   Index index;
   std::vector<Order> orders;
   std::unordered_map<Id, int> slots;

@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "platform": "darwin",
+  "architecture": "arm64",
+  "cpu": "Apple M5",
+  "node": "v26.13.1",
+  "seed": 1579,
+  "method": "One full warm-up per batch size; 5 measured repetitions each; reverse order on alternate repetitions. Start after engine creation; each step includes structured cloning its browser view. Restore includes fresh WASM instantiation, native command replay and complete state comparison. No DOM, network, disk persistence or rendering in timed runs.",
+  "trials": [
+    {
+      "repetition": 1,
+      "batch": 1,
+      "tasks": 1324,
+      "events": 1852,
+      "runMs": 374.5402919999999,
+      "snapshotMs": 10.08508299999994,
+      "restoreMs": 14.760500000000093,
+      "logicalSha256": "4ef85134bd5ab4c98b231ad0ba19d931f06dcf4030f28b1dc03d9102ed49c100"
+    },
+    {
+      "repetition": 1,
+      "batch": 32,
+      "tasks": 1324,
+      "events": 1852,
+      "runMs": 14.17495800000006,
+      "snapshotMs": 12.465832999999975,
+      "restoreMs": 14.294583999999986,
+      "logicalSha256": "4ef85134bd5ab4c98b231ad0ba19d931f06dcf4030f28b1dc03d9102ed49c100"
+    },
+    {
+      "repetition": 1,
+      "batch": 256,
+      "tasks": 1324,
+      "events": 1852,
+      "runMs": 3.571749999999838,
+      "snapshotMs": 9.34416699999997,
+      "restoreMs": 15.351958000000195,
+      "logicalSha256": "4ef85134bd5ab4c98b231ad0ba19d931f06dcf4030f28b1dc03d9102ed49c100"
+    },
+    {
+      "repetition": 2,
+      "batch": 256,
+      "tasks": 1324,
+      "events": 1852,
+      "runMs": 3.6708329999999023,
+      "snapshotMs": 8.816208000000188,
+      "restoreMs": 15.888208000000077,
+      "logicalSha256": "4ef85134bd5ab4c98b231ad0ba19d931f06dcf4030f28b1dc03d9102ed49c100"
+    },
+    {
+      "repetition": 2,
+      "batch": 32,
+      "tasks": 1324,
+      "events": 1852,
+      "runMs": 13.55254100000002,
+      "snapshotMs": 9.145792000000029,
+      "restoreMs": 14.913290999999845,
+      "logicalSha256": "4ef85134bd5ab4c98b231ad0ba19d931f06dcf4030f28b1dc03d9102ed49c100"
+    },
+    {
+      "repetition": 2,
+      "batch": 1,
+      "tasks": 1324,
+      "events": 1852,
+      "runMs": 379.93266700000004,
+      "snapshotMs": 9.328792000000021,
+      "restoreMs": 20.14870800000017,
+      "logicalSha256": "4ef85134bd5ab4c98b231ad0ba19d931f06dcf4030f28b1dc03d9102ed49c100"
+    },
+    {
+      "repetition": 3,
+      "batch": 1,
+      "tasks": 1324,
+      "events": 1852,
+      "runMs": 365.1449160000002,
+      "snapshotMs": 8.80783399999973,
+      "restoreMs": 19.697708000000148,
+      "logicalSha256": "4ef85134bd5ab4c98b231ad0ba19d931f06dcf4030f28b1dc03d9102ed49c100"
+    },
+    {
+      "repetition": 3,
+      "batch": 32,
+      "tasks": 1324,
+      "events": 1852,
+      "runMs": 13.656625000000076,
+      "snapshotMs": 11.200791000000208,
+      "restoreMs": 18.83374999999978,
+      "logicalSha256": "4ef85134bd5ab4c98b231ad0ba19d931f06dcf4030f28b1dc03d9102ed49c100"
+    },
+    {
+      "repetition": 3,
+      "batch": 256,
+      "tasks": 1324,
+      "events": 1852,
+      "runMs": 5.392333000000235,
+      "snapshotMs": 9.699583000000075,
+      "restoreMs": 18.692165999999816,
+      "logicalSha256": "4ef85134bd5ab4c98b231ad0ba19d931f06dcf4030f28b1dc03d9102ed49c100"
+    },
+    {
+      "repetition": 4,
+      "batch": 256,
+      "tasks": 1324,
+      "events": 1852,
+      "runMs": 3.8227909999995973,
+      "snapshotMs": 8.999834000000192,
+      "restoreMs": 18.42358400000012,
+      "logicalSha256": "4ef85134bd5ab4c98b231ad0ba19d931f06dcf4030f28b1dc03d9102ed49c100"
+    },
+    {
+      "repetition": 4,
+      "batch": 32,
+      "tasks": 1324,
+      "events": 1852,
+      "runMs": 14.709208000000217,
+      "snapshotMs": 8.981041999999889,
+      "restoreMs": 18.641124999999647,
+      "logicalSha256": "4ef85134bd5ab4c98b231ad0ba19d931f06dcf4030f28b1dc03d9102ed49c100"
+    },
+    {
+      "repetition": 4,
+      "batch": 1,
+      "tasks": 1324,
+      "events": 1852,
+      "runMs": 371.84016699999984,
+      "snapshotMs": 9.268333999999868,
+      "restoreMs": 16.990707999999813,
+      "logicalSha256": "4ef85134bd5ab4c98b231ad0ba19d931f06dcf4030f28b1dc03d9102ed49c100"
+    },
+    {
+      "repetition": 5,
+      "batch": 1,
+      "tasks": 1324,
+      "events": 1852,
+      "runMs": 363.72258299999976,
+      "snapshotMs": 9.624250000000302,
+      "restoreMs": 19.26358300000038,
+      "logicalSha256": "4ef85134bd5ab4c98b231ad0ba19d931f06dcf4030f28b1dc03d9102ed49c100"
+    },
+    {
+      "repetition": 5,
+      "batch": 32,
+      "tasks": 1324,
+      "events": 1852,
+      "runMs": 14.025792000000365,
+      "snapshotMs": 9.990208000000166,
+      "restoreMs": 18.690999999999804,
+      "logicalSha256": "4ef85134bd5ab4c98b231ad0ba19d931f06dcf4030f28b1dc03d9102ed49c100"
+    },
+    {
+      "repetition": 5,
+      "batch": 256,
+      "tasks": 1324,
+      "events": 1852,
+      "runMs": 3.4955410000002303,
+      "snapshotMs": 9.926666999999725,
+      "restoreMs": 18.28170900000032,
+      "logicalSha256": "4ef85134bd5ab4c98b231ad0ba19d931f06dcf4030f28b1dc03d9102ed49c100"
+    }
+  ],
+  "summaries": [
+    {
+      "batch": 1,
+      "milliseconds": {
+        "min": 363.72258299999976,
+        "median": 371.84016699999984,
+        "max": 379.93266700000004
+      },
+      "schedulerTasksPerSecond": {
+        "min": 3484.828010327419,
+        "median": 3560.669657293911,
+        "max": 3640.1369117077916
+      },
+      "snapshotMs": {
+        "min": 8.80783399999973,
+        "median": 9.328792000000021,
+        "max": 10.08508299999994
+      },
+      "restoreMs": {
+        "min": 14.760500000000093,
+        "median": 19.26358300000038,
+        "max": 20.14870800000017
+      }
+    },
+    {
+      "batch": 32,
+      "milliseconds": {
+        "min": 13.55254100000002,
+        "median": 14.025792000000365,
+        "max": 14.709208000000217
+      },
+      "schedulerTasksPerSecond": {
+        "min": 90011.64440668597,
+        "median": 94397.5213663489,
+        "max": 97693.85681991282
+      },
+      "snapshotMs": {
+        "min": 8.981041999999889,
+        "median": 9.990208000000166,
+        "max": 12.465832999999975
+      },
+      "restoreMs": {
+        "min": 14.294583999999986,
+        "median": 18.641124999999647,
+        "max": 18.83374999999978
+      }
+    },
+    {
+      "batch": 256,
+      "milliseconds": {
+        "min": 3.4955410000002303,
+        "median": 3.6708329999999023,
+        "max": 5.392333000000235
+      },
+      "schedulerTasksPerSecond": {
+        "min": 245533.79770869904,
+        "median": 360681.0770198577,
+        "max": 378768.26505536993
+      },
+      "snapshotMs": {
+        "min": 8.816208000000188,
+        "median": 9.34416699999997,
+        "max": 9.926666999999725
+      },
+      "restoreMs": {
+        "min": 15.351958000000195,
+        "median": 18.28170900000032,
+        "max": 18.692165999999816
+      }
+    }
+  ]
+}

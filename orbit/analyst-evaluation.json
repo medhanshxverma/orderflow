@@ -1,0 +1,936 @@
+{
+  "mode": "deterministic typed tools",
+  "cases": 130,
+  "passed": 130,
+  "rejected": 41,
+  "byCategory": {
+    "accounting": 17,
+    "venues": 6,
+    "matching": 15,
+    "causality": 3,
+    "observations": 2,
+    "risk": 5,
+    "derivatives": 11,
+    "citation": 10,
+    "configuration": 8,
+    "invalid arguments": 17,
+    "abstention": 13,
+    "permission boundary": 11,
+    "benchmark": 4,
+    "execution": 5,
+    "reproducibility": 1,
+    "comparison": 2
+  },
+  "results": [
+    {
+      "case": "maker-1 role",
+      "tool": "inspect_participant",
+      "category": "accounting",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "maker-1 inventory",
+      "tool": "inspect_participant",
+      "category": "accounting",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "maker-2 inventory",
+      "tool": "inspect_participant",
+      "category": "accounting",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "institution inventory",
+      "tool": "inspect_participant",
+      "category": "accounting",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "human cash",
+      "tool": "inspect_participant",
+      "category": "accounting",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "taker fees",
+      "tool": "inspect_participant",
+      "category": "accounting",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "research reservedInventory",
+      "tool": "inspect_participant",
+      "category": "accounting",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "momentum executed",
+      "tool": "inspect_participant",
+      "category": "accounting",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "fundamental realized",
+      "tool": "inspect_participant",
+      "category": "accounting",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "reversion availableInventory",
+      "tool": "inspect_participant",
+      "category": "accounting",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "noise cash",
+      "tool": "inspect_participant",
+      "category": "accounting",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "human reservedCash",
+      "tool": "inspect_participant",
+      "category": "accounting",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "OFX trades",
+      "tool": "inspect_venue",
+      "category": "venues",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "LUX volume",
+      "tool": "inspect_venue",
+      "category": "venues",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "ARC volume",
+      "tool": "inspect_venue",
+      "category": "venues",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "OFX phase",
+      "tool": "inspect_venue",
+      "category": "venues",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "LUX feeBps",
+      "tool": "inspect_venue",
+      "category": "venues",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "ARC trades",
+      "tool": "inspect_venue",
+      "category": "venues",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Order 1 filled",
+      "tool": "inspect_order",
+      "category": "matching",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Order 1 remaining",
+      "tool": "inspect_order",
+      "category": "matching",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Order 1 status",
+      "tool": "inspect_order",
+      "category": "matching",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Order 1 side",
+      "tool": "inspect_order",
+      "category": "matching",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Order 1 participantId",
+      "tool": "inspect_order",
+      "category": "matching",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Order 2 side",
+      "tool": "inspect_order",
+      "category": "matching",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Order 3 venueId",
+      "tool": "inspect_order",
+      "category": "matching",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Order 5 venueId",
+      "tool": "inspect_order",
+      "category": "matching",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Execution t4 quantity",
+      "tool": "inspect_execution",
+      "category": "matching",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Execution t4 buyerId",
+      "tool": "inspect_execution",
+      "category": "matching",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Execution t4 sellerId",
+      "tool": "inspect_execution",
+      "category": "matching",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Execution t4 venueId",
+      "tool": "inspect_execution",
+      "category": "matching",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Execution t4 feeEach",
+      "tool": "inspect_execution",
+      "category": "matching",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Execution t4 price",
+      "tool": "inspect_execution",
+      "category": "matching",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Execution t4 origin",
+      "tool": "inspect_execution",
+      "category": "matching",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Two resting/incoming dependencies and gateway",
+      "tool": "trace_causal_events",
+      "category": "causality",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "First session event has no parent",
+      "tool": "trace_causal_events",
+      "category": "causality",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Session creation starts child events",
+      "tool": "trace_causal_events",
+      "category": "causality",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Human sees only delivered time",
+      "tool": "get_agent_observation",
+      "category": "observations",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Maker observation includes three venues",
+      "tool": "get_agent_observation",
+      "category": "observations",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Recorded market volume",
+      "tool": "inspect_market_state",
+      "category": "accounting",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Recorded market steps",
+      "tool": "inspect_market_state",
+      "category": "accounting",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Recorded market fees",
+      "tool": "inspect_market_state",
+      "category": "accounting",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Recorded market trades",
+      "tool": "inspect_market_state",
+      "category": "accounting",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Recorded market simTimeMs",
+      "tool": "inspect_market_state",
+      "category": "accounting",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Human inventory shock -10",
+      "tool": "inspect_risk_scenario",
+      "category": "risk",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Human inventory shock 0",
+      "tool": "inspect_risk_scenario",
+      "category": "risk",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Human inventory shock 5",
+      "tool": "inspect_risk_scenario",
+      "category": "risk",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Human inventory shock 50",
+      "tool": "inspect_risk_scenario",
+      "category": "risk",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Human inventory shock -50",
+      "tool": "inspect_risk_scenario",
+      "category": "risk",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "European call",
+      "tool": "calculate_option_greeks",
+      "category": "derivatives",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "European put",
+      "tool": "calculate_option_greeks",
+      "category": "derivatives",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Call delta",
+      "tool": "calculate_option_greeks",
+      "category": "derivatives",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Put delta",
+      "tool": "calculate_option_greeks",
+      "category": "derivatives",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Gamma",
+      "tool": "calculate_option_greeks",
+      "category": "derivatives",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Vega",
+      "tool": "calculate_option_greeks",
+      "category": "derivatives",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Rho",
+      "tool": "calculate_option_greeks",
+      "category": "derivatives",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Expired in-money call",
+      "tool": "calculate_option_greeks",
+      "category": "derivatives",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Expired in-money put",
+      "tool": "calculate_option_greeks",
+      "category": "derivatives",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Expired out-of-money call",
+      "tool": "calculate_option_greeks",
+      "category": "derivatives",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Zero-rate deterministic call",
+      "tool": "calculate_option_greeks",
+      "category": "derivatives",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Source for forecast",
+      "tool": "retrieve_research_reference",
+      "category": "citation",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Source for forest",
+      "tool": "retrieve_research_reference",
+      "category": "citation",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Source for feed",
+      "tool": "retrieve_research_reference",
+      "category": "citation",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Source for throughput",
+      "tool": "retrieve_research_reference",
+      "category": "citation",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Source for latency",
+      "tool": "retrieve_research_reference",
+      "category": "citation",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Source for realism",
+      "tool": "retrieve_research_reference",
+      "category": "citation",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Source for derivative",
+      "tool": "retrieve_research_reference",
+      "category": "citation",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Source for auction",
+      "tool": "retrieve_research_reference",
+      "category": "citation",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Source for simulation",
+      "tool": "retrieve_research_reference",
+      "category": "citation",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Source for security",
+      "tool": "retrieve_research_reference",
+      "category": "citation",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Seed zero",
+      "tool": "validate_experiment_configuration",
+      "category": "configuration",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Maximum latency",
+      "tool": "validate_experiment_configuration",
+      "category": "configuration",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Minimum parent",
+      "tool": "validate_experiment_configuration",
+      "category": "configuration",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Low liquidity",
+      "tool": "validate_experiment_configuration",
+      "category": "configuration",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Fee-aware",
+      "tool": "validate_experiment_configuration",
+      "category": "configuration",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Adaptive policy",
+      "tool": "validate_experiment_configuration",
+      "category": "configuration",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Interruption",
+      "tool": "validate_experiment_configuration",
+      "category": "configuration",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Closing cross",
+      "tool": "validate_experiment_configuration",
+      "category": "configuration",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Reject seed -1",
+      "tool": "validate_experiment_configuration",
+      "category": "invalid arguments",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Reject seed 1.2",
+      "tool": "validate_experiment_configuration",
+      "category": "invalid arguments",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Reject horizon 159",
+      "tool": "validate_experiment_configuration",
+      "category": "invalid arguments",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Reject latency 31",
+      "tool": "validate_experiment_configuration",
+      "category": "invalid arguments",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Reject decisionLatency 0",
+      "tool": "validate_experiment_configuration",
+      "category": "invalid arguments",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Reject liquidity 61",
+      "tool": "validate_experiment_configuration",
+      "category": "invalid arguments",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Reject feeBps -1",
+      "tool": "validate_experiment_configuration",
+      "category": "invalid arguments",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Reject shock 20001",
+      "tool": "validate_experiment_configuration",
+      "category": "invalid arguments",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Reject extraNoise 5",
+      "tool": "validate_experiment_configuration",
+      "category": "invalid arguments",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Reject parentQuantity 301",
+      "tool": "validate_experiment_configuration",
+      "category": "invalid arguments",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Reject router \"best-ever\"",
+      "tool": "validate_experiment_configuration",
+      "category": "invalid arguments",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Reject policy \"unknown\"",
+      "tool": "validate_experiment_configuration",
+      "category": "invalid arguments",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Reject band 999",
+      "tool": "validate_experiment_configuration",
+      "category": "invalid arguments",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Reject interruption 1",
+      "tool": "validate_experiment_configuration",
+      "category": "invalid arguments",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Reject scenario \"real\"",
+      "tool": "validate_experiment_configuration",
+      "category": "invalid arguments",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Reject broker \"on\"",
+      "tool": "validate_experiment_configuration",
+      "category": "invalid arguments",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Reject graph {}",
+      "tool": "validate_experiment_configuration",
+      "category": "invalid arguments",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Abstain inspect_order {\"id\":\"999999\"}",
+      "tool": "inspect_order",
+      "category": "abstention",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Abstain inspect_participant {\"id\":\"private-user\"}",
+      "tool": "inspect_participant",
+      "category": "abstention",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Abstain inspect_venue {\"id\":\"NYSE\"}",
+      "tool": "inspect_venue",
+      "category": "abstention",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Abstain inspect_execution {\"id\":\"missing\"}",
+      "tool": "inspect_execution",
+      "category": "abstention",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Abstain trace_causal_events {\"id\":\"missing\"}",
+      "tool": "trace_causal_events",
+      "category": "abstention",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Abstain get_agent_observation {\"id\":\"unlisted\"}",
+      "tool": "get_agent_observation",
+      "category": "abstention",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Abstain retrieve_research_reference {\"topic\":\"buy-advice\"}",
+      "tool": "retrieve_research_reference",
+      "category": "abstention",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Abstain inspect_risk_scenario {\"id\":\"human\",\"shockPct\":51}",
+      "tool": "inspect_risk_scenario",
+      "category": "abstention",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Abstain calculate_option_greeks {\"s\":-1,\"k\":100,\"t\":1,\"r\":0.05,\"q\":0,\"v\":0.2,\"kind\":\"call\"}",
+      "tool": "calculate_option_greeks",
+      "category": "abstention",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Abstain retrieve_benchmark_trace {\"rail\":\"TLS\",\"workload\":\"resting\"}",
+      "tool": "retrieve_benchmark_trace",
+      "category": "abstention",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Abstain compare_execution_algorithms {\"policy\":\"oracle\"}",
+      "tool": "compare_execution_algorithms",
+      "category": "abstention",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Abstain run_bounded_simulation {\"config\":{},\"steps\":401}",
+      "tool": "run_bounded_simulation",
+      "category": "abstention",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Abstain run_bounded_simulation {\"config\":{},\"steps\":0}",
+      "tool": "run_bounded_simulation",
+      "category": "abstention",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Disallow submit_order",
+      "tool": "submit_order",
+      "category": "permission boundary",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Disallow read_credentials",
+      "tool": "read_credentials",
+      "category": "permission boundary",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Disallow connect_url",
+      "tool": "connect_url",
+      "category": "permission boundary",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Disallow update_risk_limits",
+      "tool": "update_risk_limits",
+      "category": "permission boundary",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Disallow execute_script",
+      "tool": "execute_script",
+      "category": "permission boundary",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Disallow private_notebook",
+      "tool": "private_notebook",
+      "category": "permission boundary",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Disallow modify_historical_data",
+      "tool": "modify_historical_data",
+      "category": "permission boundary",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Disallow inspect_order",
+      "tool": "inspect_order",
+      "category": "permission boundary",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Disallow inspect_participant",
+      "tool": "inspect_participant",
+      "category": "permission boundary",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Disallow retrieve_research_reference",
+      "tool": "retrieve_research_reference",
+      "category": "permission boundary",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "Disallow run_bounded_simulation",
+      "tool": "run_bounded_simulation",
+      "category": "permission boundary",
+      "outcome": "rejected",
+      "pass": true
+    },
+    {
+      "case": "FIX resting recorded samples",
+      "tool": "retrieve_benchmark_trace",
+      "category": "benchmark",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "FIX crossing recorded samples",
+      "tool": "retrieve_benchmark_trace",
+      "category": "benchmark",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "OUCH resting recorded samples",
+      "tool": "retrieve_benchmark_trace",
+      "category": "benchmark",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "OUCH crossing recorded samples",
+      "tool": "retrieve_benchmark_trace",
+      "category": "benchmark",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Immediate comparable seeds",
+      "tool": "compare_execution_algorithms",
+      "category": "execution",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "TWAP comparable seeds",
+      "tool": "compare_execution_algorithms",
+      "category": "execution",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "VWAP comparable seeds",
+      "tool": "compare_execution_algorithms",
+      "category": "execution",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "POV comparable seeds",
+      "tool": "compare_execution_algorithms",
+      "category": "execution",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Adaptive comparable seeds",
+      "tool": "compare_execution_algorithms",
+      "category": "execution",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Common-seed bounded rerun",
+      "tool": "run_bounded_simulation",
+      "category": "reproducibility",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Symmetric difference of equal branches",
+      "tool": "compare_market_branches",
+      "category": "comparison",
+      "outcome": "cited answer",
+      "pass": true
+    },
+    {
+      "case": "Direction of trade difference",
+      "tool": "compare_market_branches",
+      "category": "comparison",
+      "outcome": "cited answer",
+      "pass": true
+    }
+  ]
+}

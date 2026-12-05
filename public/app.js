@@ -8,7 +8,8 @@ const inspect = async id => (await floor()).inspect(id);
 const routes={...library,overview:'Overview',exchange:'Exchange',replay:'Market Replay',lab:'Market Laboratory',quant:'Quant Studio',strategy:'Strategy Lab',derivatives:'Derivatives Studio',trading:'Trading Desk',risk:'Risk Office',engine:'Engine Room',network:'Market Network',journal:'Research Journal',workspace:'Workspace',settings:'Settings',about:'About'};
 const aliases={exchange:'FIFO priority limit market order iceberg cancel book Order DNA Fork the Market',replay:'historical Nasdaq ITCH LOBSTER liquidity landscape',lab:'First Come First Served Better Price partial fill all or nothing FOK spread anatomy',quant:'forecast features logistic regression model FI-2010 volatility chronological',strategy:'backtesting autopsy portfolio accounting',derivatives:'Black Scholes Merton implied volatility binomial Greeks Monte Carlo payoff surface',engine:'benchmark intrusive allocation throughput latency',journal:'Cost of a Match Anatomy of Liquidity Can the Book Predict the Market When Alpha Disappears The Mathematics of Uncertainty One Market Many Machines From C++ to the Browser',network:'shard infrastructure recovery replication',workspace:'save restore export snapshot',settings:'theme after hours trading floor motion'};
 const tour=['exchange','exchange','exchange','quant','derivatives','engine'],instructions=['Submit a market buy from the ticket.','Select a queue block to inspect its Order DNA.','Fork this state and submit a second instruction.','Compare forecasts against a baseline.','Change a pricing input and inspect the Greeks.','Compare five native benchmark trials.'];
-let guide=-1,serial=0,current='overview';
+let guide=-1,serial=0,current='overview',exhibitionPending=false;
+window.addEventListener('orbit-exhibition',()=>{if(current==='theatre'&&document.querySelector('[data-action=exhibit]')){if(!document.body.classList.contains('exhibit'))document.querySelector('[data-action=exhibit]').click();}else exhibitionPending=true;});
 document.querySelector('.skip').onclick=e=>{e.preventDefault();main.focus();};
 let chosenTheme='dark';
 function theme(value){chosenTheme=['dark','light','system'].includes(value)?value:'dark';const resolved=chosenTheme==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):chosenTheme;document.documentElement.dataset.theme=resolved;try{localStorage.setItem('orderflow-orbit-theme',chosenTheme)}catch{}$('theme').title=resolved==='dark'?'Switch to Daylight':'Switch to Midnight';document.querySelector('.mast .brand img').src=resolved==='dark'?'assets/mark.svg':'assets/mark-light.svg';}
@@ -19,14 +20,16 @@ $('dismiss').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}};
 function palette(menu=false){
     modal(menu?'Destination index':'Search OrderFlow',(menu?'':'<label>Search destinations, concepts and session orders<input id="query" autocomplete="off" placeholder="Try FIFO, Greeks, or an order ID"></label>')+'<div class="results" id="matches"></div>');
-    function update(){
+    let generation=0,extra=[];
+    async function update(){const token=++generation;
         const q=($('query')?.value??'').toLowerCase();
         const nav=Object.entries(routes).filter(([r,t])=>(t+' '+(aliases[r]??'')).toLowerCase().includes(q)).map(([r,t])=>'<button data-route="'+r+'">'+t+'</button>');
         const ids=q?Array.from(new Set(S.history.map(e=>e.id))).filter(id=>id!=='0' && ('order '+id).includes(q)).slice(-12).reverse().map(id=>'<button data-id="'+id+'">Order '+id+' · inspect lifecycle</button>'):[];
-        $('matches').innerHTML=nav.concat(ids).join('')||'<p>No matching destinations or orders.</p>';
+        if(!menu&&q){const m=await import('./orbit/commands.mjs');const found=await m.commands(q,theme);if(token!==generation||!$('matches'))return;extra=found;}else extra=[];
+        $('matches').innerHTML=nav.concat(ids,extra.map(([label],i)=>'<button data-extra="'+i+'">'+esc(label)+'</button>')).join('')||'<p>No matching destinations or orders.</p>';
     }
     update();if(!menu){$('query').oninput=update;$('query').focus();$('query').onkeydown=e=>{if(e.key==='Enter')$('matches').querySelector('button')?.click();}}
-    $('matches').onclick=e=>{if(e.target.dataset.route){dialog.close();location.hash=e.target.dataset.route;}else if(e.target.dataset.id)inspect(e.target.dataset.id);};
+    $('matches').onclick=e=>{if(e.target.dataset.extra!==undefined){dialog.close();Promise.resolve(extra[Number(e.target.dataset.extra)]?.[1]()).catch(err=>modal('Command unavailable','<p>'+esc(err.message)+'</p>'));}else if(e.target.dataset.route){dialog.close();location.hash=e.target.dataset.route;}else if(e.target.dataset.id)inspect(e.target.dataset.id);};
 }
 $('menu').onclick=()=>palette(true);$('search').onclick=()=>palette(false);
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();palette();}});
@@ -107,7 +110,7 @@ async function render(){
         $('tour').onclick=startTour;
     }
     else if(r==='exchange'){const m=await floor();if(version!==serial)return;m.exchange();}
-    else if(Object.hasOwn(library,r)){const m=await orbit();if(version===serial)await m.workspace(main,r);}
+    else if(Object.hasOwn(library,r)){const m=await orbit();if(version===serial){await m.workspace(main,r);if(exhibitionPending&&r==='theatre'){exhibitionPending=false;main.querySelector('[data-action=exhibit]')?.click();}}}
     else if(r==='workspace')workspace();
     else if(r==='settings'){
         main.innerHTML=head('Preferences','Settings.','Appearance preferences apply to this browser.')+'<section class="panel stack"><label>Theme<select id="pref"><option value="light">Daylight</option><option value="dark">Midnight</option><option value="system">System preference</option></select></label><p>Animations respect the system’s reduced-motion setting. The market stream starts paused.</p><p>Press Ctrl+K or Cmd+K to search. Use Tab to move between controls, Enter to activate them, and Escape to close a panel.</p></section>';
@@ -127,6 +130,7 @@ async function render(){
         const links={strategy:['workbench','arena'],quant:['observatory','workbench'],derivatives:['notebook','reports'],risk:['capital','scenarios'],trading:['orbit-floor','capital'],network:['protocol','packets'],journal:['reports','notebook'],engine:['latency','protocol'],replay:['observatory','sculpture']}[r];
         const nav=document.createElement('nav');nav.className='orb-subnav';nav.setAttribute('aria-label','Related Orbit workspaces');nav.innerHTML=links.map(k=>'<a href="#'+k+'">'+library[k]+' ↗</a>').join('');main.querySelector('h1')?.parentElement?.after(nav);
     }
+    if(['risk','trading','strategy','quant'].includes(r)){const m=await import('./orbit/finance.mjs');if(version===serial)m.financePanel(main,r);}
     if(r==='exchange'||r==='workspace')await (await floor()).ready();
 }
 window.addEventListener('fork-depth',async({detail})=>{

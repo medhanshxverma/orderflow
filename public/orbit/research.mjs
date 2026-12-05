@@ -28,7 +28,9 @@ export async function renderResearch(root,route,api={}){
   if(!Object.hasOwn(titles,route))throw Error('Unknown Orbit research route')
   addStyles();root.replaceChildren()
   const page=el('article',null,'or-research'),title=titles[route],body=el('div'),status=el('div','Loading recorded evidence…','r-status')
-  status.setAttribute('role','status');page.append(el('span','Orbit / Research','r-kicker'),el('h1',title[0]),el('p',title[1],'r-intro'),status,body);root.append(page)
+  status.setAttribute('role','status')
+  if(!root.closest('.orbit-center')?.querySelector('h1'))page.append(el('span','Orbit / Research','r-kicker'),el('h1',title[0]),el('p',title[1],'r-intro'))
+  page.append(status,body);root.append(page)
   let worker=null,epoch=0,last=null,state='recorded'
   const branchArchive=[]
   const stop=()=>{epoch++;worker?.terminate();worker=null}
@@ -139,7 +141,8 @@ export async function renderResearch(root,route,api={}){
       return wrap('r-split',rangePanel(summaryRows(POLICIES.map(p=>[p,rows.filter(r=>r.policy===p)]),field),field,'Buy '+rows[0].quantity+' shares, provision '+rows[0].liquidity+' shares, shared scenario seeds.'),
         section('Parent and child orders',select('Policy',POLICIES,policy,p=>{policy=p;draw()}),
           table(['Seed','Filled / parent','Fees ($)','Shortfall (bp)'],active.map(r=>[r.seed,r.filled+' / '+r.quantity,fmt(r.fees/10000,4),fmt(r.shortfallBps)])),
-          details('Arrival, average fill and opportunity cost',table(['Seed','Arrival ($)','Avg fill ($)','Sim VWAP ($)','Residual mark cost ($)','Completion (ms)'],active.map(r=>[r.seed,fmt(r.arrivalPrice/10000,4),r.averagePrice==null?'—':fmt(r.averagePrice/10000,4),r.vwap==null?'—':fmt(r.vwap/10000,4),fmt(r.opportunityCost/10000,4),r.completionTime??'Incomplete']))),
+          details('Arrival, average fill and opportunity cost',table(['Seed','Arrival ($)','Avg fill ($)','Sim VWAP ($)','Residual mark cost ($)','Elapsed to completion (ms)'],active.map(r=>[r.seed,fmt(r.arrivalPrice/10000,4),r.averagePrice==null?'—':fmt(r.averagePrice/10000,4),r.vwap==null?'—':fmt(r.vwap/10000,4),fmt(r.opportunityCost/10000,4),r.elapsedToCompletion??'Incomplete']))),
+          details('Exposure and allocation',table(['Seed','Avg exposed shares','Fill slippage (bp)','OFX / LUX / ARC fills'],active.map(r=>[r.seed,fmt(r.averageExposedShares),fmt(r.filledSlippageBps),['OFX','LUX','ARC'].map(v=>r.venueAllocation[v]).join(' / ')]))),
           details('First seed execution trace',table(['Time (ms)','Event','Venue / child','Shares','Price ($)'],(trace?.children??[]).map(c=>[c.time,c.type,(c.venue??'—')+' / '+c.order,c.qty,fmt(c.price/10000,4)]))),
           el('p','Buy shortfall includes paid fees and marks residual shares at the deadline relative to the arrival benchmark. Positive cost is worse. VWAP uses a predefined scheduling profile.','r-note')))
     }

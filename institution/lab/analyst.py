@@ -26,7 +26,18 @@ def recording():
     ]
 
 
+def orbit_recording():
+    articles = json.loads((Path(__file__).resolve().parents[2] / "public/data/orbit-reports.json").read_text())
+    return [{"id": article["path"], "component": article["title"],
+             "detail": article["result"] + " " + article["limit"]} for article in articles]
+
+
 def research(selected, step):
+    if selected == "inspect_orbit_report":
+        records = orbit_recording()
+        if type(step) is not int or not 1 <= step <= len(records):
+            raise ValueError()
+        return records[step - 1]
     records = recording()
     if (
         selected != "inspect_recovery_event"
@@ -152,7 +163,7 @@ def explain(request, data):
             return error("Local model is busy.", 429)
         try:
             evidence = model_selection(
-                model, question, recording(), "llama.cpp" if native_model else "ollama"
+                model, question, orbit_recording() if data.get("tool") == "inspect_orbit_report" else recording(), "llama.cpp" if native_model else "ollama"
             )
         except (OSError, KeyError, IndexError, http.client.HTTPException):
             return error("Local model unavailable.", 503)

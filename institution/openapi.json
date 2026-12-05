@@ -1383,6 +1383,85 @@
           }
         ]
       }
+    },
+    "/v1/items/import-notebook": {
+      "post": {
+        "summary": "Import a selected Orbit v1 guest entry into the signed-in workspace",
+        "description": "Accepts a synthetic v0.3.0 notebook export up to 3,800,000 bytes, retains its complete record as inert JSON, deduplicates identical entries per owner, and rejects changed revisions with the same guest UUID. Requires a valid CSRF token.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "version",
+                  "id",
+                  "edition",
+                  "source",
+                  "title",
+                  "notes",
+                  "configuration"
+                ],
+                "properties": {
+                  "version": {
+                    "const": 1
+                  },
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "edition": {
+                    "const": "v0.3.0"
+                  },
+                  "source": {
+                    "const": "synthetic"
+                  },
+                  "title": {
+                    "type": "string",
+                    "maxLength": 150
+                  },
+                  "notes": {
+                    "type": "string",
+                    "maxLength": 8000
+                  },
+                  "configuration": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Identical owned import"
+          },
+          "201": {
+            "description": "Created private research item"
+          },
+          "400": {
+            "description": "Invalid guest record"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "CSRF token required"
+          },
+          "409": {
+            "description": "Revision conflict or quota"
+          },
+          "413": {
+            "description": "Size limit exceeded"
+          }
+        }
+      }
     }
   }
 }

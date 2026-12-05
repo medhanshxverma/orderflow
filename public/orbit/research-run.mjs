@@ -82,6 +82,20 @@ export async function runResearch(request,engineFactory,progress=()=>{}){
         const quotes=s.venues.OFX.commands.map(cmd=>top(engine.submit(cmd)))
         Object.assign(r,{quoteProperties:quoteProperties(quotes),tenUpdateProperties:quoteProperties(quotes,10),sampledCommands:quotes.length})
       }
+      if(kind==='arena'){
+        const start=s.events.find(e=>e.eventType==='parent-arrival').simTime
+        const deadline=s.events.find(e=>e.eventType==='parent-deadline').simTime
+        const fills=s.events.filter(e=>e.eventType==='trade'&&e.buyerId==='institution')
+        let remaining=r.quantity,prior=start,shareMs=0
+        for(const fill of fills){
+          if(fill.simTime<prior||fill.simTime>deadline)throw Error('Fill outside mandate interval')
+          shareMs+=remaining*(fill.simTime-prior);remaining-=fill.quantity;prior=fill.simTime
+        }
+        shareMs+=remaining*(deadline-prior)
+        Object.assign(r,{unfilledShareMs:shareMs,averageExposedShares:shareMs/(deadline-start),arrivalTime:start,deadline,
+          elapsedToCompletion:r.completionTime===null?null:r.completionTime-start,
+          filledSlippageBps:r.averagePrice===null?null:10000*(r.averagePrice-r.arrivalPrice)/r.arrivalPrice})
+      }
       if(kind==='arena'||kind==='matrix'){
         Object.assign(r,{...config,liquidity:s.config.liquidity,latency:s.config.latency,policy:s.config.policy,
           evidenceEvent:s.events.find(e=>e.eventType==='trade'&&e.buyerId==='institution')?.eventId??null})

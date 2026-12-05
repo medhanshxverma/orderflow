@@ -1,0 +1,14 @@
+[
+  {
+    "phase": "serializing_slots",
+    "interruptedAfterSlots": 1,
+    "verifiedWithProductionBinary": true,
+    "byteIdenticalSuffix": true
+  },
+  {
+    "phase": "restoring_slots",
+    "interruptedAfterSlots": 1,
+    "verifiedWithProductionBinary": true,
+    "byteIdenticalSuffix": true
+  }
+]

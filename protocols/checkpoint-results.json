@@ -1,0 +1,124 @@
+{
+  "crashExit": 73,
+  "crashes": [
+    "before_checkpoint",
+    "state_created",
+    "metadata_written",
+    "prefix_pruned",
+    "checkpoint_committed",
+    "restoring"
+  ],
+  "corruptions": [
+    "damaged state",
+    "damaged height",
+    "missing checkpoint",
+    "truncated suffix",
+    "changed suffix",
+    "missing journal"
+  ],
+  "mixedStateParity": true,
+  "trials": [
+    {
+      "run": 1,
+      "interval": 0,
+      "commands": 1025,
+      "retained": 1025,
+      "fileBytes": 90112,
+      "checkpointBytes": 0,
+      "writeNs": 13162484250,
+      "recoveryNs": 16109042
+    },
+    {
+      "run": 1,
+      "interval": 128,
+      "commands": 1025,
+      "retained": 1,
+      "fileBytes": 32768,
+      "checkpointBytes": 844,
+      "writeNs": 13574708000,
+      "recoveryNs": 7308167
+    },
+    {
+      "run": 2,
+      "interval": 128,
+      "commands": 1025,
+      "retained": 1,
+      "fileBytes": 32768,
+      "checkpointBytes": 844,
+      "writeNs": 13969898084,
+      "recoveryNs": 8684542
+    },
+    {
+      "run": 2,
+      "interval": 0,
+      "commands": 1025,
+      "retained": 1025,
+      "fileBytes": 90112,
+      "checkpointBytes": 0,
+      "writeNs": 16496665916,
+      "recoveryNs": 28951958
+    },
+    {
+      "run": 3,
+      "interval": 0,
+      "commands": 1025,
+      "retained": 1025,
+      "fileBytes": 90112,
+      "checkpointBytes": 0,
+      "writeNs": 12821960333,
+      "recoveryNs": 15816333
+    },
+    {
+      "run": 3,
+      "interval": 128,
+      "commands": 1025,
+      "retained": 1,
+      "fileBytes": 32768,
+      "checkpointBytes": 844,
+      "writeNs": 12926989291,
+      "recoveryNs": 5512584
+    },
+    {
+      "run": 4,
+      "interval": 128,
+      "commands": 1025,
+      "retained": 1,
+      "fileBytes": 32768,
+      "checkpointBytes": 844,
+      "writeNs": 13126196375,
+      "recoveryNs": 9210583
+    },
+    {
+      "run": 4,
+      "interval": 0,
+      "commands": 1025,
+      "retained": 1025,
+      "fileBytes": 90112,
+      "checkpointBytes": 0,
+      "writeNs": 12596398958,
+      "recoveryNs": 23443667
+    },
+    {
+      "run": 5,
+      "interval": 0,
+      "commands": 1025,
+      "retained": 1025,
+      "fileBytes": 90112,
+      "checkpointBytes": 0,
+      "writeNs": 15035214750,
+      "recoveryNs": 21942375
+    },
+    {
+      "run": 5,
+      "interval": 128,
+      "commands": 1025,
+      "retained": 1,
+      "fileBytes": 32768,
+      "checkpointBytes": 844,
+      "writeNs": 13526843542,
+      "recoveryNs": 3908625
+    }
+  ],
+  "processHighWater": 29966336,
+  "highWaterUnits": "bytes"
+}

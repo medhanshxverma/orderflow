@@ -28,3 +28,5 @@ export function play(delay,onError){
  async function frame(){try{if(run!==epoch)return;const v=await execute('step',{count:4});if(run!==epoch)return;if(v.done){stop();update(v);return;}clock=setTimeout(frame,delay);}catch(e){if(run===epoch){stop();onError(e);}}}
  frame();
 }
+
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing()){stop();if(record)update(record);}});

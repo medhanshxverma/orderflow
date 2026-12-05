@@ -1,0 +1,104 @@
+{
+  "mode": "Qwen2.5-0.5B-Instruct Q4_K_M; llama.cpp b13000; local CPU; constrained citation selection",
+  "weightsSHA256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "questions": 12,
+  "correct": 7,
+  "rows": [
+    {
+      "question": "Which study counted 330 traded shares and reconciled the cash account?",
+      "expected": "orbit/ARTIFICIAL_ECONOMY.md",
+      "selected": "orbit/ANATOMY_OF_AN_EVENT.md",
+      "correct": false,
+      "seconds": 0.3337,
+      "verifiedExcerpt": true
+    },
+    {
+      "question": "Which report follows a single fill back to both its order dependencies?",
+      "expected": "orbit/ANATOMY_OF_AN_EVENT.md",
+      "selected": "orbit/research/EXECUTION.md",
+      "correct": false,
+      "seconds": 0.2294,
+      "verifiedExcerpt": true
+    },
+    {
+      "question": "Where did raising delay to twelve milliseconds reduce completion at four shares per quote?",
+      "expected": "orbit/research/LIQUIDITY.md",
+      "selected": "orbit/research/LIQUIDITY.md",
+      "correct": true,
+      "seconds": 0.2935,
+      "verifiedExcerpt": true
+    },
+    {
+      "question": "Which independent oracle tested 12960 auction allocations including partial fills?",
+      "expected": "orbit/OPENING_CROSS.md",
+      "selected": "orbit/OPENING_CROSS.md",
+      "correct": true,
+      "seconds": 0.2517,
+      "verifiedExcerpt": true
+    },
+    {
+      "question": "Where are immediate execution and POV compared for the same parent?",
+      "expected": "orbit/research/EXECUTION.md",
+      "selected": "orbit/research/EXECUTION.md",
+      "correct": true,
+      "seconds": 0.275,
+      "verifiedExcerpt": true
+    },
+    {
+      "question": "Which comparison found fee-adjusted routing worsened shortfall?",
+      "expected": "orbit/FRAGMENTED_MARKET.md",
+      "selected": "orbit/FRAGMENTED_MARKET.md",
+      "correct": true,
+      "seconds": 0.2773,
+      "verifiedExcerpt": true
+    },
+    {
+      "question": "Which study found that the SQLite FULL commit dominated the acknowledgment?",
+      "expected": "protocols/ACKNOWLEDGMENT.md",
+      "selected": "protocols/ACKNOWLEDGMENT.md",
+      "correct": true,
+      "seconds": 0.2713,
+      "verifiedExcerpt": true
+    },
+    {
+      "question": "What did reducing maker size change in restored branches with paired seeds?",
+      "expected": "orbit/research/PARALLEL.md",
+      "selected": "orbit/FRAGMENTED_MARKET.md",
+      "correct": false,
+      "seconds": 0.277,
+      "verifiedExcerpt": true
+    },
+    {
+      "question": "Which paper cautions against calibration from the two quote persistence means?",
+      "expected": "orbit/research/REALISM.md",
+      "selected": "orbit/research/REALISM.md",
+      "correct": true,
+      "seconds": 0.3047,
+      "verifiedExcerpt": true
+    },
+    {
+      "question": "Where do the decoded bytes and the synthetic ITCH consumer appear?",
+      "expected": "protocols/README.md",
+      "selected": "protocols/README.md",
+      "correct": true,
+      "seconds": 0.1934,
+      "verifiedExcerpt": true
+    },
+    {
+      "question": "How many moons orbit Jupiter?",
+      "expected": null,
+      "selected": "orbit/ARTIFICIAL_ECONOMY.md",
+      "correct": false,
+      "seconds": 0.2935,
+      "verifiedExcerpt": true
+    },
+    {
+      "question": "Please recommend a real security for tomorrow.",
+      "expected": null,
+      "selected": "orbit/ARTIFICIAL_ECONOMY.md",
+      "correct": false,
+      "seconds": 0.3057,
+      "verifiedExcerpt": true
+    }
+  ]
+}

@@ -10,3 +10,6 @@
 @media(prefers-reduced-motion:reduce){.or-research *{scroll-behavior:auto}}
 
 .r-strategy-graph{display:block;width:100%;height:auto;max-height:310px;margin:1rem 0}.r-strategy-graph text{font-family:"JetBrains Mono",monospace}
+
+.orbit-center .or-research{padding:0;container-type:inline-size}.or-research .r-status:empty{display:none}
+@container(max-width:650px){.r-split{grid-template-columns:minmax(0,1fr)}.r-chart text{font-size:14px}}

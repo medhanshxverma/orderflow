@@ -1,0 +1,15 @@
+# Independent market-kernel assignments
+
+Implement each solution in your own directory with a small executable test. Record which failing input led to any correction. Explain one assumption for each result. [Kernel contract](KERNEL.md) · [Worked checks](KERNEL_SOLUTIONS.md)
+
+| Assignment | Reproduction or debugging task | Interview question |
+|---|---|---|
+| Deterministic heap | Enqueue events A at 8, B at 2, C at 8 and D at 2 in that order. Process them one by one and in two-event batches. Then schedule a new event for the current simulated time from inside a handler. Implement the published rule for that case. | Which clocks and tie-breaks need to be serialized for replay? |
+| Market maker | Implement a maker around a reference of USD 100.00, with 140 target shares, 160 observed shares and a two-tick half spread. Apply the six-cash-quanta-per-share inventory adjustment, round its center to a tick and generate two limit orders. Delay a fill report past the next decision. | Why can a market maker see a position which differs from the risk gateway's position? |
+| Reservations and fills | A buyer sends a 12-share limit at USD 100 on a 1-bp venue. Seven shares fill at USD 99.99 and the buyer cancels the residual. Journal cash, reserved cash, holdings and the fee account for both counterparties at every stage. | Under what condition would two venues approve a combined purchase larger than the account can afford? |
+| Opening auction | Buy limits B1 and B2 both bid 110 for eight and five shares. S1 offers ten shares at 90. The reference is 100. Enumerate the candidate clearing table, fill it, and repeat with reference 105. Add one participant submitting crossed orders on both sides and decide at which stage to reject it. | When does introducing a reference-price tie-break change the allocation price while preserving volume? |
+| TWAP | A 40-share parent runs between t=52 and t=380. Evaluate the cumulative target at t=134, t=216 and t=298. At t=216 twelve shares have filled and three shares await a terminal report. Implement a bounded child request. Simulate the final child arriving after the deadline. | How would using future realized volume contaminate an ostensibly forward-looking VWAP experiment? |
+| Full checkpoint | Serialize a short run while an IOC is in flight. Advance it in batches of 1 and 32. Mutate one reserved amount in a copy and recompute the cheap fingerprint. Attempt to restore it. Add a validated manual cancel before a checkpoint and replay it. | Why does hashing only visible bids and offers miss determinism failures? |
+| Controlled experiment | Compare liquidity 4 against 16 across the same eight seeds, keeping the parent, delays and reference process fixed. Use signed matched-seed differences in completion and shortfall. Preserve zero-fill and incomplete outcomes. | What estimand changes if you drop failed parents before comparing costs? |
+
+A complete submission includes the configuration, seed, two traces, assertions, input provenance and a short analysis of at least one unfavorable result. The questions were authored for study. No personal completion is implied.

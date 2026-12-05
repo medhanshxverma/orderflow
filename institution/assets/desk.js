@@ -72,6 +72,15 @@ for(const kind of ["note","watchlist","research","experiment","portfolio","backt
 $("credentials").onsubmit=handle(async e=>{await api(e.submitter.value,"POST",Object.fromEntries(new FormData(e.target)));e.target.reset();await load();});
 $("logout").onclick=handle(async()=>{await api("logout","POST",{});$("review").replaceChildren();await load();});
 $("save").onsubmit=handle(async e=>{const record=Object.fromEntries(new FormData(e.target));try{record.content=JSON.parse(record.content);}catch{} await api("items","POST",record);e.target.reset();await load();});
+$("import-notebook").onsubmit=handle(async event=>{
+  const form=event.target, file=form.elements.bundle.files[0], owner=user;
+  if(!owner || !file || file.size>3800000)throw Error("Choose an Orbit notebook JSON file up to 3.8 MB.");
+  const record=JSON.parse(await file.text());
+  if(user!==owner)throw Error("Account changed. Choose the file again.");
+  const item=await api("items/import-notebook","POST",record);
+  form.reset();await load();
+  if(owner===user)$("message").textContent="Imported "+item.title+" into your private research records.";
+});
 $("preview").onsubmit=handle(async e=>{const f=Object.fromEntries(new FormData(e.target));const r=await api("desk/preview","POST",{symbol:"SIM",side:f.side,quantity:Number(f.quantity),limit_cents:Number(f.limit_cents)});
   $("review").replaceChildren("Review "+r.ticket.side+" "+r.ticket.quantity+" SIM @ $"+(r.ticket.limit_cents/100).toFixed(2)+" · expires "+new Date(r.expires).toLocaleTimeString()+" ",button("Confirm simulated order",async()=>{await api("desk/reviews/"+r.id,"POST",{confirm:r.id});$("review").replaceChildren();await load();}));});
 $("deletion").onsubmit=handle(async e=>{if (!confirm("Delete this account, research records and simulated orders?"))return;await api("account","DELETE",Object.fromEntries(new FormData(e.target)));e.target.reset();await load();});

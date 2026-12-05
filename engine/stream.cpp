@@ -1,5 +1,5 @@
 #include "json.hpp"
-#include "pool.hpp"
+#include "checkpoint.hpp"
 #include <charconv>
 #include <iostream>
 #include <sstream>
@@ -19,10 +19,22 @@ int main(int argc, char **argv) try {
     return 2;
   }
   of::Book<of::PoolIndex, true> book({limit(argv[1]), limit(argv[2]), limit(argv[3])});
+  bool fresh = true;
   std::string line;
   while (std::getline(std::cin, line)) {
     auto start=line.find_first_not_of(" \t\r");
     if(start==std::string::npos || line[start]=='#') continue;
+    if (line == "checkpoint") {
+      std::cout << of::StreamCheckpoint::save(book) << '\n' << std::flush;
+      continue;
+    }
+    if (fresh && line.starts_with("restore ")) {
+      of::StreamCheckpoint::load(book, line.substr(8));
+      std::cout << "restored\n" << std::flush;
+      fresh = false;
+      continue;
+    }
+    fresh = false;
     if (line == "state") {
       std::cout << of::encode({of::Ok, {}}, book.state()) << '\n' << std::flush;
       continue;

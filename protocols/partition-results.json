@@ -1,0 +1,61 @@
+{
+  "unit": "cash in integer ten-thousandths",
+  "transport": "two TCP loopback connections, fixed 64-byte test requests, one receiver per instrument",
+  "scope": "same-host instrument-route isolation, shared SQLite collateral authority",
+  "frames": [
+    {
+      "event": "Both instrument links connected",
+      "heads": {
+        "ALPHA": 0,
+        "BETA": 0
+      },
+      "cash": 1000000,
+      "available": 1000000
+    },
+    {
+      "event": "ALPHA committed; its TCP link closed before the receipt",
+      "heads": {
+        "ALPHA": 1,
+        "BETA": 0
+      },
+      "cash": 1000000,
+      "available": 460000
+    },
+    {
+      "event": "BETA rejected six shares against the existing ALPHA reservation",
+      "heads": {
+        "ALPHA": 1,
+        "BETA": 0
+      },
+      "cash": 1000000,
+      "available": 460000
+    },
+    {
+      "event": "Reachable BETA admitted four shares while ALPHA remained disconnected",
+      "heads": {
+        "ALPHA": 1,
+        "BETA": 1
+      },
+      "cash": 1000000,
+      "available": 100000
+    },
+    {
+      "event": "Reconnected ALPHA returned the original receipt after gateway restart",
+      "heads": {
+        "ALPHA": 1,
+        "BETA": 1
+      },
+      "cash": 1000000,
+      "available": 100000
+    },
+    {
+      "event": "Both cancels released the original cash reservations",
+      "heads": {
+        "ALPHA": 2,
+        "BETA": 2
+      },
+      "cash": 1000000,
+      "available": 1000000
+    }
+  ]
+}

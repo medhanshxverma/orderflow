@@ -89,7 +89,7 @@ export async function renderObservatory(body,load){
         const f=file.files[0];if(!f)return
         if(f.size>1048576)throw Error('The recording must fit within 1 MiB')
         const x=inspectFeed(await f.text()),view=section('Quality counters',table(['Frames','Snapshots','Updates','Gaps','Duplicates','Clock regressions','Ignored updates'],[[x.frames,x.snapshots,x.updates,x.gaps,x.duplicates,x.clockRegressions,x.ignored]]),
-          table(['Instrument','Last sequence','Book state','Age on import'],x.instruments.map(s=>[s.symbol,s.sequence,s.valid?'Coherent':'Waiting for snapshot',fmt(s.ageMs/1000)+' s'])))
+          table(['Instrument','Last sequence','Book state','Age on import'],x.instruments.map(s=>[s.symbol,s.sequence,s.valid?'Coherent':'Waiting for snapshot',fmt(s.ageMs/1000)+' s'+(s.ageMs>10000?' · older than 10 s':' · recent')])))
         privateReport=view;report.replaceChildren(view)
       }catch(error){privateReport=null;report.replaceChildren(el('p',error.message))}
     }

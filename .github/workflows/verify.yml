@@ -20,6 +20,11 @@ jobs:
         with:
           node-version: 24
       - run: make test
+      - run: node orbit/verify-kernel.mjs && node orbit/auction-audit.mjs && node orbit/verify-analyst.mjs
+      - run: node orbit/research/test-helpers.mjs && node orbit/research/test-runs.mjs
+      - run: npm ci && node orbit/research/test-ui.mjs
+      - run: python3 protocols/test_protocols.py
+      - run: node scripts/render-home.mjs && git diff --exit-code -- public/index.html public/data/orbit-preview.json
       - run: make sanitize CXX=clang++
       - run: node quant/verify.mjs
       - run: python3 quant/v02/verify_public.py && node quant/v02/verify_execution.mjs

@@ -107,3 +107,9 @@ These experiments use one machine, one coordinator and local IPC. Failure inject
 ## V0.2 reliability studies
 
 The [sustained recovery study](evidence/RELIABILITY_V2.md) compares the tagged and current gateway behavior after an unread reply, exercises continuous two-symbol traffic through mid-recovery process exits and measures replica lag. Additional private fixtures cover simultaneous collateral reservations and durable broker intent on either side of venue acceptance. The v0.1 recordings remain available for their original scenarios and hardware context.
+
+### Orbit guest notebook import
+
+In the guest Research Notebook, choose **Export** on one entry. Sign in to the loopback private workspace, select that JSON under **Research records**, and choose **Import selected notebook**. The complete selected record becomes an owner-scoped research item. Its original guest identity, full title, notes, configuration, summary and optional checkpoint remain in the content. The private list uses a 120-character display title. Importing a checkpoint stores it as data. It does not execute or restore it.
+
+The authenticated CSRF-protected endpoint is `POST /v1/items/import-notebook`. It accepts one v1 synthetic v0.3.0 notebook object, at most 3,800,000 input bytes, 45 nesting levels and 250,000 JSON values. Unknown top-level fields, malformed UUIDs, invalid types, non-finite numbers and invalid text are declined. The existing 100-item owner limit and an 8,000,000-byte total workspace-content budget apply to imports. Exact repeats return the same private item. Conflicting versions of one guest UUID return 409. Different accounts may independently import the same guest UUID. Export and import are explicit user actions. [Request schema](openapi.json) · [Owner and quota tests](lab/test_notebooks.py)

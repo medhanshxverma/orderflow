@@ -73,6 +73,20 @@ function overview(main,data) {
   }
   draw();
 }
+function network(main,data) {
+  const p=data.partition,body=el('div');main.append(body);
+  let index=1;
+  function draw() {
+    const frame=p.frames[index];
+    const picker=choose('Failure sequence',p.frames.map((r,i)=>[String(i),(i+1)+' · '+r.event]),String(index),v=>{index=Number(v);draw()});
+    const cash=value=>'$'+(value/10000).toFixed(2);
+    body.replaceChildren(box('One disconnected instrument',
+      el('p','Recorded on one host. Two loopback TCP connections reached separate native matching shards through the existing account-bound gateway. Both instruments reserved cash against one SQLite authority.'),
+      group(picker),statistics([['ALPHA committed',frame.heads.ALPHA],['BETA committed',frame.heads.BETA],['Cash balance',cash(frame.cash)],['Unreserved cash',cash(frame.available)]]),
+      el('p',frame.event+'.'),group(link('Compare local acknowledgment timings','#latency'),link('Inspect a separate captured order','#packets'))));
+  }
+  draw();
+}
 function inspector(main,data) {
   const params=new URLSearchParams(location.hash.split('?')[1]||'');
   let selected=data.packets.find(p=>p.id===params.get('event')) || data.packets.find(p=>p.protocol==='OUCH' && p.kind==='O');
@@ -140,14 +154,15 @@ export async function renderProtocol(root,route) {
     const css=document.createElement('link');css.rel='stylesheet';css.href=sheets;css.dataset.protocolSheet='';document.head.append(css);
   }
   const main=el('section',null,'pl-shell');root.replaceChildren(main);
-  main.append(nav(route),el('h1',({protocol:'Protocol Lab',packets:'Packet Inspector',latency:'Latency Observatory'})[route]||'Protocol Lab'),
-    el('p',({protocol:'Follow a recorded synthetic order across a local exchange.',packets:'Read the bytes that entered and left the research venue.',latency:'Trace the elapsed time from client encoding to the final response.'})[route]));
+  main.append(nav(route),el('h1',({protocol:'Protocol Lab',packets:'Packet Inspector',latency:'Latency Observatory',network:'Market Network'})[route]||'Protocol Lab'),
+    el('p',({protocol:'Follow a recorded synthetic order across a local exchange.',packets:'Read the bytes that entered and left the research venue.',latency:'Trace the elapsed time from client encoding to the final response.',network:'Follow instrument reservations during a recorded local connection failure.'})[route]));
   const status=el('p','Loading recorded session…');main.append(status);
   try{
     const r=await fetch(dataset);
     if(!r.ok)throw new Error('capture unavailable');
     const data=await r.json();
     status.remove();
-    (route==='packets'?inspector:route==='latency'?observatory:overview)(main,data);
+    (route==='packets'?inspector:route==='latency'?observatory:route==='network'?network:overview)(main,data);
+    if(route==='protocol') network(main,data);
   }catch(err){status.textContent='The recorded session could not be opened. Reload to retry.';if(!main.contains(status))main.append(status);console.warn('Protocol capture',err.message)}
 }

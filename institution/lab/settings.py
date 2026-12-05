@@ -50,7 +50,8 @@ SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = CSRF_COOKIE_SAMESITE = "Strict"
 SESSION_COOKIE_NAME = "orderflow_private"
 CSRF_COOKIE_NAME = "orderflow_csrf"
-DATA_UPLOAD_MAX_MEMORY_SIZE = 16384
+# The request middleware keeps ordinary endpoints at 16 KiB. Guest-file import has its own cap.
+DATA_UPLOAD_MAX_MEMORY_SIZE = 3_800_000
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 TEMPLATES = [
     {

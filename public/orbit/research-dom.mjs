@@ -40,6 +40,11 @@ export function rangeChart(rows,unit){
 export function exportChart(svg,title){
   const copy=svg.cloneNode(true);copy.setAttribute('xmlns',svgNS);copy.setAttribute('fill','#dfe9ff');copy.setAttribute('style','background:#151b29;color:#f1f3fa')
   const titleEl=document.createElementNS(svgNS,'title');titleEl.textContent=title;copy.prepend(titleEl)
+  const [x,y,width,height]=svg.getAttribute('viewBox').split(/\s+/).map(Number)
+  const caption=document.createElementNS(svgNS,'text');caption.setAttribute('x',4);caption.setAttribute('y',height+12)
+  const lines=title.match(/.{1,75}(?:\s|$)|\S+/g)??[title]
+  for(let i=0;i<lines.length;i++){const line=document.createElementNS(svgNS,'tspan');line.setAttribute('x',4);line.setAttribute('dy',i?14:0);line.textContent=lines[i].trim();caption.append(line)}
+  copy.setAttribute('viewBox',[x,y,width,height+18+14*lines.length].join(' '));copy.append(caption)
   for(const n of copy.querySelectorAll('text')){n.setAttribute('fill','#f1f3fa');n.setAttribute('font-size','12');n.setAttribute('font-family','monospace')}
   for(const n of copy.querySelectorAll('line')){n.setAttribute('stroke',n.classList.contains('r-bar')?'#e7ad86':'#45516c');n.setAttribute('stroke-width',n.classList.contains('r-bar')?4:1)}
   for(const n of copy.querySelectorAll('circle'))n.setAttribute('fill','#a5c6fc')
@@ -49,8 +54,8 @@ export async function exportPng(svg,title){
   const copy=exportChart(svg,title),serialized=new Blob([copy],{type:'image/svg+xml;charset=utf-8'}),src=URL.createObjectURL(serialized)
   try{
     const image=new Image();image.src=src;await image.decode()
-    const canvas=document.createElement('canvas'),box=svg.viewBox.baseVal
-    canvas.width=box.width*2;canvas.height=box.height*2
+    const bounds=copy.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number),canvas=document.createElement('canvas')
+    canvas.width=bounds[2]*2;canvas.height=bounds[3]*2
     const ctx=canvas.getContext('2d');ctx.fillStyle='#151b29';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(image,0,0,canvas.width,canvas.height)
     const png=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!png)throw Error('PNG conversion unavailable')
     download('orderflow-figure.png',png,'image/png')

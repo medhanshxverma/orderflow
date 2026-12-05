@@ -33,7 +33,8 @@ class Bounds:
         else:
             try:
                 length = int(request.META.get("CONTENT_LENGTH") or 0)
-                if length < 0 or length > 16384:
+                maximum = 3_800_000 if request.path == '/v1/items/import-notebook' else 16384
+                if length < 0 or length > maximum:
                     raise RequestDataTooBig()
                 result = self.handler(request)
             except (RequestDataTooBig, ValueError):
