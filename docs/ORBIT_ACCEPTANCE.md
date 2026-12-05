@@ -120,3 +120,7 @@ The application release is [d7f79da453](https://github.com/medhanshxverma/orderf
 | portfolio | 99, 100, 100 | 100, 100, 100 | 0.00547, 0.00547, 0.00547 |
 
 [Desktop application](media/v03/orderflow-desktop.png) · [Mobile application](media/v03/orderflow-mobile.png) · [Live Theatre](media/v03/theatre-desktop.png) · [Portfolio card](media/v03/portfolio-card.png) · [Mobile portfolio card](media/v03/portfolio-mobile.png)
+
+## Independent production repeat
+
+Across six postpublication mobile Lighthouse trials per site, OrderFlow scored 88–100 for performance with zero layout shift in every trial. The portfolio scored 90–100 with cumulative layout shift at or below 0.00547. Both scored 100 for accessibility in all six trials. One earlier cold OrderFlow visit timed out on the first simulation step. The unchanged test passed on retry, and three fresh mobile sessions each advanced from step 200 to 201. The cause of the initial timeout remains undetermined. [Repeat measurements](https://github.com/medhanshxverma/orderflow/blob/main/docs/evidence/v03/production-repeat.json) · [Unchanged test retry](https://github.com/medhanshxverma/orderflow/actions/runs/47454375943/attempts/2) · [Cold-session diagnostics](https://github.com/medhanshxverma/orderflow/actions/runs/47454703234)

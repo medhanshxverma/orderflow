@@ -1,0 +1,66 @@
+{
+  "sites": [
+    {
+      "url": "https://medhanshxverma.github.io/orderflow/",
+      "status": 200,
+      "browser": "159.0.8154.6",
+      "interactions": "passed"
+    },
+    {
+      "url": "https://medhanshxverma.github.io/portfolio/",
+      "status": 200,
+      "browser": "159.0.8154.6",
+      "interactions": "passed"
+    }
+  ],
+  "errors": [],
+  "run": "https://github.com/medhanshxverma/orderflow/actions/runs/47454375943/attempts/2",
+  "lighthouse": {
+    "orderflow": [
+      {
+        "trial": 1,
+        "fetchTime": "2026-12-05T00:29:57.030Z",
+        "performance": 0.88,
+        "accessibility": 1,
+        "CLS": 0
+      },
+      {
+        "trial": 2,
+        "fetchTime": "2026-12-05T00:30:30.494Z",
+        "performance": 1,
+        "accessibility": 1,
+        "CLS": 0
+      },
+      {
+        "trial": 3,
+        "fetchTime": "2026-12-05T00:30:40.816Z",
+        "performance": 1,
+        "accessibility": 1,
+        "CLS": 0
+      }
+    ],
+    "portfolio": [
+      {
+        "trial": 1,
+        "fetchTime": "2026-12-05T00:30:08.141Z",
+        "performance": 0.9,
+        "accessibility": 1,
+        "CLS": 0.004873766673627665
+      },
+      {
+        "trial": 2,
+        "fetchTime": "2026-12-05T00:30:19.427Z",
+        "performance": 1,
+        "accessibility": 1,
+        "CLS": 0.005469545092397269
+      },
+      {
+        "trial": 3,
+        "fetchTime": "2026-12-05T00:30:51.053Z",
+        "performance": 1,
+        "accessibility": 1,
+        "CLS": 0.005469545092397269
+      }
+    ]
+  }
+}
