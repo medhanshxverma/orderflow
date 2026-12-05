@@ -1,0 +1,26 @@
+{
+  "version": "v0.3.0",
+  "taggedCommit": "d7f79da45355b5da9034f5bef122914a6e2f2472",
+  "verifiedPublicTree": "4bcf0dcd1ee17866872b9e2d9c433c4a07745b27",
+  "assets": 136,
+  "portfolioCommit": "eedc3db88f6a087f47bdae169b60d9b5ad013149",
+  "portfolioFilesChanged": [
+    "components/OrderFlowCard.module.css",
+    "components/OrderFlowCard.tsx"
+  ],
+  "verifiedPortfolioRoutes": [
+    "/portfolio/",
+    "/portfolio/projects/"
+  ],
+  "verifiedCardCopy": "Market Dynamics Edition \u00b7 V.03; three venues; 1,000,000 oracle commands",
+  "applicationDeployment": "47453427380",
+  "portfolioDeployment": "47454120884",
+  "pairedPerformanceRun": "47451491898",
+  "portfolioPrepublicationRun": "47450735814",
+  "postpublicationVerification": "47454703234",
+  "archiveChecksums": [
+    "28f38dd08b6201615f29f8505a9e5170f9e55b31fa7b8da9d976d4a1de3f85f1  orderflow-v0.3.0-source.zip",
+    "6f515beee0b9f86acec9301c7a75983462da0b149a551aa66f67474dfb2659d9  orderflow-v0.3.0-public.zip"
+  ],
+  "status": "verified"
+}

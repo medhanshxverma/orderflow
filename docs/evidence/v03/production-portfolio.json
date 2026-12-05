@@ -1,0 +1,115 @@
+{
+  "stage": "portfolio",
+  "run": "https://github.com/medhanshxverma/orderflow/actions/runs/47454703234",
+  "sites": [
+    {
+      "url": "https://medhanshxverma.github.io/orderflow/",
+      "status": 200,
+      "browser": "159.0.8154.6",
+      "interactions": "passed"
+    },
+    {
+      "url": "https://medhanshxverma.github.io/portfolio/",
+      "status": 200,
+      "browser": "159.0.8154.6",
+      "interactions": "passed"
+    }
+  ],
+  "errors": [],
+  "lighthouse": {
+    "orderflow": [
+      {
+        "trial": 1,
+        "url": "https://medhanshxverma.github.io/orderflow/",
+        "fetchTime": "2026-12-05T00:30:12.041Z",
+        "version": "13.7.0",
+        "performance": 1,
+        "accessibility": 1,
+        "metrics": {
+          "first-contentful-paint": 930,
+          "largest-contentful-paint": 930,
+          "total-blocking-time": 0,
+          "cumulative-layout-shift": 0,
+          "speed-index": 930
+        }
+      },
+      {
+        "trial": 2,
+        "url": "https://medhanshxverma.github.io/orderflow/",
+        "fetchTime": "2026-12-05T00:30:44.559Z",
+        "version": "13.7.0",
+        "performance": 1,
+        "accessibility": 1,
+        "metrics": {
+          "first-contentful-paint": 921.748,
+          "largest-contentful-paint": 921.748,
+          "total-blocking-time": 0,
+          "cumulative-layout-shift": 0,
+          "speed-index": 921.748
+        }
+      },
+      {
+        "trial": 3,
+        "url": "https://medhanshxverma.github.io/orderflow/",
+        "fetchTime": "2026-12-05T00:30:54.977Z",
+        "version": "13.7.0",
+        "performance": 1,
+        "accessibility": 1,
+        "metrics": {
+          "first-contentful-paint": 910.013,
+          "largest-contentful-paint": 910.013,
+          "total-blocking-time": 0,
+          "cumulative-layout-shift": 0,
+          "speed-index": 910.013
+        }
+      }
+    ],
+    "portfolio": [
+      {
+        "trial": 1,
+        "url": "https://medhanshxverma.github.io/portfolio/",
+        "fetchTime": "2026-12-05T00:30:22.584Z",
+        "version": "13.7.0",
+        "performance": 0.99,
+        "accessibility": 1,
+        "metrics": {
+          "first-contentful-paint": 1053.2530000000002,
+          "largest-contentful-paint": 1053.2530000000002,
+          "total-blocking-time": 107.5,
+          "cumulative-layout-shift": 0.005469545092397269,
+          "speed-index": 1053.2530000000002
+        }
+      },
+      {
+        "trial": 2,
+        "url": "https://medhanshxverma.github.io/portfolio/",
+        "fetchTime": "2026-12-05T00:30:33.639Z",
+        "version": "13.7.0",
+        "performance": 1,
+        "accessibility": 1,
+        "metrics": {
+          "first-contentful-paint": 1055.156,
+          "largest-contentful-paint": 1055.156,
+          "total-blocking-time": 58,
+          "cumulative-layout-shift": 0.005469545092397269,
+          "speed-index": 1055.156
+        }
+      },
+      {
+        "trial": 3,
+        "url": "https://medhanshxverma.github.io/portfolio/",
+        "fetchTime": "2026-12-05T00:31:05.370Z",
+        "version": "13.7.0",
+        "performance": 1,
+        "accessibility": 1,
+        "metrics": {
+          "first-contentful-paint": 1072.327,
+          "largest-contentful-paint": 1072.327,
+          "total-blocking-time": 43,
+          "cumulative-layout-shift": 0.005469545092397269,
+          "speed-index": 1072.327
+        }
+      }
+    ]
+  }
+}

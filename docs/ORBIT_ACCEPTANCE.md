@@ -1,6 +1,6 @@
 # OrderFlow v0.3.0 acceptance matrix
 
-Verified means a recorded, scoped test or experiment exercised the implementation. Implemented marks a delivered artifact or control without an independent acceptance measurement at that exact level. Partial and blocked identify the boundary and its cause. Publication evidence follows the release revision.
+Verified means a recorded, scoped test or experiment exercised the implementation. Implemented marks a delivered artifact or control without an independent acceptance measurement at that exact level. Partial and blocked identify the boundary and its cause. The final production verification follows the immutable v0.3.0 application release.
 
 | # | Requested deliverable | Status | Evidence and scope |
 |---:|---|---|---|
@@ -87,10 +87,10 @@ Verified means a recorded, scoped test or experiment exercised the implementatio
 | 81 | Repeated performance measurements | Verified | Alternating three-run-per-build matched Lighthouse on both sites, deferred-start probes, rendering trials and measurable heap. [Evidence](evidence/v03/) |
 | 82 | Accessibility evidence | Partial | Keyboard and touch flow tests and automated contrast/structure checks. Physical device and human screen-reader review require separate access. [Evidence](../tests/orbit-browser.mjs) |
 | 83 | Public deployment | Verified | The production browser exercised stepping, replay and the quantitative/engine studies. All 136 served assets matched their Git blobs. [Evidence](evidence/v03/) |
-| 84 | Updated portfolio card | Release gate | Narrow card patch on the existing portfolio. The prepublication build, regression and embedded fill checks passed. Production publication follows the verified release. [Evidence](../portfolio/orderflow-card.patch) |
-| 85 | Versioned source archive | Verified by release packaging | The release builder checks every ZIP member against Git, sets commit-time timestamps and computes SHA-256 for both downloads. [Evidence](https://github.com/medhanshxverma/orderflow/releases/tag/v0.3.0) |
-| 86 | Versioned public build archive | Verified by release packaging | The release builder checks every ZIP member against Git, sets commit-time timestamps and computes SHA-256 for both downloads. [Evidence](https://github.com/medhanshxverma/orderflow/releases/tag/v0.3.0) |
-| 87 | SHA-256 checksums | Verified by release packaging | The release builder checks every ZIP member against Git, sets commit-time timestamps and computes SHA-256 for both downloads. [Evidence](https://github.com/medhanshxverma/orderflow/releases/tag/v0.3.0) |
+| 84 | Updated portfolio card | Verified | Published after the application release. Only the OrderFlow TSX component and its scoped CSS changed. The live miniature filled 12 shares and reset on mobile; unrelated project routes remained present. [Evidence](../portfolio/orderflow-card.patch) |
+| 85 | Versioned source archive | Verified | The release builder checks every ZIP member against Git, sets commit-time timestamps and computes SHA-256 for both downloads. [Evidence](https://github.com/medhanshxverma/orderflow/releases/tag/v0.3.0) |
+| 86 | Versioned public build archive | Verified | The release builder checks every ZIP member against Git, sets commit-time timestamps and computes SHA-256 for both downloads. [Evidence](https://github.com/medhanshxverma/orderflow/releases/tag/v0.3.0) |
+| 87 | SHA-256 checksums | Verified | The release builder checks every ZIP member against Git, sets commit-time timestamps and computes SHA-256 for both downloads. [Evidence](https://github.com/medhanshxverma/orderflow/releases/tag/v0.3.0) |
 | 88 | Final feature acceptance matrix | Implemented | This matrix maps the ninety requested deliverables to evidence and scope. [Evidence](ORBIT_ACCEPTANCE.md) |
 | 89 | Reproduction and maintenance instructions | Implemented | Clean build, regeneration, research reproducibility, private setup and recovery procedures. [Evidence](ORBIT.md#reproduce) |
 | 90 | Explicit remaining limitations | Implemented | Explicit delivery boundaries are listed below. [Evidence](ORBIT_ACCEPTANCE.md#external-boundaries) |
@@ -107,3 +107,16 @@ Verified means a recorded, scoped test or experiment exercised the implementatio
 | Partial | Model generalization | Public tools are deterministic. The private language model selects verified research excerpts and can choose an irrelevant citation. |
 
 [Original v0.2 acceptance and preserved release evidence](../ACCEPTANCE.md) · [Case study and reproduction](ORBIT.md)
+
+## Final production verification
+
+The application release is [d7f79da453](https://github.com/medhanshxverma/orderflow/releases/tag/v0.3.0). The portfolio card is [eedc3db88f](https://github.com/medhanshxverma/portfolio/commit/eedc3db88f6a087f47bdae169b60d9b5ad013149). Its two-file diff preserves the introduction, résumé, writing, PitchVision, Faultline and The Playground. The verified public application tree contains 136 files. The tagged ZIPs were checked entry by entry and their downloaded SHA-256 values matched the local originals.
+
+[Application publication](https://github.com/medhanshxverma/orderflow/actions/runs/47453427380) · [Portfolio publication](https://github.com/medhanshxverma/portfolio/actions/runs/47454120884) · [Both live sites](https://github.com/medhanshxverma/orderflow/actions/runs/47454703234) · [Production scores](evidence/v03/production-portfolio.json) · [Deployed file digests](evidence/v03/served-files-portfolio.json)
+
+| Deployed site | Lighthouse performance, all three | Accessibility, all three | CLS, all three |
+|---|---|---|---|
+| orderflow | 100, 100, 100 | 100, 100, 100 | 0, 0, 0 |
+| portfolio | 99, 100, 100 | 100, 100, 100 | 0.00547, 0.00547, 0.00547 |
+
+[Desktop application](media/v03/orderflow-desktop.png) · [Mobile application](media/v03/orderflow-mobile.png) · [Live Theatre](media/v03/theatre-desktop.png) · [Portfolio card](media/v03/portfolio-card.png) · [Mobile portfolio card](media/v03/portfolio-mobile.png)

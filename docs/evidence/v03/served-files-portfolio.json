@@ -1,0 +1,708 @@
+{
+  "orderflowUrl": "https://medhanshxverma.github.io/orderflow/",
+  "testedGitRevision": "d7f79da45355b5da9034f5bef122914a6e2f2472",
+  "verifiedPublicAssets": 136,
+  "publicAssets": [
+    {
+      "path": "NOTICE.txt",
+      "bytes": 1668,
+      "sha256": "6bbeae7d1d8de265ac89eb1eda4c52e845fda11d16fc6915c70f9d3970b191d3"
+    },
+    {
+      "path": "analyst.js",
+      "bytes": 3954,
+      "sha256": "bf6160c1829a5e057aa388509ecdc21c46d34bbfa4f0431ec6966de6c0492039"
+    },
+    {
+      "path": "app.js",
+      "bytes": 20018,
+      "sha256": "35c0b6234a75418219335c6a9bed8384871968362e6e7230747b21097fc5b4d5"
+    },
+    {
+      "path": "assets/body-semibold.woff2",
+      "bytes": 14144,
+      "sha256": "6bb2b2645ba5eeaecf56322c543fa3a75b87b927977b9c03b1dabc4205089120"
+    },
+    {
+      "path": "assets/body.woff2",
+      "bytes": 14200,
+      "sha256": "4ab51eb2cd7305d177187908d6397474d4520663f6c6e572feb0a64f4fa80006"
+    },
+    {
+      "path": "assets/dm-sans-LICENSE.txt",
+      "bytes": 4502,
+      "sha256": "6fbd040a29c2037a765dfb9f2561e9965b5c95c6dcb5dce516089d63d5f17af7"
+    },
+    {
+      "path": "assets/figures/forecast.png",
+      "bytes": 35695,
+      "sha256": "2e6e598eaf62dfa8d57b757f081c08125757306b4422fdffcb7e7ebb57643c0f"
+    },
+    {
+      "path": "assets/figures/liquidity.png",
+      "bytes": 52001,
+      "sha256": "5adc4d555691a03fbcefae6f661309c7f57004ecfb688d8aa04102a008c58905"
+    },
+    {
+      "path": "assets/figures/matching.png",
+      "bytes": 47147,
+      "sha256": "b567d4b510f7a593cb9b86dbc3e4e9a77d81b4cf5fb6da2023af6774a794263b"
+    },
+    {
+      "path": "assets/figures/pricing.png",
+      "bytes": 44888,
+      "sha256": "be6890df48d7608c177136dce1eb415a59f52b412440dec08644231870a6dacf"
+    },
+    {
+      "path": "assets/figures/recovery.png",
+      "bytes": 45357,
+      "sha256": "98ab31199d77a6640747699abf528c40a9612b8746f0ce0499a2aa6d866099f3"
+    },
+    {
+      "path": "assets/figures/runtimes.png",
+      "bytes": 38881,
+      "sha256": "3154c7a2fab525232c263fd014548b461028b1d0063dec9bb3c574a25da5dcf9"
+    },
+    {
+      "path": "assets/figures/strategy.png",
+      "bytes": 53764,
+      "sha256": "0df333df35c288a40073412e9ee65538bf4e373df0a32b4061192b5e14cf73fb"
+    },
+    {
+      "path": "assets/ibm-plex-mono-LICENSE.txt",
+      "bytes": 5299,
+      "sha256": "23b0a9d0c6d3f140a0b77e483c5cfa6bba574325ef5cb189ed9f2fec4884533f"
+    },
+    {
+      "path": "assets/instrument-serif-LICENSE.txt",
+      "bytes": 4532,
+      "sha256": "b6106a757902d2d412e09d94dc4a226fe3da80485208a98003969f1b8b6b1d74"
+    },
+    {
+      "path": "assets/italic.woff2",
+      "bytes": 22128,
+      "sha256": "5a51946dfffa82972bc98745359c46761515641fda557c25116459a9f83da4a7"
+    },
+    {
+      "path": "assets/jetbrains-mono-latin-wght-normal.woff2",
+      "bytes": 40404,
+      "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+    },
+    {
+      "path": "assets/manrope-latin-wght-normal.woff2",
+      "bytes": 24836,
+      "sha256": "a30ddcd349703aff7464c34bef3fffdff405ee50c113440d7c8693c02d210972"
+    },
+    {
+      "path": "assets/mark-light.svg",
+      "bytes": 271,
+      "sha256": "d40c1711d2f0177de5a0846441b535532827b78739a679bec3803d05acbc77e6"
+    },
+    {
+      "path": "assets/mark.svg",
+      "bytes": 271,
+      "sha256": "a09707b14e95d29a1e653d2cf5aa2b440457b5b3d511e8395776a73c1efbe77b"
+    },
+    {
+      "path": "assets/matcher.wasm",
+      "bytes": 47995,
+      "sha256": "3e5dbb2b0e34cefba92347d5d8ecb06687a82b717a042ad3c16def08273d0b12"
+    },
+    {
+      "path": "assets/mono.woff2",
+      "bytes": 14708,
+      "sha256": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7"
+    },
+    {
+      "path": "assets/orbit-figures/acknowledgment.svg",
+      "bytes": 787,
+      "sha256": "5ac794c4b4cb1cd4174a4e00961e419c820563d6c331cc1b87a147d2b0eefcaa"
+    },
+    {
+      "path": "assets/orbit-figures/artificial-economy.svg",
+      "bytes": 94423,
+      "sha256": "f4f3cb6e38239eac719d9fa7009a85aa3f8a2fb139a3fd113abca0ecd9ae21bd"
+    },
+    {
+      "path": "assets/orbit-figures/execution.svg",
+      "bytes": 17227,
+      "sha256": "f3e728b6070d9d1e7bd978a823bae74b1354173541e9b509bfa202a76fa1ba21"
+    },
+    {
+      "path": "assets/orbit-figures/fragmented-market.svg",
+      "bytes": 95381,
+      "sha256": "37b4b70cb7b5fe5b42636c34139943c0b01029630dfcf391453b0d75053247fb"
+    },
+    {
+      "path": "assets/orbit-figures/liquidity.svg",
+      "bytes": 11893,
+      "sha256": "fe31caec0246a286de79afab38d3ad7eb71333bede4880830ad9bfebefcdd540"
+    },
+    {
+      "path": "assets/orbit-figures/market-event.svg",
+      "bytes": 20784,
+      "sha256": "cda5d0b558dae34e2a713367eefde9cd17aada5c8a737f92d5d0235865dcfe0d"
+    },
+    {
+      "path": "assets/orbit-figures/opening-cross.svg",
+      "bytes": 14702,
+      "sha256": "83842d2dff86b392606784df29dd833cd53de7e8afdaea7db4eb34eee3ebcb7d"
+    },
+    {
+      "path": "assets/orbit-figures/parallel.svg",
+      "bytes": 16226,
+      "sha256": "33094bb95f34e03c0b0ff8687be57a10dd9a2bf9c86e06434effe771d10e0b9e"
+    },
+    {
+      "path": "assets/orbit-figures/realism.svg",
+      "bytes": 11514,
+      "sha256": "36e1dd610aa09f0b7a71eb62dcfc080713ba67a290c6ede603d0688f3b7ccbde"
+    },
+    {
+      "path": "assets/orbit-figures/wire.svg",
+      "bytes": 635,
+      "sha256": "b22e9fb755b19ed819ad8b82a56ed45b38bb0b7f40a2a99a6e4be9a405742bdb"
+    },
+    {
+      "path": "assets/serif.woff2",
+      "bytes": 21032,
+      "sha256": "5eb09b5ac0e28b67c2f041c8ba6d244604ca0c0980d65912ab2d47fed84ddc31"
+    },
+    {
+      "path": "assets/social.png",
+      "bytes": 142070,
+      "sha256": "54f079a1b3625f973873112838e6d9d150d4ef91e6e094d31a1ac5b4e5c28c21"
+    },
+    {
+      "path": "assets/sora-latin-wght-normal.woff2",
+      "bytes": 33652,
+      "sha256": "fa26406eeda9a3c6ec3d9ea8813c3045d6dc755e30c716d5c094e8ef43be5a7f"
+    },
+    {
+      "path": "assets/trials.wasm",
+      "bytes": 48813,
+      "sha256": "6f07fb84cdde909853bb6af4b9f7bcdb98f219a1d598f8a3447ade4e40662b32"
+    },
+    {
+      "path": "data/benchmark.json",
+      "bytes": 38151,
+      "sha256": "297c5ba88a8782868c1dd4412c253b95dcc2287ebd085f1e518811e434fd00bf"
+    },
+    {
+      "path": "data/collateral.json",
+      "bytes": 7493,
+      "sha256": "7575d8ab4005154dcabd5ff12992657a7047df429d1ba464874926708e3b6b4c"
+    },
+    {
+      "path": "data/history.json",
+      "bytes": 36971,
+      "sha256": "a7cc67b9c143630bdf1f58f691c6f0ff7b2b2a9a4d9cdc817eaf019175bd2383"
+    },
+    {
+      "path": "data/institution.json",
+      "bytes": 5006,
+      "sha256": "92b82633ae7eaefdc558dc6ffe9f5e6f02cde361e3aac25dacd52728a8ea202a"
+    },
+    {
+      "path": "data/journal.json",
+      "bytes": 12419,
+      "sha256": "163fdd8648d2a23fa6c84de8b3fe6ae3265e5bed6d33b3fcd615da5184ef0455"
+    },
+    {
+      "path": "data/orbit-latency.csv",
+      "bytes": 42998,
+      "sha256": "202feb79800bca715623dd563282e5d3874370d3b9b4c3d1dd25245d542101e7"
+    },
+    {
+      "path": "data/orbit-preview.json",
+      "bytes": 83277,
+      "sha256": "022fb0e26e902ec19c58b02c59d756311fb5a3cc2e6d6c0e7978c19f72fb2a51"
+    },
+    {
+      "path": "data/orbit-protocol.json",
+      "bytes": 39762,
+      "sha256": "504d3b2bfb2a0c9821d1620a5e0473d5b574320631600172a0931dcd72f6cdb5"
+    },
+    {
+      "path": "data/orbit-reports.json",
+      "bytes": 6513,
+      "sha256": "cca7a7a8d547181bad526fa4b496d4b1d948b073636732d7b0838705196f945a"
+    },
+    {
+      "path": "data/orbit-research-arena.json",
+      "bytes": 47006,
+      "sha256": "364616f6ceda2a64333b3166357724f13cecd56b758274caef7b53eb5b419859"
+    },
+    {
+      "path": "data/orbit-research-arenaThin.json",
+      "bytes": 53000,
+      "sha256": "4fe397e34efc0bf621da89123d71e21b575f652dd709c11b71233d7e9268fc44"
+    },
+    {
+      "path": "data/orbit-research-fi.json",
+      "bytes": 1905,
+      "sha256": "17a057bd9b272396e907f32a7c36419227e4b92142c4520d0b414dc944c68ad7"
+    },
+    {
+      "path": "data/orbit-research-history.json",
+      "bytes": 8458,
+      "sha256": "6708028f0cdd524b5909424b3f6906668a59ea2ddfe069b11d41be615e026993"
+    },
+    {
+      "path": "data/orbit-research-matrix.json",
+      "bytes": 41184,
+      "sha256": "42f4e0de9fed0f8bb1a3447894d16b2192661d7bf2e57e35f572814f894aded1"
+    },
+    {
+      "path": "data/orbit-research-parallel.json",
+      "bytes": 14725,
+      "sha256": "4af66438d5d9ae4e37f67a70dd3cb1e80d64689b5fdcd4d6770199efe297220e"
+    },
+    {
+      "path": "data/orbit-research-realism.json",
+      "bytes": 6102,
+      "sha256": "61d8651bc3a8066aed79ee25f6d518e929d9f482cfa77535122bc656e4ff0233"
+    },
+    {
+      "path": "data/orbit-research-workbench.json",
+      "bytes": 2597,
+      "sha256": "edf29b3f113d025df7017616c1b9051ba94ebecab309642e0f71acb22abc3342"
+    },
+    {
+      "path": "data/performance.json",
+      "bytes": 17990,
+      "sha256": "a159476fbd69bef2cac751cd271da88ff63f37b4b0d3adff7758321a44665ce5"
+    },
+    {
+      "path": "data/runtimes.json",
+      "bytes": 2712,
+      "sha256": "03cfb4a915d42b2d45cc265764520ecf07528b34cd424c45ce1a2383d87da8d7"
+    },
+    {
+      "path": "desk-ledger.js",
+      "bytes": 6031,
+      "sha256": "1edbebc0b47d4a836dbbfc148ae90f7aa5b9ccada08c8c0af091aa785835c134"
+    },
+    {
+      "path": "desk-worker.js",
+      "bytes": 857,
+      "sha256": "57141c91df9a829e872d6d2b1a486b37405654771d45c02ebba7bb1686be29ed"
+    },
+    {
+      "path": "engine-api.js",
+      "bytes": 1202,
+      "sha256": "1ca32ef73c2a21c0dffe9791cde9e568252b57f616a1f5c46a80325d78e4837a"
+    },
+    {
+      "path": "exchange.js",
+      "bytes": 11282,
+      "sha256": "de2faacb1c653d124bd5fbfe37ddc35d5978bba16d50646dd24ee6cf16369f71"
+    },
+    {
+      "path": "floor-art.js",
+      "bytes": 4973,
+      "sha256": "15c92ccb6db9a485fea361826fd5a80866f42646f5b4c246d14d13f43a3c3688"
+    },
+    {
+      "path": "history-view.css",
+      "bytes": 2735,
+      "sha256": "6332312ef8a47ebc9261ede960d9b595ad1e5acc82d9fdc485e3a9979832e153"
+    },
+    {
+      "path": "history-view.js",
+      "bytes": 15165,
+      "sha256": "c0cef93ad9cc54749ffdbe543953c2a10db36fdd28ac612a6b9194dc661a8a68"
+    },
+    {
+      "path": "index.html",
+      "bytes": 36665,
+      "sha256": "98294db7b54be14f74e9eccc6c546628e230039b5cc9c81898a3df9059c6196b"
+    },
+    {
+      "path": "institution-view.css",
+      "bytes": 2901,
+      "sha256": "04902e49110e07042179813dd09a8f5197a95749a046f8857523c3e5a4c9ee86"
+    },
+    {
+      "path": "institution-view.js",
+      "bytes": 13201,
+      "sha256": "880db61b221d117a798f93e0df1ced6e480d09a8d298d7554193842cbd7eea40"
+    },
+    {
+      "path": "landing.js",
+      "bytes": 2729,
+      "sha256": "0b23a07a8a3ae9b98b529a9980c9400f0d84f04dba9bdaf41971bc18dccc1f17"
+    },
+    {
+      "path": "licenses/LICENSE-APACHE.txt",
+      "bytes": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "path": "licenses/LICENSE-MIT.txt",
+      "bytes": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "path": "licenses/LLVM.txt",
+      "bytes": 16703,
+      "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b"
+    },
+    {
+      "path": "licenses/OrderFlow-MIT.txt",
+      "bytes": 1079,
+      "sha256": "4f929502bc3c8385c94555672081c8214221b0d30262cf68d90fa473977c6ebb"
+    },
+    {
+      "path": "licenses/WASI-libc.txt",
+      "bytes": 910,
+      "sha256": "2711a8b5a5cdfef0e639f96c1aca12ae23d7d64a02d0507f1bdf14d2b27bbc3a"
+    },
+    {
+      "path": "licenses/fts-musl-fts-COPYING.txt",
+      "bytes": 1514,
+      "sha256": "55af87e4017668f54467a3380e7ebbac5e672d8c763bfe95e6fc882a6fdc4046"
+    },
+    {
+      "path": "licenses/jetbrains-mono-OFL.txt",
+      "bytes": 4524,
+      "sha256": "403581b69dac5cff4079205e01c6b467e56af449ecbd7247693ddb1baafa005b"
+    },
+    {
+      "path": "licenses/libc-bottom-half-cloudlibc-LICENSE.txt",
+      "bytes": 1292,
+      "sha256": "c8b789cf5a746611e6300a0cc7750dbf92b61912a709d04e639245f7290656d0"
+    },
+    {
+      "path": "licenses/libc-top-half-musl-COPYRIGHT.txt",
+      "bytes": 6196,
+      "sha256": "b870108ec5e7790e9f9919064f1b9421d62d5f9b0e6c230c6adf7ea2da62e97b"
+    },
+    {
+      "path": "licenses/manrope-OFL.txt",
+      "bytes": 4383,
+      "sha256": "d826ab6583b12c26807d8716a545bdbbb672df04f48608a364ba9efdbe501c30"
+    },
+    {
+      "path": "licenses/sora-OFL.txt",
+      "bytes": 4382,
+      "sha256": "1ec9623d38c445eb4dfe5fcc783e0f0ee728cc97ca157ce1f8cb2b3bf9d9b0d9"
+    },
+    {
+      "path": "mini.css",
+      "bytes": 1507,
+      "sha256": "82b7315cdf4af529acbcbf9456c6672bf10b8589997e7c4cf6776346509fc0db"
+    },
+    {
+      "path": "mini.html",
+      "bytes": 1497,
+      "sha256": "9eef6007bfe022babc72e25c8d2e688a266e3757004ce6c0f042da3768dcc42a"
+    },
+    {
+      "path": "mini.js",
+      "bytes": 2053,
+      "sha256": "cc3286098e3d29c2bf7da17d5e62c4bbe1d2c85e9815612fc01f7b93690e57b4"
+    },
+    {
+      "path": "orbit/analysis.mjs",
+      "bytes": 11065,
+      "sha256": "616eacf0d6f7557a956083cb40b50f9706321764c35b09e554393ae774fa1134"
+    },
+    {
+      "path": "orbit/analyst-view.mjs",
+      "bytes": 2926,
+      "sha256": "3b8da1ba48e058f278c07f79e1e9840a1318ab9d9d4fde22a28a81f6ac8d70de"
+    },
+    {
+      "path": "orbit/analyst.mjs",
+      "bytes": 7077,
+      "sha256": "45db22a48f7862ffc5231c82351cda840215d5810de708f8fb2cb85662890b0f"
+    },
+    {
+      "path": "orbit/badge.svg",
+      "bytes": 581,
+      "sha256": "b04b1405dc30949f8e2d11b80a9bc99135b1786013adf10ef6a34be3e414b83f"
+    },
+    {
+      "path": "orbit/commands.mjs",
+      "bytes": 1483,
+      "sha256": "25cb19bce4dfa3b94f4d1a442d83ddd89ee59650d4d312fe9823d1d770cf04a3"
+    },
+    {
+      "path": "orbit/exports.mjs",
+      "bytes": 3395,
+      "sha256": "61f91a7bc2ba456667ef8dde6c30704732afda0f82d777ce2e9c8cd31c9536da"
+    },
+    {
+      "path": "orbit/finance.mjs",
+      "bytes": 2938,
+      "sha256": "0f0f4f1e13ec05ab4e64cca0fe2895a00ec4b1deb6437b776f9b5186af6ced0b"
+    },
+    {
+      "path": "orbit/home.mjs",
+      "bytes": 4000,
+      "sha256": "2964b2b65f37237b6014ad30100cc41fb73b1b580950e7ad919c6e2bf89366f7"
+    },
+    {
+      "path": "orbit/kernel-rules.mjs",
+      "bytes": 7416,
+      "sha256": "87cf18247a29b50c90d2c90198a80aab64efde5aa4e2bafdba0b28bc5cc3ca5c"
+    },
+    {
+      "path": "orbit/kernel.mjs",
+      "bytes": 35939,
+      "sha256": "af7df1b54d2b99d3d782d674d391fcab53d400645fa7d410cfa2c36ef9d434fb"
+    },
+    {
+      "path": "orbit/notebook.mjs",
+      "bytes": 6432,
+      "sha256": "a46a45ce83d760dc59eb35e1b9e785f48f5e7d8f93a1a4fb91cb48c04b9c2828"
+    },
+    {
+      "path": "orbit/orbit.css",
+      "bytes": 13882,
+      "sha256": "318daf541be3df3665c541164ca2260bd9c994c0130fb87b9135665800a2399e"
+    },
+    {
+      "path": "orbit/protocol-view.mjs",
+      "bytes": 13810,
+      "sha256": "82fa748a189e771cb80b0ab0978f61491a422232a9e77ec3c9b8beaa3f69a04b"
+    },
+    {
+      "path": "orbit/protocol.css",
+      "bytes": 3026,
+      "sha256": "46a3bc1c47e784d9bceded1d01b48c48600e2a9c6d60c36b3a76cda06f996a5a"
+    },
+    {
+      "path": "orbit/reports.mjs",
+      "bytes": 624,
+      "sha256": "366d85c14fe3072f624e56af58b3df841d18db4cb86f5dbf627bb320d1cba39a"
+    },
+    {
+      "path": "orbit/research-dom.mjs",
+      "bytes": 6864,
+      "sha256": "185c0550a8bb69a226f204bb52b804b760b0bd56629fcdc606bd4ecd6cbe9e4f"
+    },
+    {
+      "path": "orbit/research-editors.mjs",
+      "bytes": 10409,
+      "sha256": "d55bf6dbb4f87e65d5242a49511de7daafad6064067cc3c0787664ce5ac3cb78"
+    },
+    {
+      "path": "orbit/research-feed.mjs",
+      "bytes": 2885,
+      "sha256": "c7181b3da7517088c7bc79a42cb0abe5d21cf2bb1216ed9bfbad3aee82adb925"
+    },
+    {
+      "path": "orbit/research-graph.mjs",
+      "bytes": 4626,
+      "sha256": "d4b842918ea1af85ad70bcdae89876a37a79d1cb62814dd4fdc4ddf41c19fe48"
+    },
+    {
+      "path": "orbit/research-metrics.mjs",
+      "bytes": 3080,
+      "sha256": "ae004953a674545986dd9dbb45018b20ae7cf57360191ed1fdb9f951f20d799b"
+    },
+    {
+      "path": "orbit/research-run.mjs",
+      "bytes": 7705,
+      "sha256": "1c89ac32036ac6db7dfe0fe721d401b5ef0dd53fe35c3c1163620263ef8389d4"
+    },
+    {
+      "path": "orbit/research-worker.mjs",
+      "bytes": 535,
+      "sha256": "bf99877b2b21c4eb1f2b0e7ed005a94caed6f14d40143d3f3c3394d13da76880"
+    },
+    {
+      "path": "orbit/research.css",
+      "bytes": 4338,
+      "sha256": "5981ee41eda39394edd83993b17ac1d72ea70cb1232eeb9da5fd43f02a530f9b"
+    },
+    {
+      "path": "orbit/research.mjs",
+      "bytes": 14035,
+      "sha256": "6e6a0ce6ec899f42a80d8098348932b2d2db362c863d6a1513748439fb7b57ca"
+    },
+    {
+      "path": "orbit/rewind.mjs",
+      "bytes": 680,
+      "sha256": "d3540ebf134ae598a18dbf8f9939b8ea5bf7c0943c98d3297a35cfbfa049715c"
+    },
+    {
+      "path": "orbit/scene.mjs",
+      "bytes": 6670,
+      "sha256": "fe49a59fb21c5b2a86973480707566e9940483bbb2172b10d49cc91ce130a8f7"
+    },
+    {
+      "path": "orbit/session.mjs",
+      "bytes": 2091,
+      "sha256": "932487b6f0cab362539ee69c5254e95569ee8ebc622663d5ca4a233f06839e3d"
+    },
+    {
+      "path": "orbit/worker.mjs",
+      "bytes": 2437,
+      "sha256": "44af597873c40f117189b42ca4dff07e8feca1df5d75ca274a62827e7bebe79e"
+    },
+    {
+      "path": "orbit/workspace.mjs",
+      "bytes": 19992,
+      "sha256": "7a09f85153cff50bf3b10c2702d9452d11e2781e67e2943fa12e981baa6386b8"
+    },
+    {
+      "path": "performance-view.css",
+      "bytes": 1967,
+      "sha256": "164697160c9664dfa516b8b0245cd04a2c5afb572864d8c6a0f7b2b22fdfac66"
+    },
+    {
+      "path": "performance-view.js",
+      "bytes": 9114,
+      "sha256": "edabbcb734b9215c5a5fb11ccf441cbb74da4d7d991d45d6548d57bef87d7208"
+    },
+    {
+      "path": "quant/equity-v02.json",
+      "bytes": 2641,
+      "sha256": "4211b3466e5defb0af5e20077acea0af65cd0813b21b1fbfde291c2230f78076"
+    },
+    {
+      "path": "quant/exchange-run.mjs",
+      "bytes": 2956,
+      "sha256": "2572d5327d960fad58fbfc6e370e53f808b52129a3870b91cdd3d32b82a88714"
+    },
+    {
+      "path": "quant/execution-v02.json",
+      "bytes": 15630,
+      "sha256": "97bfe08a14e3dc518b34f66e1cd04fc67cf66cb1cd6ed63d0496fce4ca7fa6b9"
+    },
+    {
+      "path": "quant/fi-study.json",
+      "bytes": 4666,
+      "sha256": "d93684487dd236bd51873e25ef38f15067c5a6095ba6462dba92222b7302b64f"
+    },
+    {
+      "path": "quant/fi-v02.json",
+      "bytes": 32525,
+      "sha256": "21b4ae26bf9bae7e4e978ebb54c01f2350f5449cbafa21ad2b4131892f119cd5"
+    },
+    {
+      "path": "quant/fx-intervals-v02.json",
+      "bytes": 1127,
+      "sha256": "959b73a17baec7bdfc69b90a89a80f7dbcde6efd42c1ce037efd82bf8c5b0cca"
+    },
+    {
+      "path": "quant/fx.json",
+      "bytes": 54619,
+      "sha256": "8b169f468bbb5af875552d8974823c24f9e72f6afa5614eef27fd6804978ca1e"
+    },
+    {
+      "path": "quant/gbp.json",
+      "bytes": 54695,
+      "sha256": "fe65e3c6e26f229780c8794063cec9f1926f7405a1c9840629ce46cd27fb43cc"
+    },
+    {
+      "path": "quant/index.js",
+      "bytes": 32967,
+      "sha256": "d72672eead981e83125bb82d0a7bb007adcb3d796d77a43b3eb62b2a0f7786be"
+    },
+    {
+      "path": "quant/multi-risk.mjs",
+      "bytes": 1987,
+      "sha256": "55763db21303ca3f55a7e3c3e1c7286815a241ab26d4dea3520f54e8d56463db"
+    },
+    {
+      "path": "quant/portfolio.mjs",
+      "bytes": 8701,
+      "sha256": "1c694564f7ac73c0c83c50c436f2886758c82a353beb9d5e7a76487986d08d5f"
+    },
+    {
+      "path": "quant/pricing.mjs",
+      "bytes": 7800,
+      "sha256": "57c907a57eb4634d4536457b7550f6b34e6c515c425432aa8fa624719559ceb2"
+    },
+    {
+      "path": "quant/quant.css",
+      "bytes": 3310,
+      "sha256": "c05dc7bed07701001243b0ae84629eb89e6f0faf8e098bfc8f35a44002331238"
+    },
+    {
+      "path": "quant/signals.json",
+      "bytes": 127112,
+      "sha256": "c76c730648957bd3360f25e4957c6817ca98fea57667b014b820812b4a9a3b6d"
+    },
+    {
+      "path": "quant/strategy-worker.js",
+      "bytes": 466,
+      "sha256": "b206b98e5b3c1bd011cefba1a42477cdf28c951a022c44fa52be1453fae9a0c5"
+    },
+    {
+      "path": "quant/studies.json",
+      "bytes": 90357,
+      "sha256": "0f1bba5161bfd8838b63a3504fc80b3a1d59fe57dc7080f892871fbacab54480"
+    },
+    {
+      "path": "quant/surface.mjs",
+      "bytes": 1023,
+      "sha256": "0112a4a184e2361a2674b20735c1eb455bada882aede49b582f4a1acc9706fc8"
+    },
+    {
+      "path": "quant/v02-view.js",
+      "bytes": 6852,
+      "sha256": "58254c67d7c4112d4f28c626b1ef0f1e9c59f176d23db9811d4a7f768ed40fea"
+    },
+    {
+      "path": "quant/verification.json",
+      "bytes": 4359,
+      "sha256": "3d0e9692d797ffa5e8ab78413bbee90b778dcc175ee4d70c4ddfe2feb4666b14"
+    },
+    {
+      "path": "research-view.js",
+      "bytes": 10757,
+      "sha256": "8b66059710af95b94068aa9e8a286ed05873440d92feb0ec73ff7fbac6b22a38"
+    },
+    {
+      "path": "session.js",
+      "bytes": 4291,
+      "sha256": "01194fbdfbc0ba6252c8527e51ee45c9ad73955b5801cddedd12d7f6e22aa547"
+    },
+    {
+      "path": "style.css",
+      "bytes": 11805,
+      "sha256": "3d0f3c031c05d407700e3f49c8e39f3c703d40753aae004900731cb8524970e5"
+    },
+    {
+      "path": "trial-worker.js",
+      "bytes": 1056,
+      "sha256": "d88d9e915947dbf0aa122dedba4a4f103bac5eb664e676d3000ffb865fa645dd"
+    },
+    {
+      "path": "ui.js",
+      "bytes": 966,
+      "sha256": "5aacbb1e764e4aa6dd6827944e1435ffebf812d833a48e8d2c6c9cd72c68d0f1"
+    },
+    {
+      "path": "worker.js",
+      "bytes": 2151,
+      "sha256": "f3ae25ed72b0f63874cbc1049dec4d8af6fc50404a191e80977caeec0c8f531d"
+    }
+  ],
+  "portfolio": [
+    {
+      "url": "https://medhanshxverma.github.io/portfolio/",
+      "orderflowLinks": 3,
+      "iframe": "https://medhanshxverma.github.io/orderflow/mini.html",
+      "existingProjectNames": [
+        "pitchvision",
+        "faultline",
+        "playground"
+      ]
+    },
+    {
+      "url": "https://medhanshxverma.github.io/portfolio/projects/",
+      "orderflowLinks": 3,
+      "iframe": "https://medhanshxverma.github.io/orderflow/mini.html",
+      "existingProjectNames": [
+        "pitchvision",
+        "faultline"
+      ]
+    }
+  ]
+}

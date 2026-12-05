@@ -2,7 +2,7 @@
 
 ## Version 0.3
 
-The Orbit release uses the original GitHub Pages site and the existing portfolio. Follow the [V3 release matrix](docs/ORBIT_ACCEPTANCE.md) and [maintenance runbook](docs/ORBIT.md#reproduce). The public demo is independent of the local broker, PostgreSQL, model server and historical archives. The sections below retain the scope and references of earlier releases.
+OrderFlow v0.3.0 is published. The live portfolio card is at revision `eedc3db88f`. The application and both portfolio routes passed the [production checks](docs/ORBIT_ACCEPTANCE.md#final-production-verification). Follow the [V3 release matrix](docs/ORBIT_ACCEPTANCE.md) and [maintenance runbook](docs/ORBIT.md#reproduce). The public demo is independent of the local broker, PostgreSQL, model server and historical archives. The sections below retain the scope and references of earlier releases.
 
 The working public application is on [GitHub Pages](https://medhanshxverma.github.io/orderflow/). The three editions have implementations and tested workflows. The feature-level scope of each release is set out in [ACCEPTANCE.md](ACCEPTANCE.md). Read [EVIDENCE.md](EVIDENCE.md) before repeating an expensive experiment.
 
