@@ -1,74 +1,182 @@
 [
   {
     "route": "theatre",
+    "theme": "dark",
     "violations": []
   },
   {
     "route": "orbit-floor",
+    "theme": "dark",
     "violations": []
   },
   {
     "route": "causal",
+    "theme": "dark",
     "violations": []
   },
   {
     "route": "pulse",
+    "theme": "dark",
     "violations": []
   },
   {
     "route": "sculpture",
+    "theme": "dark",
     "violations": []
   },
   {
     "route": "capital",
+    "theme": "dark",
     "violations": []
   },
   {
     "route": "time",
+    "theme": "dark",
     "violations": []
   },
   {
     "route": "atlas",
+    "theme": "dark",
     "violations": []
   },
   {
     "route": "parallel",
+    "theme": "dark",
     "violations": []
   },
   {
     "route": "matrix",
+    "theme": "dark",
     "violations": []
   },
   {
     "route": "arena",
+    "theme": "dark",
     "violations": []
   },
   {
     "route": "workbench",
+    "theme": "dark",
     "violations": []
   },
   {
     "route": "observatory",
+    "theme": "dark",
     "violations": []
   },
   {
     "route": "protocol",
+    "theme": "dark",
     "violations": []
   },
   {
     "route": "packets",
+    "theme": "dark",
     "violations": []
   },
   {
     "route": "latency",
+    "theme": "dark",
     "violations": []
   },
   {
     "route": "notebook",
+    "theme": "dark",
     "violations": []
   },
   {
     "route": "reports",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "theatre",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "orbit-floor",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "causal",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "pulse",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "sculpture",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "capital",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "time",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "atlas",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "parallel",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "matrix",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "arena",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "workbench",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "observatory",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "protocol",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "packets",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "latency",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "notebook",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "reports",
+    "theme": "light",
     "violations": []
   }
 ]

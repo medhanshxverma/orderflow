@@ -71,8 +71,8 @@
       "name": "http://127.0.0.1:8080/",
       "entryType": "navigation",
       "startTime": 0,
-      "duration": 81.19999999998254,
-      "navigationId": 9076,
+      "duration": 56.90000000002328,
+      "navigationId": 7316,
       "initiatorType": "navigation",
       "deliveryType": "",
       "nextHopProtocol": "http/1.0",
@@ -88,17 +88,17 @@
       "workerFinalSourceType": "",
       "redirectStart": 0,
       "redirectEnd": 0,
-      "fetchStart": 0.1999999999825377,
-      "domainLookupStart": 1.2999999999883585,
-      "domainLookupEnd": 1.2999999999883585,
-      "connectStart": 1.2999999999883585,
+      "fetchStart": 0.20000000001164153,
+      "domainLookupStart": 0.9000000000232831,
+      "domainLookupEnd": 0.9000000000232831,
+      "connectStart": 0.9000000000232831,
       "secureConnectionStart": 0,
-      "connectEnd": 1.6000000000058208,
-      "requestStart": 1.7999999999883585,
-      "responseStart": 14.299999999988358,
+      "connectEnd": 1.2000000000116415,
+      "requestStart": 1.3000000000174623,
+      "responseStart": 8.800000000017462,
       "firstInterimResponseStart": 0,
-      "finalResponseHeadersStart": 14.299999999988358,
-      "responseEnd": 15.699999999982538,
+      "finalResponseHeadersStart": 8.800000000017462,
+      "responseEnd": 9.300000000017462,
       "transferSize": 36965,
       "encodedBodySize": 36665,
       "decodedBodySize": 36665,
@@ -106,12 +106,12 @@
       "serverTiming": [],
       "unloadEventStart": 0,
       "unloadEventEnd": 0,
-      "domInteractive": 32.60000000000582,
-      "domContentLoadedEventStart": 78.69999999998254,
-      "domContentLoadedEventEnd": 79.39999999999418,
-      "domComplete": 81.10000000000582,
-      "loadEventStart": 81.19999999998254,
-      "loadEventEnd": 81.19999999998254,
+      "domInteractive": 22.800000000017462,
+      "domContentLoadedEventStart": 56.70000000001164,
+      "domContentLoadedEventEnd": 56.70000000001164,
+      "domComplete": 56.90000000002328,
+      "loadEventStart": 56.90000000002328,
+      "loadEventEnd": 56.90000000002328,
       "type": "navigate",
       "redirectCount": 0,
       "activationStart": 0,
@@ -126,57 +126,57 @@
       {
         "name": "/assets/sora-latin-wght-normal.woff2",
         "bytes": 33952,
-        "duration": 17
+        "duration": 1.6000000000058208
       },
       {
         "name": "/assets/manrope-latin-wght-normal.woff2",
         "bytes": 25136,
-        "duration": 16.39999999999418
+        "duration": 8.60000000000582
       },
       {
         "name": "/style.css",
-        "bytes": 12679,
-        "duration": 13.39999999999418
+        "bytes": 12105,
+        "duration": 7.2999999999883585
       },
       {
         "name": "/orbit/orbit.css",
-        "bytes": 13985,
-        "duration": 15.89999999999418
+        "bytes": 14182,
+        "duration": 8.39999999999418
       },
       {
         "name": "/assets/mark.svg",
         "bytes": 571,
-        "duration": 16.699999999982538
+        "duration": 9.10000000000582
       },
       {
         "name": "/app.js",
-        "bytes": 18647,
-        "duration": 15.89999999999418
+        "bytes": 20318,
+        "duration": 7
       },
       {
         "name": "/orbit/home.mjs",
         "bytes": 4300,
-        "duration": 3.7999999999883585
+        "duration": 2.3000000000174623
       },
       {
         "name": "/ui.js",
         "bytes": 1266,
-        "duration": 5.100000000005821
+        "duration": 3
       },
       {
         "name": "/session.js",
         "bytes": 4591,
-        "duration": 6.5
-      },
-      {
-        "name": "/orbit/scene.mjs",
-        "bytes": 6970,
-        "duration": 3.3000000000174623
+        "duration": 3.1000000000058208
       },
       {
         "name": "/assets/jetbrains-mono-latin-wght-normal.woff2",
         "bytes": 40704,
-        "duration": 18.39999999999418
+        "duration": 15.299999999988358
+      },
+      {
+        "name": "/orbit/scene.mjs",
+        "bytes": 6970,
+        "duration": 3
       }
     ]
   },
