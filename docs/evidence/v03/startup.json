@@ -1,0 +1,219 @@
+[
+  {
+    "edition": "previous",
+    "site": "orderflow",
+    "before": {
+      "workers": [],
+      "wasm": 0,
+      "resources": [
+        {
+          "path": "/orderflow/assets/serif.woff2",
+          "bytes": 21332,
+          "ms": 11.800000000017462
+        },
+        {
+          "path": "/orderflow/session.js",
+          "bytes": 4591,
+          "ms": 12.39999999999418
+        },
+        {
+          "path": "/orderflow/assets/italic.woff2",
+          "bytes": 22428,
+          "ms": 13.199999999982538
+        },
+        {
+          "path": "/orderflow/style.css",
+          "bytes": 12998,
+          "ms": 11.800000000017462
+        },
+        {
+          "path": "/orderflow/assets/mark.svg",
+          "bytes": 535,
+          "ms": 13.5
+        },
+        {
+          "path": "/orderflow/app.js",
+          "bytes": 15263,
+          "ms": 13.200000000011642
+        },
+        {
+          "path": "/orderflow/ui.js",
+          "bytes": 1266,
+          "ms": 2.6000000000058208
+        },
+        {
+          "path": "/orderflow/assets/body.woff2",
+          "bytes": 14500,
+          "ms": 36.60000000000582
+        },
+        {
+          "path": "/orderflow/assets/mono.woff2",
+          "bytes": 15008,
+          "ms": 28.5
+        },
+        {
+          "path": "/orderflow/assets/body-semibold.woff2",
+          "bytes": 14444,
+          "ms": 27.199999999982538
+        }
+      ],
+      "elapsedMs": 624
+    },
+    "firstFillMs": 79,
+    "workersAfter": 1,
+    "moduleCost": {
+      "bytes": 47995,
+      "compileMs": 0.7000000000116415,
+      "instantiateAndResetMs": 0.09999999997671694
+    }
+  },
+  {
+    "edition": "previous",
+    "site": "portfolio",
+    "before": {
+      "workers": [],
+      "wasm": 0,
+      "resources": [
+        {
+          "path": "/orderflow/mini.css",
+          "bytes": 1436,
+          "ms": 2.6000000000058208
+        },
+        {
+          "path": "/orderflow/mini.js",
+          "bytes": 2003,
+          "ms": 1.900000000023283
+        },
+        {
+          "path": "/orderflow/assets/serif.woff2",
+          "bytes": 21332,
+          "ms": 6.7000000000116415
+        },
+        {
+          "path": "/orderflow/assets/mono.woff2",
+          "bytes": 15008,
+          "ms": 6.199999999982538
+        }
+      ],
+      "elapsedMs": 780
+    },
+    "firstFillMs": 65,
+    "workersAfter": 1,
+    "moduleCost": {
+      "bytes": 47995,
+      "compileMs": 0.29999999998835847,
+      "instantiateAndResetMs": 0.20000000001164153
+    }
+  },
+  {
+    "edition": "orbit",
+    "site": "orderflow",
+    "before": {
+      "workers": [],
+      "wasm": 0,
+      "resources": [
+        {
+          "path": "/orderflow/assets/sora-latin-wght-normal.woff2",
+          "bytes": 33952,
+          "ms": 12
+        },
+        {
+          "path": "/orderflow/style.css",
+          "bytes": 12679,
+          "ms": 9.199999999982538
+        },
+        {
+          "path": "/orderflow/assets/manrope-latin-wght-normal.woff2",
+          "bytes": 25136,
+          "ms": 11.699999999982538
+        },
+        {
+          "path": "/orderflow/orbit/orbit.css",
+          "bytes": 13985,
+          "ms": 11.199999999982538
+        },
+        {
+          "path": "/orderflow/assets/mark.svg",
+          "bytes": 571,
+          "ms": 11.89999999999418
+        },
+        {
+          "path": "/orderflow/app.js",
+          "bytes": 18647,
+          "ms": 12.10000000000582
+        },
+        {
+          "path": "/orderflow/orbit/home.mjs",
+          "bytes": 4300,
+          "ms": 2.2999999999883585
+        },
+        {
+          "path": "/orderflow/ui.js",
+          "bytes": 1266,
+          "ms": 5.2000000000116415
+        },
+        {
+          "path": "/orderflow/session.js",
+          "bytes": 4591,
+          "ms": 6.2999999999883585
+        },
+        {
+          "path": "/orderflow/orbit/scene.mjs",
+          "bytes": 6970,
+          "ms": 3.2000000000116415
+        },
+        {
+          "path": "/orderflow/assets/jetbrains-mono-latin-wght-normal.woff2",
+          "bytes": 40704,
+          "ms": 16.79999999998836
+        }
+      ],
+      "elapsedMs": 584
+    },
+    "firstFillMs": 1187,
+    "workersAfter": 1,
+    "moduleCost": {
+      "bytes": 47995,
+      "compileMs": 0.39999999999417923,
+      "instantiateAndResetMs": 0.10000000000582077
+    }
+  },
+  {
+    "edition": "orbit",
+    "site": "portfolio",
+    "before": {
+      "workers": [],
+      "wasm": 0,
+      "resources": [
+        {
+          "path": "/orderflow/mini.css",
+          "bytes": 1807,
+          "ms": 2.099999999976717
+        },
+        {
+          "path": "/orderflow/mini.js",
+          "bytes": 2353,
+          "ms": 2.5
+        },
+        {
+          "path": "/orderflow/assets/sora-latin-wght-normal.woff2",
+          "bytes": 33952,
+          "ms": 7.599999999976717
+        },
+        {
+          "path": "/orderflow/assets/jetbrains-mono-latin-wght-normal.woff2",
+          "bytes": 40704,
+          "ms": 6.7000000000116415
+        }
+      ],
+      "elapsedMs": 764
+    },
+    "firstFillMs": 64,
+    "workersAfter": 1,
+    "moduleCost": {
+      "bytes": 47995,
+      "compileMs": 0.29999999998835847,
+      "instantiateAndResetMs": 0.20000000001164153
+    }
+  }
+]

@@ -1,5 +1,9 @@
 # OrderFlow · Behind every trade
 
+## Market Dynamics Edition
+
+[Read the V3 engineering case study](ORBIT.md) for the computational architecture, mode-specific interaction design, quantitative findings and reproduction steps.
+
 A queue of resting orders contains information that a line chart hides. At the same price, two traders can have different fill outcomes because one arrived first. OrderFlow makes that difference inspectable. Medhansh Verma specified an educational exchange where a visitor can place a hypothetical order, inspect its history, and replay the same commands in a native program. The project connects that experiment to historical reconstruction, quantitative evaluation and a private failure laboratory.
 
 ## From a ticket to an execution

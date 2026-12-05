@@ -1,5 +1,9 @@
 # Evidence register
 
+## Orbit evidence register
+
+[Kernel conservation and native parity](orbit/kernel-verification.json) · [Exhaustive auction comparison](orbit/auction-audit.json) · [Local timings](public/data/orbit-latency.csv) · [Checkpoints](protocols/checkpoint-results.json) · [Paired studies](orbit/research/README.md) · [Analyst evaluations](orbit/ANALYST.md) · [Browser and deployment records](docs/evidence/v03/)
+
 ## Version 0.2
 
 The [clean native, sanitizer, numerical, historical and WASM test run](docs/evidence/v02/clean-checks.txt) includes the original million-command oracle check, 80,000 new wide-domain cases, snapshot replay and the 510-frame parity corpus. [Writer-contention and failed-commit checks](docs/evidence/v02/writer-contention.txt) exercise both orderings of a cancel and replacement using real processes.

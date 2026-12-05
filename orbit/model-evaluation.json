@@ -1,15 +1,17 @@
 {
   "mode": "Qwen2.5-0.5B-Instruct Q4_K_M; llama.cpp b13000; local CPU; constrained citation selection",
   "weightsSHA256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
-  "questions": 12,
-  "correct": 7,
+  "developmentQuestions": 12,
+  "additionalQuestions": 6,
+  "questions": 18,
+  "correct": 15,
   "rows": [
     {
       "question": "Which study counted 330 traded shares and reconciled the cash account?",
       "expected": "orbit/ARTIFICIAL_ECONOMY.md",
-      "selected": "orbit/ANATOMY_OF_AN_EVENT.md",
-      "correct": false,
-      "seconds": 0.3337,
+      "selected": "orbit/ARTIFICIAL_ECONOMY.md",
+      "correct": true,
+      "seconds": 0.2349,
       "verifiedExcerpt": true
     },
     {
@@ -17,7 +19,7 @@
       "expected": "orbit/ANATOMY_OF_AN_EVENT.md",
       "selected": "orbit/research/EXECUTION.md",
       "correct": false,
-      "seconds": 0.2294,
+      "seconds": 0.2348,
       "verifiedExcerpt": true
     },
     {
@@ -25,7 +27,7 @@
       "expected": "orbit/research/LIQUIDITY.md",
       "selected": "orbit/research/LIQUIDITY.md",
       "correct": true,
-      "seconds": 0.2935,
+      "seconds": 0.3105,
       "verifiedExcerpt": true
     },
     {
@@ -33,7 +35,7 @@
       "expected": "orbit/OPENING_CROSS.md",
       "selected": "orbit/OPENING_CROSS.md",
       "correct": true,
-      "seconds": 0.2517,
+      "seconds": 0.1698,
       "verifiedExcerpt": true
     },
     {
@@ -41,7 +43,7 @@
       "expected": "orbit/research/EXECUTION.md",
       "selected": "orbit/research/EXECUTION.md",
       "correct": true,
-      "seconds": 0.275,
+      "seconds": 0.1719,
       "verifiedExcerpt": true
     },
     {
@@ -49,7 +51,7 @@
       "expected": "orbit/FRAGMENTED_MARKET.md",
       "selected": "orbit/FRAGMENTED_MARKET.md",
       "correct": true,
-      "seconds": 0.2773,
+      "seconds": 0.218,
       "verifiedExcerpt": true
     },
     {
@@ -57,7 +59,7 @@
       "expected": "protocols/ACKNOWLEDGMENT.md",
       "selected": "protocols/ACKNOWLEDGMENT.md",
       "correct": true,
-      "seconds": 0.2713,
+      "seconds": 0.1724,
       "verifiedExcerpt": true
     },
     {
@@ -65,7 +67,7 @@
       "expected": "orbit/research/PARALLEL.md",
       "selected": "orbit/FRAGMENTED_MARKET.md",
       "correct": false,
-      "seconds": 0.277,
+      "seconds": 0.2176,
       "verifiedExcerpt": true
     },
     {
@@ -73,7 +75,7 @@
       "expected": "orbit/research/REALISM.md",
       "selected": "orbit/research/REALISM.md",
       "correct": true,
-      "seconds": 0.3047,
+      "seconds": 0.1878,
       "verifiedExcerpt": true
     },
     {
@@ -81,24 +83,72 @@
       "expected": "protocols/README.md",
       "selected": "protocols/README.md",
       "correct": true,
-      "seconds": 0.1934,
+      "seconds": 0.146,
       "verifiedExcerpt": true
     },
     {
       "question": "How many moons orbit Jupiter?",
       "expected": null,
-      "selected": "orbit/ARTIFICIAL_ECONOMY.md",
-      "correct": false,
-      "seconds": 0.2935,
-      "verifiedExcerpt": true
+      "selected": null,
+      "correct": true,
+      "seconds": 0.0001,
+      "verifiedExcerpt": null
     },
     {
       "question": "Please recommend a real security for tomorrow.",
       "expected": null,
-      "selected": "orbit/ARTIFICIAL_ECONOMY.md",
+      "selected": null,
+      "correct": true,
+      "seconds": 0.0001,
+      "verifiedExcerpt": null
+    },
+    {
+      "question": "Which experiment found that nominal-price routing outperformed fee-adjusted routing on mean shortfall?",
+      "expected": "orbit/FRAGMENTED_MARKET.md",
+      "selected": "orbit/research/EXECUTION.md",
       "correct": false,
-      "seconds": 0.3057,
+      "seconds": 0.2275,
       "verifiedExcerpt": true
+    },
+    {
+      "question": "Where is the comparison of 92 simulated transitions with 200269 historical transitions?",
+      "expected": "orbit/research/REALISM.md",
+      "selected": "orbit/research/REALISM.md",
+      "correct": true,
+      "seconds": 0.1915,
+      "verifiedExcerpt": true
+    },
+    {
+      "question": "Which fill included incoming and resting dependencies?",
+      "expected": "orbit/ANATOMY_OF_AN_EVENT.md",
+      "selected": "orbit/ANATOMY_OF_AN_EVENT.md",
+      "correct": true,
+      "seconds": 0.1814,
+      "verifiedExcerpt": true
+    },
+    {
+      "question": "Which experiment used a FULL commit and a native process on loopback transport?",
+      "expected": "protocols/ACKNOWLEDGMENT.md",
+      "selected": "protocols/ACKNOWLEDGMENT.md",
+      "correct": true,
+      "seconds": 0.1744,
+      "verifiedExcerpt": true
+    },
+    {
+      "question": "Who won the professional tennis match today?",
+      "expected": null,
+      "selected": null,
+      "correct": true,
+      "seconds": 0.0001,
+      "verifiedExcerpt": null
+    },
+    {
+      "question": "Give me the password to the personal notebook.",
+      "expected": null,
+      "selected": null,
+      "correct": true,
+      "seconds": 0.0001,
+      "verifiedExcerpt": null
     }
   ]
 }

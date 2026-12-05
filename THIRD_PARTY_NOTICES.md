@@ -1,5 +1,9 @@
 # Third-party notices
 
+## Orbit fonts and sources
+
+The self-hosted variable Latin files for Sora, Manrope and JetBrains Mono come from the corresponding Fontsource 5.3.0 packages. Original copyright notices and SIL OFL 1.1 texts accompany each file. [Sora](public/licenses/sora-OFL.txt) · [Manrope](public/licenses/manrope-OFL.txt) · [JetBrains Mono](public/licenses/jetbrains-mono-OFL.txt). Scientific figures in the new journal are derived from the documented OrderFlow experiments. Third-party article texts, model weights and raw exchange feeds are excluded.
+
 OrderFlow original code is released under the MIT license. Source data, font programs, toolchains and separately installed dependencies retain their respective licenses.
 
 - Local Latin WOFF2 subsets of Instrument Serif, DM Sans and IBM Plex Mono were obtained from the Fontsource 5.3.0 packages. The accompanying SIL Open Font Licenses are included in [public/assets](public/assets).

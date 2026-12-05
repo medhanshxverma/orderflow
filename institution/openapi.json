@@ -144,7 +144,7 @@
         "type": "object",
         "properties": {
           "tool": {
-            "const": "inspect_recovery_event"
+            "enum": ["inspect_recovery_event", "inspect_orbit_report"]
           },
           "step": {
             "type": "integer",

@@ -1,5 +1,9 @@
 # Development history
 
+## v0.3.0 · Market Dynamics Edition
+
+Orbit introduces the shared market kernel, auction and routing mechanisms, interactive scientific workspaces, historical and simulation studies, local protocol experiments, per-owner notebook import and a bounded research Analyst. [Release scope](docs/ORBIT_ACCEPTANCE.md) · [Case study](docs/ORBIT.md)
+
 ## Version 0.2.0
 
 - Added continuous native execution with slot reuse, bounded command and terminal records, durable replay, snapshot backup and checked event sequencing. Kept the original guest interface and tagged baseline intact.

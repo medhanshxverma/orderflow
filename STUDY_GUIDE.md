@@ -1,5 +1,9 @@
 # Learning OrderFlow from the inside
 
+## Orbit learning sequence
+
+Start with the [scheduler, agent, auction and ledger assignments](orbit/KERNEL_EXERCISES.md), then the [wire, recovery and profiling laboratory](protocols/CURRICULUM.md). Continue with [six quantitative labs](orbit/research/CURRICULUM.md) and [the browser, renderer and reproducibility exercises](docs/ORBIT_STUDIO.md). Each track links a separate solution set. The exercises are an invitation for independent implementation.
+
 Medhansh, start with one trade you can predict by hand. Follow its data from the ticket to the maker, the ledger and the screen. Then study which claims survive a replay, a holdout day or a process failure. Each chapter ends with something you can build in a scratch directory. The checkpoints below are exercises, with completion left for you to record.
 
 Use the [matching contract](docs/MATCHING.md), [historical feed study](history/README.md), [quantitative studies](quant/RESEARCH.md) and [acceptance matrix](ACCEPTANCE.md) while tracing the code. Try each exercise before opening the [separate solutions](docs/SOLUTIONS.md). The [interview guide](docs/INTERVIEWS.md) uses the same examples.

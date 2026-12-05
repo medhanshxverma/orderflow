@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import assert from 'node:assert/strict';
-import {writeFileSync} from 'node:fs';
+import {readFileSync,writeFileSync} from 'node:fs';
 export async function orbitChecks(page,origin,out,deep){
  await page.goto(origin+'#theatre');await page.waitForFunction(()=>document.querySelector('#orbit-clock')?.textContent.includes('step'));
  await page.locator('[data-action=step]').click();await page.waitForFunction(()=>document.querySelector('#orbit-clock')?.textContent.includes('step 201'));
@@ -22,6 +22,12 @@ export async function orbitChecks(page,origin,out,deep){
   await page.goto(origin+'#notebook');await page.locator('#nb-create [name=question]').fill('Which orders filled?');await page.locator('#nb-create button').click();await page.getByText('Checkpoint saved.').waitFor();
   await page.locator('#nb-list summary').first().click();await page.locator('[data-do=Duplicate]').click();assert.equal(await page.locator('#nb-list > details').count(),2);
   await page.goto(origin+'#theatre');await page.locator('[data-action=exhibit]').click();await page.getByRole('button',{name:'Exit exhibition'}).click();
+  for(const kind of ['svg','png','json','csv','md']){
+   await page.locator('[data-opt=format]').selectOption(kind);
+   const [download]=await Promise.all([page.waitForEvent('download',{timeout:12000}),page.locator('[data-action=export]').click()]);
+   const body=readFileSync(await download.path());assert.ok(body.length>50);assert.ok(download.suggestedFilename().endsWith('.'+kind));
+   if(kind==='png')assert.equal(body.readUInt32BE(0),0x89504e47);if(kind==='svg')assert.match(body.toString(),/<metadata/);if(kind==='json')assert.ok(JSON.parse(body).configuration);
+  }
   const audits=[];for(const route of ['theatre','orbit-floor','causal','pulse','sculpture','capital','time','atlas','parallel','matrix','arena','workbench','observatory','protocol','packets','latency','notebook','reports']){
    await page.goto(origin+'#'+route);await page.waitForFunction(()=>document.querySelector('#orbit-content')?.textContent.trim().length>55);await page.waitForTimeout(100);
    const scan=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();audits.push({route,violations:scan.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))});writeFileSync(out+'/orbit-accessibility.json',JSON.stringify(audits,null,2));

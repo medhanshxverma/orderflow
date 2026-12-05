@@ -1,5 +1,9 @@
 # Feature acceptance matrix
 
+## Version 0.3 acceptance
+
+The [Orbit feature matrix](docs/ORBIT_ACCEPTANCE.md) covers all 90 requested deliverables, verification evidence and external boundaries. Earlier releases retain their original scope and measurements below.
+
 **Verified** means an implementation and a named check or measured artifact exist. **Partial** identifies a working subset and its boundary. **Blocked** identifies an external prerequisite. Rows describe the research release as tested on December 4, 2026. A successful build alone does not verify a research claim.
 
 ## Version 0.2 acceptance

@@ -20,7 +20,8 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
   if(name==='chromium'){
    report.timing=await page.evaluate(()=>({navigation:performance.getEntriesByType('navigation')[0].toJSON(),resources:performance.getEntriesByType('resource').map(r=>({name:new URL(r.name).pathname,bytes:r.transferSize,duration:r.duration}))}));
    async function audit(route){const data=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();report.accessibility.push({route,violations:data.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}))});}
-   await audit('overview-light');await page.click('#theme');await page.screenshot({path:out+'/desktop-dark.png'});await audit('overview-dark');await page.click('#theme');
+   await audit('overview-midnight');await page.screenshot({path:out+'/desktop-dark.png'});await page.click('#theme');await audit('overview-daylight');await page.click('#theme');
+   await page.setViewportSize({width:1200,height:700});await page.screenshot({path:out+'/orbit-social.png',clip:{x:0,y:0,width:1200,height:630}});
    for(const width of [320,390,768,1280,1440,1920]){
     await page.setViewportSize({width,height:870});if(width===390)await page.screenshot({path:out+'/mobile.png',fullPage:true});
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);if(overflow)report.overflows.push({route:'overview',width,elements:await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,16).map(e=>e.tagName+'.'+e.className))});

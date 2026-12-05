@@ -13,7 +13,7 @@ export async function exportView(type,v,svg){
  for(let i=0;i<a.length;i++){const css=getComputedStyle(a[i]);for(const key of ['fill','stroke','stroke-width','font-family','font-weight','font-size','text-anchor','paint-order','opacity','color'])b[i].style.setProperty(key,css.getPropertyValue(key));}
  copy.setAttribute('xmlns','http://www.w3.org/2000/svg');const box=svg.viewBox.baseVal;const width=box.width||680,height=box.height||420;
  copy.setAttribute('width',width);copy.setAttribute('height',height+36);copy.setAttribute('viewBox',[box.x,box.y,width,height+36].join(' '));
- const ns='http://www.w3.org/2000/svg',bg=document.createElementNS(ns,'rect');bg.setAttribute('width','100%');bg.setAttribute('height','100%');bg.setAttribute('fill',getComputedStyle(document.body).backgroundColor);copy.prepend(bg);
+ const ns='http://www.w3.org/2000/svg',bg=document.createElementNS(ns,'rect');bg.setAttribute('width','100%');bg.setAttribute('height','100%');bg.setAttribute('fill',getComputedStyle(document.body).backgroundColor);copy.prepend(bg);const metadata=document.createElementNS(ns,'metadata');metadata.textContent=JSON.stringify({...artifact,eventWindow:undefined});copy.prepend(metadata);
  const label=document.createElementNS(ns,'text');label.setAttribute('x','5');label.setAttribute('y',height+18);label.setAttribute('font-size','9');label.setAttribute('fill',getComputedStyle(document.body).color);label.textContent=caption;copy.append(label);
  const raw=new XMLSerializer().serializeToString(copy);
  if(type==='svg')return file(stem+'.svg',raw,'image/svg+xml');

@@ -81,9 +81,19 @@ def shortlist(question, records):
     ]
 
 
+def orbit_candidates(question, records):
+    """Gate open-domain questions before sending curated article excerpts to the optional CPU model."""
+    words = lambda text: {w[:6] for w in terms(text) if len(w) >= 4}
+    generic = words("orderflow orbit study studies report portfolio article which market what happens where simulation synthetic result source real please recommend security today tomorrow")
+    query = words(question) - generic
+    scored = [(len(query & (words(r["detail"] + " " + r["component"]) - generic)), i) for i, r in enumerate(records)]
+    picks = [records[i] for score, i in sorted(scored, key=lambda item: (-item[0], item[1])) if score >= 2]
+    return picks[:3]
+
+
 def model_selection(model, question, records, provider="ollama"):
     """Only a local model's verified ID is used to retrieve the final excerpt."""
-    records = shortlist(question, records)
+    records = orbit_candidates(question, records) if records and records[0]["id"].endswith(".md") else shortlist(question, records)
     if not records:
         raise ValueError("No relevant evidence.")
     native = provider == "llama.cpp"

@@ -1,5 +1,14 @@
 # Interview preparation
 
+## Market Dynamics Edition
+
+1. Trace both dependencies of a fill and explain the difference between execution time and participant observation time. [Worked trace](../orbit/ANATOMY_OF_AN_EVENT.md)
+2. Show how an iceberg and simultaneous venue orders affect self-match admission and reservations. [Kernel exercises](../orbit/KERNEL_EXERCISES.md)
+3. Defend the price tie-break from a small exhaustive auction example. [Auction oracle](../orbit/OPENING_CROSS.md)
+4. Explain why lower shortfall or similar quote persistence can still be discouraging. [Execution study](../orbit/research/EXECUTION.md) · [Realism](../orbit/research/REALISM.md)
+5. Draw the durability boundary at a lost acknowledgment. [Recovery report](../protocols/CHECKPOINTS.md)
+6. Contrast a correct numerical adapter with an incorrect but genuine model citation. [Evaluation](../orbit/ANALYST.md)
+
 Start each practice answer with the mechanism. Draw a concrete example, identify the invariant, name an executed check and explain the limit of the evidence. The prompts below increase in difficulty within each role. They are technical rehearsals for Medhansh; the [case study](CASE_STUDY.md) records ownership and experiment provenance.
 
 ## Quantitative developer

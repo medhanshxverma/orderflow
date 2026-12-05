@@ -1,5 +1,9 @@
 # Engineering decisions
 
+## Orbit architecture
+
+Use the same JavaScript scheduler and rule implementations on browser and headless hosts, with one independent C++ matching engine per venue. A full-state checkpoint is validated by deterministic input replay before publication in the worker. Render a genuine static opening, load simulation on interaction, and keep local protocol recordings separate from simulated time. [Rationale](docs/ORBIT.md)
+
 1. **One C++ matcher in both runtimes.** WASI SDK 34 builds a small C++ reactor. The browser grants no filesystem, clock or network import to matching. The ABI accepts BigInt IDs and returns decimal-string IDs in structured JSON. A worker keeps matching and replay independent of the render thread.
 2. **An independent correctness oracle.** The oracle selects the next execution by scanning all records. The list and contiguous-link engines share venue rules but use different FIFO indexes. Compare all three after every randomized command. See [the contract](docs/MATCHING.md).
 3. **Bounded deterministic sessions.** Terminal identities and retry receipts live until session reset. Snapshot/restore stores the full command prefix, including rejected instructions. This preserves hidden state at the cost of O(commands) recovery. Verified local cluster journals add durable receipts.

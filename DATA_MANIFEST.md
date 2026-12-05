@@ -1,5 +1,9 @@
 # Data provenance and distribution
 
+## Market Dynamics Edition
+
+Orbit recordings come from the original synthetic kernel, the local loopback gateway or explicitly labeled historical aggregates. The four additional Nasdaq prefix summaries contain counts and integrity results. No source order records are distributed. FI-2010 retains the original creators and CC BY 4.0 attribution. [Source rights and input hashes](orbit/research/sources.json) · [Research manifest](orbit/research/README.md) · [Recorded protocol timings](public/data/orbit-protocol.json)
+
 | Source | Access, transformation and public scope |
 |---|---|
 | OFX | Original integer-price synthetic exchange instrument. Initial resting orders are seeded by session.js; all subsequent public queue blocks and fills derive from engine events. |

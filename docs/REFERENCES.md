@@ -1,5 +1,11 @@
 # Technical reading library
 
+## Orbit sources
+
+Byrd, Hybinette and Balch (2019) describe asynchronous, message-based agent simulation with configurable latency. Tesfatsion describes agent-based computational economics. Both informed the modelling questions; the OrderFlow kernel is an original bounded implementation. [ABIDES authors’ paper](https://arxiv.org/abs/1904.12066) · [Tesfatsion’s ACE resource](https://faculty.sites.iastate.edu/tesfatsi/archive/tesfatsi/ace.htm)
+
+The wire studies document the exact FIX, OUCH and ITCH profile and their sources. Venue rules, data reuse and execution policies have separate source ledgers. Refer to the original publications for license and distribution terms. [Protocol sources](../protocols/README.md) · [Auction methodology](../orbit/OPENING_CROSS.md) · [Historical sources](../orbit/research/sources.json) · [OrderFlow font licenses](../public/licenses/) · [Web Worker APIs](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers)
+
 | Topic | Primary source and connection to this project |
 |---|---|
 | Venue rules | Nasdaq Equity 4 describes exchange order types and book processing. OrderFlow's own contract specifies its simplified venue. [Nasdaq Equity 4](https://listingcenter.nasdaq.com/rulebook/nasdaq/rules/Nasdaq%20Equity%204) |

@@ -1,14 +1,14 @@
 # orderflow.
 
-**Behind every trade.** An interactive electronic exchange and quantitative research laboratory directed by Medhansh Verma.
+**Everything is connected.** OrderFlow is an interactive universe of electronic markets, directed by Medhansh Verma. The Orbit edition lets visitors inspect a participant, follow the events behind a fill, rewind a session, and compare controlled experiments.
 
-[Enter the public exchange](https://medhanshxverma.github.io/orderflow/#exchange) · [Explore the research](https://medhanshxverma.github.io/orderflow/#journal) · [Engineering case study](docs/CASE_STUDY.md) · [Acceptance matrix](ACCEPTANCE.md)
+[Open Market Theatre](https://medhanshxverma.github.io/orderflow/#theatre) · [Investigate a fill](https://medhanshxverma.github.io/orderflow/#causal) · [Compare execution policies](https://medhanshxverma.github.io/orderflow/#arena) · [Research reports](https://medhanshxverma.github.io/orderflow/#reports)
 
-[Version 0.2 engineering and research results](ACCEPTANCE.md#version-02-acceptance) · [Continuous native matching](docs/CONTINUOUS.md) · [Four-day FI-2010 study](quant/v02/REPORT.md)
+![Orbit homepage with an inspectable, paused synthetic market](docs/media/v03/overview.png)
 
-![The OrderFlow homepage with a live, inspectable synthetic bid and ask queue](docs/media/v02/orderflow-desktop.png)
+**Try a reproducible interaction.** From the homepage, enter Market Theatre and step once. Open Matching Floor, select LUX, choose a market buy of four shares, review and confirm. Inspect the execution in Causal Lens. Open Time Machine to save a checkpoint, fork the session or rewind. Prices are integer ten-thousandths of a dollar and the clock is simulated milliseconds.
 
-**Try it in 30 seconds.** On the homepage, buy 12 synthetic shares. Enter the exchange and select a queue block to see its order history. Fork the book before a larger market buy, compare its fills and depth, and restore the original. The C++20 matching algorithm executes in a Web Worker using WebAssembly.
+The original C++20 matcher runs in WebAssembly. A deterministic worker coordinates delayed feeds, auctions, three venues, participant accounts and fees. Historical studies retain their original splits and negative results. The private protocol study measured 500 durable loopback acknowledgments. [Engineering case study and reproduction](docs/ORBIT.md) · [V3 acceptance matrix](docs/ORBIT_ACCEPTANCE.md) · [Developer curriculum](STUDY_GUIDE.md) · [Limitations](docs/ORBIT_ACCEPTANCE.md#external-boundaries)
 
 ## Original release measurements
 
