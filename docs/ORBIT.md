@@ -60,3 +60,7 @@ Run `node orbit/headless.mjs --steps 200 --snapshot snapshot.json` to capture a 
 ## Research and operational boundaries
 
 The synthetic risk checks and execution policies are intentionally bounded. The public app has no broker transport or provider secrets. A real broker session requires separate private credentials. Multi-host failover, certified exchange protocol conformity, full-day verification of the four additional Nasdaq prefixes, calibrated options quotes, a physical-device accessibility assessment and general-purpose model reasoning are outside the evidence. Guest notes need browser-local storage or export. Private research imports remain opt-in, owner scoped and size limited. [Acceptance matrix](ORBIT_ACCEPTANCE.md)
+
+## Package a release
+
+Run `python3 scripts/package-release.py --revision v0.3.0 --version v0.3.0 --out build/release`. The script checks every member against its Git blob and emits the source ZIP, self-contained public ZIP and SHA256SUMS.txt. Serve the contents of the extracted public directory over HTTP. Running the files directly from a filesystem URL lacks the worker and fetch origin required by the application.

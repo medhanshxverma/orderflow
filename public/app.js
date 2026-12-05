@@ -130,6 +130,10 @@ async function render(){
         const links={strategy:['workbench','arena'],quant:['observatory','workbench'],derivatives:['notebook','reports'],risk:['capital','scenarios'],trading:['orbit-floor','capital'],network:['protocol','packets'],journal:['reports','notebook'],engine:['latency','protocol'],replay:['observatory','sculpture']}[r];
         const nav=document.createElement('nav');nav.className='orb-subnav';nav.setAttribute('aria-label','Related Orbit workspaces');nav.innerHTML=links.map(k=>'<a href="#'+k+'">'+library[k]+' ↗</a>').join('');main.querySelector('h1')?.parentElement?.after(nav);
     }
+    if(r==='network'){
+        const section=document.createElement('details'),summary=document.createElement('summary'),body=document.createElement('div');section.className='orbit-finance';summary.textContent='Trace cross-instrument reservations during a local partition';section.append(summary,body);main.append(section);
+        section.ontoggle=async()=>{if(section.open&&!body.childElementCount){const m=await import('./orbit/protocol-view.mjs');if(section.isConnected)await m.renderProtocol(body,'network');}};
+    }
     if(['risk','trading','strategy','quant'].includes(r)){const m=await import('./orbit/finance.mjs');if(version===serial)m.financePanel(main,r);}
     if(r==='exchange'||r==='workspace')await (await floor()).ready();
 }

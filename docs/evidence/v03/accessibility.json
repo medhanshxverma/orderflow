@@ -1,0 +1,74 @@
+[
+  {
+    "route": "theatre",
+    "violations": []
+  },
+  {
+    "route": "orbit-floor",
+    "violations": []
+  },
+  {
+    "route": "causal",
+    "violations": []
+  },
+  {
+    "route": "pulse",
+    "violations": []
+  },
+  {
+    "route": "sculpture",
+    "violations": []
+  },
+  {
+    "route": "capital",
+    "violations": []
+  },
+  {
+    "route": "time",
+    "violations": []
+  },
+  {
+    "route": "atlas",
+    "violations": []
+  },
+  {
+    "route": "parallel",
+    "violations": []
+  },
+  {
+    "route": "matrix",
+    "violations": []
+  },
+  {
+    "route": "arena",
+    "violations": []
+  },
+  {
+    "route": "workbench",
+    "violations": []
+  },
+  {
+    "route": "observatory",
+    "violations": []
+  },
+  {
+    "route": "protocol",
+    "violations": []
+  },
+  {
+    "route": "packets",
+    "violations": []
+  },
+  {
+    "route": "latency",
+    "violations": []
+  },
+  {
+    "route": "notebook",
+    "violations": []
+  },
+  {
+    "route": "reports",
+    "violations": []
+  }
+]

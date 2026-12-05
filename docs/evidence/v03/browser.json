@@ -1,0 +1,247 @@
+{
+  "runs": [
+    {
+      "browser": "chromium",
+      "version": "159.0.8154.6",
+      "status": "passed"
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "status": "passed"
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "status": "passed"
+    }
+  ],
+  "accessibility": [
+    {
+      "route": "overview-midnight",
+      "violations": []
+    },
+    {
+      "route": "overview-daylight",
+      "violations": []
+    },
+    {
+      "route": "quant",
+      "violations": []
+    },
+    {
+      "route": "strategy",
+      "violations": []
+    },
+    {
+      "route": "derivatives",
+      "violations": []
+    },
+    {
+      "route": "risk",
+      "violations": []
+    },
+    {
+      "route": "trading",
+      "violations": []
+    },
+    {
+      "route": "network",
+      "violations": []
+    },
+    {
+      "route": "engine",
+      "violations": []
+    },
+    {
+      "route": "journal",
+      "violations": []
+    },
+    {
+      "route": "settings",
+      "violations": []
+    },
+    {
+      "route": "about",
+      "violations": []
+    }
+  ],
+  "timing": {
+    "navigation": {
+      "name": "http://127.0.0.1:8080/",
+      "entryType": "navigation",
+      "startTime": 0,
+      "duration": 81.19999999998254,
+      "navigationId": 9076,
+      "initiatorType": "navigation",
+      "deliveryType": "",
+      "nextHopProtocol": "http/1.0",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/html",
+      "contentEncoding": "",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedRouterSource": "",
+      "workerFinalRouterSource": "",
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 0.1999999999825377,
+      "domainLookupStart": 1.2999999999883585,
+      "domainLookupEnd": 1.2999999999883585,
+      "connectStart": 1.2999999999883585,
+      "secureConnectionStart": 0,
+      "connectEnd": 1.6000000000058208,
+      "requestStart": 1.7999999999883585,
+      "responseStart": 14.299999999988358,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 14.299999999988358,
+      "responseEnd": 15.699999999982538,
+      "transferSize": 36965,
+      "encodedBodySize": 36665,
+      "decodedBodySize": 36665,
+      "responseStatus": 200,
+      "serverTiming": [],
+      "unloadEventStart": 0,
+      "unloadEventEnd": 0,
+      "domInteractive": 32.60000000000582,
+      "domContentLoadedEventStart": 78.69999999998254,
+      "domContentLoadedEventEnd": 79.39999999999418,
+      "domComplete": 81.10000000000582,
+      "loadEventStart": 81.19999999998254,
+      "loadEventEnd": 81.19999999998254,
+      "type": "navigate",
+      "redirectCount": 0,
+      "activationStart": 0,
+      "criticalCHRestart": 0,
+      "notRestoredReasons": null,
+      "confidence": {
+        "randomizedTriggerRate": 0.4994798,
+        "value": "high"
+      }
+    },
+    "resources": [
+      {
+        "name": "/assets/sora-latin-wght-normal.woff2",
+        "bytes": 33952,
+        "duration": 17
+      },
+      {
+        "name": "/assets/manrope-latin-wght-normal.woff2",
+        "bytes": 25136,
+        "duration": 16.39999999999418
+      },
+      {
+        "name": "/style.css",
+        "bytes": 12679,
+        "duration": 13.39999999999418
+      },
+      {
+        "name": "/orbit/orbit.css",
+        "bytes": 13985,
+        "duration": 15.89999999999418
+      },
+      {
+        "name": "/assets/mark.svg",
+        "bytes": 571,
+        "duration": 16.699999999982538
+      },
+      {
+        "name": "/app.js",
+        "bytes": 18647,
+        "duration": 15.89999999999418
+      },
+      {
+        "name": "/orbit/home.mjs",
+        "bytes": 4300,
+        "duration": 3.7999999999883585
+      },
+      {
+        "name": "/ui.js",
+        "bytes": 1266,
+        "duration": 5.100000000005821
+      },
+      {
+        "name": "/session.js",
+        "bytes": 4591,
+        "duration": 6.5
+      },
+      {
+        "name": "/orbit/scene.mjs",
+        "bytes": 6970,
+        "duration": 3.3000000000174623
+      },
+      {
+        "name": "/assets/jetbrains-mono-latin-wght-normal.woff2",
+        "bytes": 40704,
+        "duration": 18.39999999999418
+      }
+    ]
+  },
+  "viewports": [
+    {
+      "theme": "dark",
+      "width": 320,
+      "actual": 320
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "actual": 390
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "actual": 768
+    },
+    {
+      "theme": "dark",
+      "width": 1280,
+      "actual": 1280
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "actual": 1440
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "actual": 1920
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "actual": 320
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "actual": 390
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "actual": 768
+    },
+    {
+      "theme": "light",
+      "width": 1280,
+      "actual": 1280
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "actual": 1440
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "actual": 1920
+    }
+  ],
+  "overflows": [],
+  "errors": []
+}

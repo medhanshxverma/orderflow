@@ -15,7 +15,7 @@
 .qstudio select,.qstudio input[type=number]{background:transparent;border:1px solid currentColor;border-radius:3px;padding:.5rem .6rem;min-height:2.65rem}
 .qstudio input[type=number]{width:8rem}
 .qstudio input[type=range]{accent-color:#9c7143;width:9rem}
-.qstudio select option{color:#203c30;background:#f1eee5}
+.qstudio select option{color:var(--ink);background:var(--surface)}
 .qstudio .qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:2rem}
 .qstudio .qmetrics{display:flex;flex-wrap:wrap;gap:.85rem 2.2rem;padding:.8rem 0 1.3rem}
 .qstudio .qmetrics div{display:grid;gap:.35rem}

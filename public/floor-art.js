@@ -10,7 +10,7 @@ export function drawing(book,inspect,aggregate=false,recent=[]){
     const points=a=>a.map(p=>p.join(',')).join(' ');
     const poly=(parent,a,fill,more={})=>parent.append(node('polygon',{points:points(a),fill,...more}));
     function line(a,b,attrs={}){svg.append(node('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'var(--grid)','stroke-width':'.8',...attrs}));}
-    function label(x,y,s,attrs={}){svg.append(node('text',{x,y,fill:'var(--muted)','font-family':'Plex,monospace','font-size':11,...attrs},s));}
+    function label(x,y,s,attrs={}){svg.append(node('text',{x,y,fill:'var(--muted)','font-family':'JetBrains Mono,monospace','font-size':11,...attrs},s));}
     for(let y=0;y<=160;y+=10)line(point(0,y),point(459,y),{opacity:y%40===0?'1':'.58'});
     for(let x=0;x<=456;x+=12)line(point(x,0),point(x,160),{opacity:x%48===0?'1':'.55'});
     line(point(232,-20),point(232,184),{stroke:'var(--brass)','stroke-width':1.2,'stroke-dasharray':'4 4'});

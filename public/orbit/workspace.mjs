@@ -6,7 +6,7 @@ import {scenarios} from './kernel-rules.mjs';
 import {exportView,file} from './exports.mjs';
 import {notebook,saveEvidence} from './notebook.mjs';
 const saved='orderflow.orbit.layout',prefs=()=>{try{return JSON.parse(localStorage.getItem(saved))||{};}catch{return {};}};
-let following=false,knownStep=0,unsub,teardown,gen=0,checkpoint,fullEvents=[],eventKey='',depth={},options={},windowIndex,latestRoute;
+let following=false,knownStep=0,unsub,teardown,gen=0,checkpoint,fullEvents=[],eventKey='',eventView=null,depth={},options={},windowIndex,latestRoute;
 const externalResearch=['parallel','matrix','arena','workbench','observatory'],protocol=['protocol','latency','packets'];
 const info={theatre:'Inspect a participant, venue, or recorded message. The simulation starts paused.',causal:'Follow the dependencies that produced a recorded event.',pulse:'Read event activity and published book observations on the same clock.',sculpture:'Inspect how displayed liquidity changes through price and time.',capital:'Inspect cash, inventory and transfers in the simulated economy.',time:'Capture the scheduler, pending messages, random streams and all three venue books.',atlas:'Compare the three venues available to the simulated router.','orbit-floor':'Submit a human instruction and follow it through the same gateway as the agents.',scenarios:'Start a reproducible session with a specified intervention.',reports:'Read the evidence and reproduce the experiment.'};
 export function leave(){gen++;stop();unsub?.();unsub=null;if(typeof teardown==='function')teardown();teardown=null;document.body.classList.remove('exhibit');}
@@ -20,7 +20,7 @@ export async function home(root){
 const api={open,view:()=>active(),checkpoint:()=>execute('snapshot'),restore:s=>execute('restore',{snapshot:s}),saveEvidence};
 async function all(v){
  const key=v.sessionId+'|'+v.branchId+'|'+v.steps+'|'+v.eventCount;
- if(key!==eventKey){const d=await execute('ledger');fullEvents=d.events;eventKey=key;}return fullEvents;
+ if(v!==eventView){const d=await execute('ledger');fullEvents=d.events;eventView=v;eventKey=key;}return fullEvents;
 }
 function theatre(v){
  const category=v.participants.find(p=>p.id===c.participant)?.role??'';
@@ -44,6 +44,7 @@ export async function workspace(root,route){
  if(route==='causal'&&query.has('event'))Object.assign(c,{event:query.get('event'),order:''});
  root.innerHTML='<div class="orbit-shell"><div class="orbit-top"><a href="#overview">← Overview</a><div class="orbit-tools">'+select('Layout','preset',['Explorer','Trader','Researcher'],p.preset??'Explorer')+'<button data-action="layout">Reset layout</button><button data-action="inspector">Inspector</button><button data-action="exhibit">Exhibition</button></div></div><div class="workspace-panes '+(p.hide?'hide-inspector':'')+'"><nav class="rail" aria-label="Orbit workspaces"><details '+(matchMedia('(min-width:891px)').matches?'open':'')+'><summary>Workspaces</summary>'+groups.map(([name,links])=>'<h3>'+name+'</h3><div>'+links.map(r=>'<a href="#'+r+'" '+(r===route?'aria-current="page"':'')+'>'+library[r]+'</a>').join('')+'</div>').join('')+'</details></nav><section class="orbit-center"><div class="shell-meta">Orbit / '+(externalResearch.includes(route)?'Research':protocol.includes(route)?'Local engineering evidence':'Synthetic market')+'</div><h1>'+safe(library[route])+'</h1><p>'+safe(info[route]??'')+'</p><div id="orbit-content"></div></section><aside class="context-pane" aria-label="Context inspector"><span class="shell-meta">Context inspector</span><div id="orbit-inspector"></div><label>Panel width<input type="range" min="18" max="32" value="'+Number(p.width??22)+'" id="panel-size"></label></aside></div><div class="orb-timeline"><button data-action="back">Back one step</button><button data-action="play">Play</button><button data-action="step">Step</button>'+select('Playback','speed',[[700,'1×'],[300,'2×'],[120,'5×']],p.speed??700)+'<label>Recorded step<input type="range" id="seek-step" min="0" max="200" value="200"></label><output id="orbit-clock"></output><a href="#time">Time Machine</a></div><div class="orbit-tools">'+select('Evidence export','format',['json','csv','md','svg','png'],'json')+'<button data-action="export">Download</button><a href="#notebook">Research Notebook</a></div><p role="status" id="orbit-feedback"></p></div>';
  const $=sel=>root.querySelector(sel),slot=$('#orbit-content'),tell=text=>{if(present())$('#orbit-feedback').textContent=text;};
+ $('.orbit-top').after($('.orb-timeline'));
  const panes=$('.workspace-panes');panes.style.setProperty('--inspect-width',Number(p.width??22)+'%');
  let v=view,revision=0;
  async function paint(next=v,force=false){
@@ -71,14 +72,14 @@ export async function workspace(root,route){
  async function action(key){
   if(key==='play'){if(playing()){stop();paint();}else play(Number($('[data-opt=speed]').value),e=>tell(e.message));}
   if(key==='back'){stop();await execute('seek',{step:v.steps-1});}
-  if(key==='step')await execute('step',{count:1});
+  if(key==='step'){const button=$('[data-action=step]');button.disabled=true;try{if(!active())tell('Opening the simulated venues…');await execute('step',{count:1});tell('');}finally{button.disabled=Boolean(active()?.done);}}
   if(key==='layout'){resetLayout();location.hash='theatre';if(route==='theatre'){leave();await workspace(root,route);}}
   if(key==='follow'){following=!following;if(following&&!c.participant)c.participant='maker-1';c.event='';c.order='';await paint();}
   if(key==='panleft'||key==='panright'){c.offsetX=Math.max(-90,Math.min(90,(c.offsetX??0)+(key==='panleft'?-30:30)));await paint();}
   if(key==='center'){following=false;Object.assign(c,{offsetX:0,offsetY:0,zoom:1,pan:0,participant:'',event:'',order:''});await paint();}
   if(key==='turn'){c.pan=(c.pan+20)%360;await paint();}
   if(key==='exhibit'){document.body.classList.toggle('exhibit');$('[data-action=exhibit]').textContent=document.body.classList.contains('exhibit')?'Exit exhibition':'Exhibition';}
-  if(key==='inspector'&&matchMedia('(max-width:670px)').matches){const dlg=document.querySelector('#dialog');document.querySelector('#dialogtitle').textContent='Context inspector';document.querySelector('#dialogbody').innerHTML=$('#orbit-inspector').innerHTML;dlg.showModal();return;}
+  if(key==='inspector'&&matchMedia('(max-width:670px)').matches){const dlg=document.querySelector('#dialog');document.querySelector('#dialogtitle').textContent='Context inspector';const body=document.querySelector('#dialogbody');body.innerHTML=$('#orbit-inspector').innerHTML;body.onclick=e=>{const ev=e.target.closest('[data-ev]');if(ev){dlg.close();location.hash='causal?event='+encodeURIComponent(ev.dataset.ev);}else if(e.target.closest('a'))dlg.close();};dlg.showModal();return;}
   if(key==='inspector'){panes.classList.toggle('hide-inspector');persist({hide:panes.classList.contains('hide-inspector')});}
   if(key==='capture'){stop();checkpoint=await execute('snapshot');await paint();tell('Captured '+checkpoint.digest);}
   if(key==='restore'){stop();knownStep=0;await execute('restore',{snapshot:checkpoint});tell('Restored '+checkpoint.digest);}
@@ -117,6 +118,15 @@ export async function workspace(root,route){
  if(!present())return;
  if(externalResearch.includes(route)){const m=await import('./research.mjs');if(present())teardown=await m.renderResearch(slot,route,api);}
  if(protocol.includes(route)){const m=await import('./protocol-view.mjs');if(present())await m.renderProtocol(slot,route);}
+ if(ext){
+   const showExternal=()=>{
+    const heading=externalResearch.includes(route)?'Experiment evidence':protocol.includes(route)?'Local loopback recording':'Published research';
+    const values=[...slot.querySelectorAll('select')].filter(n=>n.selectedOptions?.length).slice(0,5).map(n=>[n.labels?.[0]?.firstChild?.textContent||'Selection',n.selectedOptions[0].textContent]);
+    const dest=externalResearch.includes(route)?'orbit/research/README.md':protocol.includes(route)?'protocols/README.md':'docs/ORBIT.md';
+    $('#orbit-inspector').innerHTML='<h2>'+heading+'</h2><p>'+safe(library[route])+'</p>'+stats(values)+'<p>'+safe(route==='observatory'?'Historical aggregates and bounded synthetic comparisons are labeled by source.':protocol.includes(route)?'Measured wall time, wire bytes and connection sequence belong to this recorded loopback session.':'Results and configuration belong to the selected experiment.')+'</p><a href="https://github.com/medhanshxverma/orderflow/blob/main/'+dest+'">Methods and source</a>';
+   };
+   showExternal();slot.addEventListener('change',()=>queueMicrotask(()=>{if(present())showExternal();}));slot.addEventListener('click',()=>queueMicrotask(()=>{if(present())showExternal();}));
+  }
  if(route==='notebook')notebook(slot,api);
  if(route==='reports'){const m=await import('./reports.mjs');if(present())await m.reports(slot);}
 }

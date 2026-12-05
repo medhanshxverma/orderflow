@@ -5,7 +5,7 @@ export async function orbitChecks(page,origin,out,deep){
  await page.goto(origin+'#theatre');await page.waitForFunction(()=>document.querySelector('#orbit-clock')?.textContent.includes('step'));
  await page.locator('[data-action=step]').click();await page.waitForFunction(()=>document.querySelector('#orbit-clock')?.textContent.includes('step 201'));
  await page.locator('[data-opt=actor]').selectOption('maker-1');await page.locator('#orbit-inspector').getByRole('heading',{name:'maker-1'}).waitFor();
- if(deep)await page.screenshot({path:out+'/orbit-theatre.png'});
+ if(deep){await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.screenshot({path:out+'/orbit-theatre.png'});}
  await page.goto(origin+'#time');await page.locator('[data-action=capture]').click();await page.getByText(/^Captured /).waitFor();
  await page.locator('[data-action=step]').click();await page.waitForFunction(()=>document.querySelector('#orbit-clock')?.textContent.includes('202'));
  await page.locator('[data-action=restore]').click();await page.waitForFunction(()=>document.querySelector('#orbit-clock')?.textContent.includes('201'));
@@ -28,10 +28,10 @@ export async function orbitChecks(page,origin,out,deep){
    const body=readFileSync(await download.path());assert.ok(body.length>50);assert.ok(download.suggestedFilename().endsWith('.'+kind));
    if(kind==='png')assert.equal(body.readUInt32BE(0),0x89504e47);if(kind==='svg')assert.match(body.toString(),/<metadata/);if(kind==='json')assert.ok(JSON.parse(body).configuration);
   }
-  const audits=[];for(const route of ['theatre','orbit-floor','causal','pulse','sculpture','capital','time','atlas','parallel','matrix','arena','workbench','observatory','protocol','packets','latency','notebook','reports']){
+  const audits=[];for(const theme of ['dark','light']){if(await page.locator('html').getAttribute('data-theme')!==theme)await page.click('#theme');for(const route of ['theatre','orbit-floor','causal','pulse','sculpture','capital','time','atlas','parallel','matrix','arena','workbench','observatory','protocol','packets','latency','notebook','reports']){
    await page.goto(origin+'#'+route);await page.waitForFunction(()=>document.querySelector('#orbit-content')?.textContent.trim().length>55);await page.waitForTimeout(100);
-   const scan=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();audits.push({route,violations:scan.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))});writeFileSync(out+'/orbit-accessibility.json',JSON.stringify(audits,null,2));
-  }assert.ok(audits.every(a=>!a.violations.length),'Orbit accessibility checks; see orbit-accessibility.json');
+   const scan=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();audits.push({route,theme,violations:scan.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))});writeFileSync(out+'/orbit-accessibility.json',JSON.stringify(audits,null,2));
+  }}if(await page.locator('html').getAttribute('data-theme')!=='dark')await page.click('#theme');assert.ok(audits.every(a=>!a.violations.length),'Orbit accessibility checks; see orbit-accessibility.json');
   await page.goto(origin+'#theatre');await page.locator('[data-action=back]').click();await page.waitForFunction(()=>document.querySelector('#orbit-clock')?.textContent.includes('step'));
   const metrics=await page.evaluate(async()=>{
    const {orbitScene}=await import('./orbit/scene.mjs'),{recording}=await import('./orbit/session.mjs'),v=(await recording()).view;
