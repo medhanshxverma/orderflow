@@ -21,7 +21,7 @@ The original C++20 matcher runs in WebAssembly. A deterministic worker coordinat
 | How close are the option calculations? | Eight European reference cases agreed with QuantLib 1.44 to within $0.000008 per unit. Twelve calendar-spread scenarios agreed within $0.0012 per 100-unit spread. [Numerical checks](public/quant/verification.json) |
 | What survives a process crash? | A two-symbol, single-host experiment reconciled all 16 sampled acknowledged outcomes, with zero losses or duplicates. A truncated authoritative log stopped recovery. [Recorded events](public/data/institution.json) |
 
-The [v0.2 publication](https://github.com/medhanshxverma/orderflow/releases/tag/v0.2.0) extends those studies. The [v0.1.0 release](https://github.com/medhanshxverma/orderflow/releases/tag/v0.1.0) preserves the original code and evidence.
+Get the [Orbit v0.3.0 release](https://github.com/medhanshxverma/orderflow/releases/tag/v0.3.0) for the edition shown above. The [v0.2 publication](https://github.com/medhanshxverma/orderflow/releases/tag/v0.2.0) extends those studies. The [v0.1.0 release](https://github.com/medhanshxverma/orderflow/releases/tag/v0.1.0) preserves the original code and evidence.
 
 ## Run locally
 
